@@ -61,58 +61,144 @@
     .skip-link:focus { top: 10px; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 
-    /* ===== LOGIN ===== */
+    /* ===== NOVA TELA DE LOGIN MODERNA SPLIT-SCREEN ===== */
     .login-screen {
       position: fixed; inset: 0; z-index: 100;
-      background: linear-gradient(135deg, #14233b 0%, #0a1420 100%);
-      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+      display: flex; min-height: 100vh;
+      background: var(--canvas);
+      overflow-y: auto;
     }
     .login-screen.is-hidden { display: none; }
+
+    .login-visual {
+      flex: 1.15;
+      background: radial-gradient(circle at 15% 20%, #274472 0%, #14233b 55%, #09111e 100%);
+      color: #fff;
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-visual::before {
+      content: "";
+      position: absolute;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(110,141,241,0.22) 0%, transparent 70%);
+      top: -120px; right: -100px;
+      pointer-events: none;
+    }
+    .login-visual::after {
+      content: "";
+      position: absolute;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15,94,60,0.25) 0%, transparent 70%);
+      bottom: -80px; left: -60px;
+      pointer-events: none;
+    }
+    .lv-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(8px);
+      padding: .45rem .9rem; border-radius: 99px;
+      font-size: .75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      width: fit-content;
+    }
+    .lv-content { position: relative; z-index: 2; max-width: 520px; margin: auto 0; }
+    .lv-title {
+      font-size: 2.6rem; font-weight: 800; line-height: 1.15; letter-spacing: -1px;
+      margin: 1rem 0 1.2rem;
+    }
+    .lv-title span {
+      background: linear-gradient(90deg, #91aaff, #7fc79b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .lv-desc { font-size: 1rem; color: #cbd5e1; line-height: 1.65; margin-bottom: 2rem; }
+    .lv-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .lv-feat {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      padding: 1rem; border-radius: 14px; backdrop-filter: blur(6px);
+    }
+    .lv-feat i { font-size: 1.3rem; color: #91aaff; margin-bottom: .4rem; display: block; }
+    .lv-feat strong { display: block; font-size: .88rem; margin-bottom: .15rem; }
+    .lv-feat span { font-size: .76rem; color: #94a3b8; }
+    .lv-foot { font-size: .75rem; color: #94a3b8; position: relative; z-index: 2; }
+
+    .login-form-side {
+      flex: 0.85;
+      display: flex; align-items: center; justify-content: center;
+      padding: 2.5rem;
+      background: var(--card);
+    }
     .login-card {
-      background: var(--card); border-radius: 22px;
-      padding: 2.4rem 2rem 1.8rem; width: 100%; max-width: 430px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, .4); color: var(--ink);
-      animation: loginIn .35s ease;
+      width: 100%; max-width: 400px;
+      animation: loginIn .4s cubic-bezier(.2,.8,.2,1);
     }
     @keyframes loginIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .login-brand { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.4rem; }
+    .login-brand { display: flex; align-items: center; gap: .85rem; margin-bottom: 2rem; }
     .login-mark {
-      width: 2.8rem; height: 2.8rem; border-radius: .9rem;
+      width: 3rem; height: 3rem; border-radius: 1rem;
       display: grid; place-items: center;
-      background: linear-gradient(135deg, #6e8df1, #4366cb);
-      color: #fff; font-size: 1.4rem;
-      box-shadow: 0 4px 14px rgba(110, 141, 241, .35);
+      background: linear-gradient(135deg, #4264c6, #14233b);
+      color: #fff; font-size: 1.45rem;
+      box-shadow: 0 8px 20px rgba(66, 100, 198, .3);
     }
-    .login-title { font-weight: 800; font-size: 1.1rem; letter-spacing: .3px; }
-    .login-sub { font-size: .7rem; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; margin-top: .15rem; }
-    .login-heading { font-size: 1.4rem; font-weight: 800; margin: .5rem 0 .4rem; letter-spacing: -.4px; }
-    .login-hint { font-size: .82rem; color: var(--muted); margin-bottom: 1.4rem; line-height: 1.5; }
-    .login-label { display: block; font-size: .82rem; font-weight: 600; color: var(--ink); margin: .8rem 0 .35rem; }
+    .login-title { font-weight: 800; font-size: 1.25rem; letter-spacing: -.3px; }
+    .login-sub { font-size: .72rem; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; font-weight: 700; }
+    .login-heading { font-size: 1.65rem; font-weight: 800; margin: 0 0 .4rem; letter-spacing: -.5px; }
+    .login-hint { font-size: .88rem; color: var(--muted); margin-bottom: 1.8rem; }
+
+    .input-group-modern { position: relative; margin-bottom: 1.15rem; }
+    .login-label { display: block; font-size: .8rem; font-weight: 700; color: var(--ink); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .4px; }
+    .input-with-icon { position: relative; display: flex; align-items: center; }
+    .input-with-icon > i.field-ico {
+      position: absolute; left: 1rem; color: var(--muted); font-size: 1.05rem; pointer-events: none;
+    }
     .login-input {
-      width: 100%; padding: .8rem .95rem; border: 1px solid var(--line); border-radius: .7rem;
+      width: 100%; padding: .85rem 2.8rem .85rem 2.75rem;
+      border: 1.5px solid var(--line); border-radius: .85rem;
       font-size: .95rem; background: var(--canvas); color: var(--ink); font-family: inherit;
-      transition: border-color .15s, box-shadow .15s;
+      transition: all .2s;
     }
-    .login-input:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 .2rem rgba(66, 100, 198, .18); }
+    .login-input:focus {
+      outline: 0; border-color: var(--blue); background: var(--card);
+      box-shadow: 0 0 0 4px rgba(66, 100, 198, .14);
+    }
+    .toggle-pass-btn {
+      position: absolute; right: .85rem; background: none; border: 0;
+      color: var(--muted); cursor: pointer; padding: .25rem; font-size: 1.05rem;
+    }
+    .toggle-pass-btn:hover { color: var(--blue); }
+
     .login-btn {
-      width: 100%; margin-top: 1.3rem; padding: .9rem 1rem; border: 0; border-radius: .75rem;
-      background: var(--navy); color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-      box-shadow: 0 6px 18px rgba(20, 35, 59, .25); transition: background .15s;
+      width: 100%; margin-top: .8rem; padding: .95rem 1rem; border: 0; border-radius: .85rem;
+      background: linear-gradient(135deg, #4264c6 0%, #1d3150 100%);
+      color: #fff; font-size: .98rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      box-shadow: 0 10px 24px rgba(66, 100, 198, .28); transition: transform .15s, box-shadow .15s;
     }
-    .login-btn:hover:not(:disabled) { background: #263e61; }
+    .login-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(66, 100, 198, .35); }
     .login-error {
       background: #ffefee; color: #a83b35; border: 1px solid #f4d4d1;
-      padding: .65rem .85rem; border-radius: .55rem; font-size: .82rem; margin-top: 1rem;
-      display: flex; align-items: flex-start; gap: .5rem; line-height: 1.5;
+      padding: .75rem .95rem; border-radius: .75rem; font-size: .84rem; margin-top: 1rem;
+      display: flex; align-items: center; gap: .55rem; font-weight: 600;
     }
     .login-error[hidden] { display: none; }
     .login-footer {
-      margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line);
-      text-align: center; font-size: .72rem; color: var(--muted);
+      margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
+      text-align: center; font-size: .75rem; color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .login-visual { display: none; }
+      .login-form-side { flex: 1; padding: 1.5rem; }
     }
 
     /* ===== DASHBOARD ===== */
@@ -203,7 +289,7 @@
     .nav-tabs .nav-link:hover { color: var(--ink); background: rgba(66,100,198,.05); }
     .nav-tabs .nav-link.active { color: var(--blue); background: var(--card); border-bottom: 3px solid var(--blue); }
 
-    /* 5 KPI CARDS (PERCENTUAL GRANDE EM CIMA, QUANTITATIVO ABAIXO) */
+    /* 5 KPI CARDS */
     .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0 1.4rem; }
     .kpi-card, .chart-card, .table-card {
       background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -267,11 +353,6 @@
     #loadingOverlay.show { display:flex; }
     .loading-box { background: var(--card); padding: 1.4rem 1.8rem; border-radius: 1rem; box-shadow: var(--shadow); font-weight: 700; }
 
-    #pdfReportHost {
-      position: absolute; top: 0; left: 0; width: 1000px; height: auto;
-      z-index: 999999; background: #ffffff; margin: 0; padding: 0; pointer-events: none;
-    }
-
     @media (min-width: 761px) {
       .app-shell.sidebar-collapsed .sidebar { transform: translateX(-100%); }
       .app-shell.sidebar-collapsed .main { margin-left: 0; width: 100%; }
@@ -290,34 +371,82 @@
 <body>
   <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- TELA DE LOGIN -->
+  <!-- TELA DE LOGIN MODERNA -->
   <div class="login-screen" id="loginScreen">
-    <form class="login-card" id="loginForm" novalidate>
-      <div class="login-brand">
-        <div class="login-mark"><i class="bi bi-bar-chart-line-fill"></i></div>
-        <div>
-          <div class="login-title">AMI <span style="color:#4366cb">DASHBOARD</span></div>
-          <div class="login-sub">AVALIAÇÃO DA APRENDIZAGEM (2026)</div>
+    <div class="login-visual">
+      <div class="lv-badge">
+        <i class="bi bi-stars"></i> Sistema Educacional · 2026
+      </div>
+
+      <div class="lv-content">
+        <h2 class="lv-title">Monitoramento inteligente da <span>aprendizagem</span>.</h2>
+        <p class="lv-desc">
+          Acompanhe indicadores de desempenho em Língua Portuguesa e Matemática por unidade escolar e turma com relatórios comparativos em tempo real.
+        </p>
+
+        <div class="lv-features">
+          <div class="lv-feat">
+            <i class="bi bi-graph-up-arrow"></i>
+            <strong>Análise por Nível</strong>
+            <span>Distribuição detalhada e metas de evolução.</span>
+          </div>
+          <div class="lv-feat">
+            <i class="bi bi-file-earmark-pdf"></i>
+            <strong>Relatórios Executivos</strong>
+            <span>Exportação instantânea em PDF e planilhas.</span>
+          </div>
         </div>
       </div>
 
-      <h2 class="login-heading">Seja bem-vindo(a)!</h2>
-      <p class="login-hint">Informe o INEP da sua escola ou as credenciais de administrador.</p>
-
-      <label class="login-label" for="loginUser">Usuário / INEP</label>
-      <input class="login-input" id="loginUser" type="text" autofocus required placeholder="Ex.: admin ou INEP">
-
-      <label class="login-label" for="loginPass">Senha</label>
-      <input class="login-input" id="loginPass" type="password" required placeholder="••••">
-
-      <div class="login-error" id="loginError" role="alert" hidden></div>
-
-      <button class="login-btn" type="submit" id="loginBtn">Entrar</button>
-
-      <div class="login-footer">
-        © 2026 Todos os direitos reservados · Diretoria de Avaliação e Monitoramento (DAM)
+      <div class="lv-foot">
+        Diretoria de Avaliação e Monitoramento (SME/DAM) · Plataforma Oficial AMI
       </div>
-    </form>
+    </div>
+
+    <div class="login-form-side">
+      <form class="login-card" id="loginForm" novalidate>
+        <div class="login-brand">
+          <div class="login-mark"><i class="bi bi-bar-chart-line-fill"></i></div>
+          <div>
+            <div class="login-title">AMI <span style="color:#4264c6">DASHBOARD</span></div>
+            <div class="login-sub">PORTAL DE ACESSO · 2026</div>
+          </div>
+        </div>
+
+        <h1 class="login-heading">Bem-vindo(a) de volta</h1>
+        <p class="login-hint">Insira o código INEP da sua unidade ou suas credenciais administrativas.</p>
+
+        <div class="input-group-modern">
+          <label class="login-label" for="loginUser">Usuário ou Código INEP</label>
+          <div class="input-with-icon">
+            <i class="bi bi-person-badge field-ico"></i>
+            <input class="login-input" id="loginUser" type="text" autofocus required placeholder="Digite o INEP ou admin">
+          </div>
+        </div>
+
+        <div class="input-group-modern">
+          <label class="login-label" for="loginPass">Senha de Acesso</label>
+          <div class="input-with-icon">
+            <i class="bi bi-shield-lock field-ico"></i>
+            <input class="login-input" id="loginPass" type="password" required placeholder="••••••••">
+            <button type="button" class="toggle-pass-btn" id="togglePassBtn" aria-label="Mostrar ou ocultar senha">
+              <i class="bi bi-eye" id="togglePassIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-error" id="loginError" role="alert" hidden></div>
+
+        <button class="login-btn" type="submit" id="loginBtn">
+          <span>Acessar Painel</span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+
+        <div class="login-footer">
+          © 2026 Todos os direitos reservados · Diretoria de Avaliação e Monitoramento (DAM)
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- DASHBOARD -->
@@ -601,7 +730,7 @@
   </div>
 
   <div id="loadingOverlay">
-    <div class="loading-box"><span class="spinner-border spinner-border-sm me-2"></span> Processando...</div>
+    <div class="loading-box"><span class="spinner-border spinner-border-sm me-2"></span> Gerando documento PDF...</div>
   </div>
 
   <!-- VLibras -->
@@ -629,7 +758,6 @@
       const MASTER_USER = "admin";
       const MASTER_PASS = "@admin";
 
-      // Cores oficiais do código original
       const COLORS = ["#d93b3b", "#e0ab1f", "#7fc79b", "#0f5e3c"];
       const DL_TEXT = ["#ffffff", "#2a2a2a", "#0a2e1e", "#ffffff"];
       const LABELS = ["Abaixo do crítico", "Crítico", "Intermediário", "Desejável"];
@@ -659,6 +787,15 @@
       function escapeHtml(str) {
         return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
       }
+
+      /* Toggle senha na tela de login */
+      $("togglePassBtn").addEventListener("click", () => {
+        const input = $("loginPass");
+        const icon = $("togglePassIcon");
+        const isPass = input.type === "password";
+        input.type = isPass ? "text" : "password";
+        icon.className = isPass ? "bi bi-eye-slash" : "bi bi-eye";
+      });
 
       /* ============================================================
          1. AUTENTICAÇÃO E MONITOR DE ACESSOS
@@ -744,12 +881,12 @@
         } else {
           const found = loginUsers.find(u => u.INEP.toLowerCase() === user.toLowerCase());
           if (!found) {
-            errEl.textContent = "Usuário/INEP não encontrado.";
+            errEl.innerHTML = '<i class="bi bi-exclamation-circle-fill"></i><span>Usuário ou código INEP não encontrado.</span>';
             errEl.hidden = false;
             return;
           }
           if (found.SENHA !== pass) {
-            errEl.textContent = "Senha incorreta.";
+            errEl.innerHTML = '<i class="bi bi-exclamation-circle-fill"></i><span>Senha incorreta. Tente novamente.</span>';
             errEl.hidden = false;
             return;
           }
@@ -862,7 +999,7 @@
       });
 
       /* ============================================================
-         3. RENDERIZAÇÃO DE KPIS (5 CARDS), GRÁFICOS E TABELAS
+         3. RENDERIZAÇÃO DE KPIS, GRÁFICOS E TABELAS
          ============================================================ */
       function buildLegendHTML(containerId) {
         $(containerId).innerHTML = LABELS.map((lbl, i) => `
@@ -912,7 +1049,6 @@
         const textColor = isDark ? "#e5edf7" : "#1a2433";
         const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(226,232,240,0.85)";
 
-        // 1. Gráfico Horizontal Stacked 100%
         if (charts[percentCanvasId]) charts[percentCanvasId].destroy();
         charts[percentCanvasId] = new Chart($(percentCanvasId), {
           type: "bar",
@@ -949,7 +1085,6 @@
           }
         });
 
-        // 2. Gráfico Vertical Quantitativo com Labels
         if (charts[countCanvasId]) charts[countCanvasId].destroy();
         charts[countCanvasId] = new Chart($(countCanvasId), {
           type: "bar",
@@ -1022,21 +1157,18 @@
         const mtList = filteredRecords.filter(r => r.COMPONENTE === "Matemática");
         const groupByTurma = Boolean(school);
 
-        // Render LP
         buildLegendHTML("legendLP1");
         buildLegendHTML("legendLP2");
         renderKPIs("kpiGridLP", lpList);
         renderComponentCharts(lpList, "lpPercentChart", "lpCountChart", groupByTurma);
         renderComponentTable("tbodyLP", lpList);
 
-        // Render MT
         buildLegendHTML("legendMT1");
         buildLegendHTML("legendMT2");
         renderKPIs("kpiGridMT", mtList);
         renderComponentCharts(mtList, "mtPercentChart", "mtCountChart", groupByTurma);
         renderComponentTable("tbodyMT", mtList);
 
-        // Render Tabela Consolidada Admin
         if (session.role === "master") {
           $("tbodyAdminAll").innerHTML = filteredRecords.map(r => {
             const tot = r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL;
@@ -1057,7 +1189,7 @@
       }
 
       /* ============================================================
-         4. DOWNLOAD PNG, CSV E GERAÇÃO DE PDF HORIZONTAL ALTA RESOLUÇÃO
+         4. DOWNLOAD PNG, CSV E GERAÇÃO DE PDF SEM CORTES DENTRO DAS MARGENS
          ============================================================ */
       window.downloadChartPNG = (canvasId, filename) => {
         const chart = charts[canvasId];
@@ -1087,31 +1219,31 @@
         const grand = totals.reduce((a, b) => a + b, 0);
 
         const kpiHTML = `
-          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:12px;">
-            <div style="border:1px solid #dce6ff; background:#f4f7fb; border-radius:8px; padding:8px;">
-              <div style="font-size:8px; font-weight:700; color:#5a6779; text-transform:uppercase;">Total Estudantes</div>
-              <div style="font-size:18px; font-weight:800; color:#4264c6;">100%</div>
-              <div style="font-size:11px; font-weight:700;">${fmt(grand)} alunos</div>
+          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:10px; page-break-inside:avoid;">
+            <div style="border:1px solid #dce6ff; background:#f4f7fb; border-radius:6px; padding:6px 8px;">
+              <div style="font-size:7.5px; font-weight:700; color:#5a6779; text-transform:uppercase;">Total Estudantes</div>
+              <div style="font-size:15px; font-weight:800; color:#4264c6; line-height:1.2;">100%</div>
+              <div style="font-size:9.5px; font-weight:700;">${fmt(grand)} alunos</div>
             </div>
             ${LABELS.map((lbl, i) => `
-              <div style="border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
-                <div style="font-size:8px; font-weight:700; color:#5a6779; text-transform:uppercase;">${lbl}</div>
-                <div style="font-size:18px; font-weight:800; color:${COLORS[i]};">${pct(totals[i], grand)}</div>
-                <div style="font-size:11px; font-weight:700;">${fmt(totals[i])} alunos</div>
+              <div style="border:1px solid #e2e8f0; border-radius:6px; padding:6px 8px;">
+                <div style="font-size:7.5px; font-weight:700; color:#5a6779; text-transform:uppercase;">${lbl}</div>
+                <div style="font-size:15px; font-weight:800; color:${COLORS[i]}; line-height:1.2;">${pct(totals[i], grand)}</div>
+                <div style="font-size:9.5px; font-weight:700;">${fmt(totals[i])} alunos</div>
               </div>
             `).join("")}
           </div>
         `;
 
         const chartsHTML = (pctChartImg && countChartImg) ? `
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-            <div style="border:1px solid #e2e8f0; border-radius:8px; padding:8px; text-align:center;">
-              <div style="font-size:9px; font-weight:800; margin-bottom:4px; text-align:left;">Distribuição Percentual (100%)</div>
-              <img src="${pctChartImg}" style="max-width:100%; max-height:210px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; page-break-inside:avoid;">
+            <div style="border:1px solid #e2e8f0; border-radius:6px; padding:6px; text-align:center;">
+              <div style="font-size:8.5px; font-weight:800; margin-bottom:4px; text-align:left;">Distribuição Percentual (100%)</div>
+              <img src="${pctChartImg}" style="width:100%; max-height:185px; object-fit:contain;">
             </div>
-            <div style="border:1px solid #e2e8f0; border-radius:8px; padding:8px; text-align:center;">
-              <div style="font-size:9px; font-weight:800; margin-bottom:4px; text-align:left;">Quantitativo por Nível</div>
-              <img src="${countChartImg}" style="max-width:100%; max-height:210px;">
+            <div style="border:1px solid #e2e8f0; border-radius:6px; padding:6px; text-align:center;">
+              <div style="font-size:8.5px; font-weight:800; margin-bottom:4px; text-align:left;">Quantitativo por Nível</div>
+              <img src="${countChartImg}" style="width:100%; max-height:185px; object-fit:contain;">
             </div>
           </div>
         ` : "";
@@ -1119,33 +1251,33 @@
         const rowsHTML = list.map(r => {
           const tot = r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL;
           return `
-            <tr>
-              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; font-weight:700;">${escapeHtml(r.ESCOLA)}</td>
-              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0;">${escapeHtml(r.TURMA)}</td>
-              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.ABAIXO_CRITICO)} (${pct(r.ABAIXO_CRITICO, tot)})</td>
-              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.CRITICO)} (${pct(r.CRITICO, tot)})</td>
-              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.INTERMEDIARIO)} (${pct(r.INTERMEDIARIO, tot)})</td>
-              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.DESEJAVEL)} (${pct(r.DESEJAVEL, tot)})</td>
-              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:800;">${fmt(tot)}</td>
+            <tr style="page-break-inside:avoid;">
+              <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; font-weight:700; word-break:break-word;">${escapeHtml(r.ESCOLA)}</td>
+              <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0;">${escapeHtml(r.TURMA)}</td>
+              <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.ABAIXO_CRITICO)} (${pct(r.ABAIXO_CRITICO, tot)})</td>
+              <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.CRITICO)} (${pct(r.CRITICO, tot)})</td>
+              <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.INTERMEDIARIO)} (${pct(r.INTERMEDIARIO, tot)})</td>
+              <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.DESEJAVEL)} (${pct(r.DESEJAVEL, tot)})</td>
+              <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:800;">${fmt(tot)}</td>
             </tr>
           `;
         }).join("");
 
         return `
-          <div style="margin-bottom:18px;">
-            <h2 style="font-size:13px; font-weight:800; color:#14233b; border-bottom:2px solid #14233b; padding-bottom:4px; margin-bottom:8px;">${title}</h2>
+          <div style="margin-bottom:14px;">
+            <h2 style="font-size:12px; font-weight:800; color:#14233b; border-bottom:1.5px solid #14233b; padding-bottom:3px; margin-bottom:8px;">${title}</h2>
             ${kpiHTML}
             ${chartsHTML}
-            <table style="width:100%; border-collapse:collapse; font-size:9px; border:1px solid #e2e8f0;">
+            <table style="width:100%; border-collapse:collapse; font-size:8.5px; border:1px solid #e2e8f0; table-layout:fixed;">
               <thead style="background:#14233b; color:#fff;">
                 <tr>
-                  <th style="padding:6px 8px; text-align:left;">ESCOLA</th>
-                  <th style="padding:6px 8px; text-align:left;">TURMA</th>
-                  <th style="padding:6px 8px; text-align:right;">ABAIXO CRÍTICO</th>
-                  <th style="padding:6px 8px; text-align:right;">CRÍTICO</th>
-                  <th style="padding:6px 8px; text-align:right;">INTERMEDIÁRIO</th>
-                  <th style="padding:6px 8px; text-align:right;">DESEJÁVEL</th>
-                  <th style="padding:6px 8px; text-align:right;">TOTAL</th>
+                  <th style="width:27%; padding:5px 6px; text-align:left;">ESCOLA</th>
+                  <th style="width:13%; padding:5px 6px; text-align:left;">TURMA</th>
+                  <th style="width:12%; padding:5px 6px; text-align:right;">ABAIXO CRÍT.</th>
+                  <th style="width:12%; padding:5px 6px; text-align:right;">CRÍTICO</th>
+                  <th style="width:13%; padding:5px 6px; text-align:right;">INTERMED.</th>
+                  <th style="width:13%; padding:5px 6px; text-align:right;">DESEJÁVEL</th>
+                  <th style="width:10%; padding:5px 6px; text-align:right;">TOTAL</th>
                 </tr>
               </thead>
               <tbody>${rowsHTML}</tbody>
@@ -1156,35 +1288,48 @@
 
       async function renderLandscapePDF(htmlBody, filename) {
         $("loadingOverlay").classList.add("show");
+
+        // Ocultar temporariamente appShell para evitar deslocamento de scroll/margem no html2canvas
+        const appShell = $("appShell");
+        const prevDisplay = appShell.style.display;
+        const savedScrollY = window.scrollY;
+        appShell.style.display = "none";
+        window.scrollTo(0, 0);
+
+        // Largura calibrada exata para caber 100% dentro das margens A4 Paisagem (297mm - 20mm margens = 277mm -> ~960px)
+        const PDF_WIDTH = 960;
         const host = document.createElement("div");
-        host.id = "pdfReportHost";
+        host.style.cssText = `
+          position: absolute; top: 0; left: 0; width: ${PDF_WIDTH}px;
+          background: #ffffff; margin: 0; padding: 0; z-index: 99999;
+        `;
 
         const escolaNome = session.role === "school" ? session.escola : ($("schoolFilter").value || "Todas as Escolas");
         const inepStr = session.role === "school" ? session.inep : "Geral (Admin)";
         const turmaStr = $("classFilter").value || "Todas as Turmas";
 
         host.innerHTML = `
-          <div id="pdfDoc" style="width:1000px; padding:18px 24px; background:#fff; color:#1a2433; font-family:'DM Sans', sans-serif;">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #14233b; padding-bottom:8px; margin-bottom:12px;">
+          <div id="pdfDoc" style="width:${PDF_WIDTH}px; max-width:${PDF_WIDTH}px; padding:12px 16px; box-sizing:border-box; background:#fff; color:#1a2433; font-family:'DM Sans', sans-serif;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #14233b; padding-bottom:6px; margin-bottom:10px;">
               <div>
-                <div style="font-size:16px; font-weight:800; color:#14233b;">AMI 2026 · Relatório de Avaliação da Aprendizagem</div>
-                <div style="font-size:10px; color:#5a6779;">Diretoria de Avaliação e Monitoramento (SME/DAM)</div>
+                <div style="font-size:15px; font-weight:800; color:#14233b;">AMI 2026 · Relatório de Avaliação da Aprendizagem</div>
+                <div style="font-size:9.5px; color:#5a6779;">Diretoria de Avaliação e Monitoramento (SME/DAM)</div>
               </div>
-              <div style="text-align:right; font-size:9px; color:#5a6779;">
+              <div style="text-align:right; font-size:8.5px; color:#5a6779;">
                 <div><strong>Emitido em:</strong> ${new Date().toLocaleString("pt-BR")}</div>
                 <div><strong>Perfil:</strong> ${session.role === "master" ? "Administrador" : "Unidade Escolar"}</div>
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns:1.5fr 0.7fr 1fr; gap:8px; margin-bottom:14px; background:#f4f7fb; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; font-size:10px;">
-              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:8px;">ESCOLA / UNIDADE</span><strong>${escapeHtml(escolaNome)}</strong></div>
-              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:8px;">INEP</span><strong>${escapeHtml(inepStr)}</strong></div>
-              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:8px;">TURMAS</span><strong>${escapeHtml(turmaStr)}</strong></div>
+            <div style="display:grid; grid-template-columns:1.5fr 0.7fr 1fr; gap:8px; margin-bottom:12px; background:#f4f7fb; padding:7px 10px; border-radius:6px; border:1px solid #e2e8f0; font-size:9.5px;">
+              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:7.5px;">ESCOLA / UNIDADE</span><strong>${escapeHtml(escolaNome)}</strong></div>
+              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:7.5px;">INEP</span><strong>${escapeHtml(inepStr)}</strong></div>
+              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:7.5px;">TURMAS</span><strong>${escapeHtml(turmaStr)}</strong></div>
             </div>
 
             ${htmlBody}
 
-            <div style="border-top:1px solid #e2e8f0; padding-top:6px; margin-top:12px; display:flex; justify-content:space-between; font-size:8px; color:#5a6779;">
+            <div style="border-top:1px solid #e2e8f0; padding-top:6px; margin-top:10px; display:flex; justify-content:space-between; font-size:8px; color:#5a6779;">
               <span>© 2026 Todos os direitos reservados · AMI Dashboard</span>
               <span>Documento oficial gerado eletronicamente</span>
             </div>
@@ -1192,19 +1337,30 @@
         `;
 
         document.body.appendChild(host);
-        await new Promise(r => setTimeout(r, 400));
+        await new Promise(r => setTimeout(r, 450));
 
         try {
           await html2pdf().set({
-            margin: [6, 6, 6, 6],
+            margin: [10, 10, 10, 10], // 10mm em todos os lados garante enquadramento perfeito
             filename,
             image: { type: "jpeg", quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, width: 1000, windowWidth: 1000 },
-            jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
+            html2canvas: {
+              scale: 2,
+              useCORS: true,
+              scrollX: 0,
+              scrollY: 0,
+              x: 0,
+              y: 0,
+              width: PDF_WIDTH,
+              windowWidth: PDF_WIDTH
+            },
+            jsPDF: { unit: "mm", format: "a4", orientation: "landscape", compress: true },
             pagebreak: { mode: ["css", "legacy"], avoid: ["tr", "img"] }
           }).from($("pdfDoc")).save();
         } finally {
           host.remove();
+          appShell.style.display = prevDisplay;
+          window.scrollTo(0, savedScrollY);
           $("loadingOverlay").classList.remove("show");
         }
       }
@@ -1273,7 +1429,6 @@
         if (cur > 0) document.documentElement.setAttribute("data-fs", fsSteps[cur - 1]);
       });
 
-      // Restauração de sessão ativa
       (async () => {
         await loadLoginSheet();
         const saved = sessionStorage.getItem(SESSION_KEY);
