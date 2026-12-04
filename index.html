@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light" data-fs="md">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel interativo de monitoramento da aprendizagem por escola e turma.">
+  <meta name="theme-color" content="#14233b">
+  <title>AMI | Painel de Avaliação da Aprendizagem</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/open-dyslexic" rel="stylesheet">
+
+  <style>
+    html { font-size: 16px; scroll-behavior: smooth; }
+    html[data-fs="lg"] { font-size: 18px; }
+    html[data-fs="xl"] { font-size: 20px; }
+
+    :root {
+      --navy: #14233b; --navy-2: #1d3150;
+      --ink: #1a2433; --muted: #5a6779;
+      --line: #e2e8f0; --canvas: #f4f7fb; --card: #ffffff; --white: #fff;
+      --red: #d93b3b; --yellow: #e0ab1f; --light-green: #7fc79b; --green: #0f5e3c;
+      --blue: #4264c6;
+      --shadow: 0 8px 28px rgba(28, 48, 78, .07);
+      --radius: 18px;
+    }
+    html[data-theme="dark"] {
+      --ink: #e5edf7; --muted: #98a9c0; --line: #26334a;
+      --canvas: #0d1420; --card: #16202f; --white: #16202f;
+      --navy: #0a1420; --navy-2: #101d31;
+      --shadow: 0 8px 28px rgba(0, 0, 0, .35);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--canvas); color: var(--ink);
+      font-family: "DM Sans", sans-serif; font-size: 1rem; line-height: 1.5;
+      transition: background-color .25s ease, color .25s ease;
+      position: relative;
+    }
+    body.dyslexia {
+      font-family: 'Open-Dyslexic', 'OpenDyslexic', 'Atkinson Hyperlegible', 'DM Sans', sans-serif !important;
+      letter-spacing: 0.045em; word-spacing: 0.14em; line-height: 1.75;
+    }
+    body.dyslexia * { font-family: inherit !important; font-style: normal !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
+    .skip-link {
+      position: absolute; top: -100px; left: 10px; z-index: 999;
+      background: var(--navy); color: #fff; padding: .75rem 1rem;
+      border-radius: .5rem; font-weight: 700; text-decoration: none; font-size: .9rem;
+    }
+    .skip-link:focus { top: 10px; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+
+    /* ===== LOGIN ===== */
+    .login-screen {
+      position: fixed; inset: 0; z-index: 100;
+      background: linear-gradient(135deg, #14233b 0%, #0a1420 100%);
+      display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    html[data-theme="dark"] .login-screen { background: linear-gradient(135deg, #0a1420 0%, #050a12 100%); }
+    .login-screen.is-hidden { display: none; }
+    .login-card {
+      background: var(--card); border-radius: 22px;
+      padding: 2.4rem 2rem 1.8rem; width: 100%; max-width: 430px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .4); color: var(--ink);
+      animation: loginIn .35s ease;
+    }
+    @keyframes loginIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .login-brand { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.4rem; }
+    .login-mark {
+      width: 2.8rem; height: 2.8rem; border-radius: .9rem;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #6e8df1, #4366cb);
+      color: #fff; font-size: 1.4rem;
+      box-shadow: 0 4px 14px rgba(110, 141, 241, .35);
+    }
+    .login-title { font-weight: 800; font-size: 1.1rem; letter-spacing: .3px; }
+    .login-sub { font-size: .7rem; color: var(--muted); letter-spacing: 1.2px;
+      text-transform: uppercase; margin-top: .15rem; }
+    .login-heading { font-size: 1.4rem; font-weight: 800; margin: .5rem 0 .4rem; letter-spacing: -.4px; }
+    .login-hint { font-size: .82rem; color: var(--muted); margin-bottom: 1.4rem; line-height: 1.5; }
+    .login-label { display: block; font-size: .82rem; font-weight: 600;
+      color: var(--ink); margin: .8rem 0 .35rem; }
+    .login-input {
+      width: 100%; padding: .8rem .95rem;
+      border: 1px solid var(--line); border-radius: .7rem;
+      font-size: .95rem; background: var(--canvas); color: var(--ink);
+      font-family: inherit; transition: border-color .15s, box-shadow .15s;
+    }
+    .login-input:focus {
+      outline: 0; border-color: var(--blue);
+      box-shadow: 0 0 0 .2rem rgba(66, 100, 198, .18);
+    }
+    .login-btn {
+      width: 100%; margin-top: 1.3rem; padding: .9rem 1rem;
+      border: 0; border-radius: .75rem;
+      background: var(--navy); color: #fff;
+      font-size: .95rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      box-shadow: 0 6px 18px rgba(20, 35, 59, .25); transition: background .15s;
+    }
+    .login-btn:hover:not(:disabled) { background: #263e61; }
+    .login-btn:disabled { opacity: .6; cursor: wait; }
+    .login-error {
+      background: #ffefee; color: #a83b35; border: 1px solid #f4d4d1;
+      padding: .65rem .85rem; border-radius: .55rem;
+      font-size: .82rem; margin-top: 1rem;
+      display: flex; align-items: flex-start; gap: .5rem; line-height: 1.5;
+    }
+    html[data-theme="dark"] .login-error { background: #3a1e1e; border-color: #5a2b2b; color: #ffb4ae; }
+    .login-error[hidden] { display: none; }
+    .login-error i { margin-top: .15rem; flex-shrink: 0; }
+    .login-footer {
+      margin-top: 1.6rem; padding-top: 1rem;
+      border-top: 1px solid var(--line);
+      text-align: center; font-size: .72rem; color: var(--muted);
+    }
+
+    /* ===== DASHBOARD ===== */
+    .app-shell { min-height: 100vh; display: flex; }
+    .app-shell.is-hidden { display: none; }
+
+    .sidebar {
+      width: 280px; min-height: 100vh;
+      background: linear-gradient(180deg, var(--navy), #0a1420);
+      color: #fff; padding: 1.5rem 1.1rem;
+      position: fixed; inset: 0 auto 0 0; z-index: 20;
+      display: flex; flex-direction: column; overflow-y: auto;
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+    }
+    .brand { display:flex; align-items:center; gap:.8rem; padding: .2rem .3rem 1.4rem;
+      border-bottom:1px solid rgba(255,255,255,.12); }
+    .brand-mark { width: 2.8rem; height: 2.8rem; border-radius: .9rem; display:grid; place-items:center;
+      background: linear-gradient(135deg,#6e8df1,#4366cb); font-size: 1.4rem;
+      box-shadow: 0 4px 14px rgba(110,141,241,.35); }
+    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing:.3px; }
+    .brand-sub { font-size: .7rem; color:#aebbd0; letter-spacing:1.2px; text-transform:uppercase; margin-top:.15rem; }
+    .side-label { color:#8fa1bb; font-size:.72rem; font-weight: 800; letter-spacing:1.3px;
+      text-transform: uppercase; margin: 1.4rem .3rem .8rem; }
+    .filter-label { font-size:.82rem; color:#dbe4f1; font-weight: 600; margin:0 0 .45rem .1rem; display: block; }
+    .sidebar .form-select {
+      background-color: #203450; border: 1px solid #354b68; color: #fff;
+      border-radius: .7rem; min-height: 2.9rem; font-size: .88rem; padding: .5rem .8rem;
+    }
+    .sidebar .form-select:focus { border-color: #8199ef; box-shadow: 0 0 0 .2rem rgba(110,141,241,.2); }
+    .sidebar .form-select option { color: #202c3d; background: #fff; }
+    .sidebar .form-select:disabled { background-color: #17283f; color: #7a8aa3; cursor: not-allowed; }
+    .filter-block { margin-bottom: 1.1rem; }
+    .side-note { margin-top: 1.2rem; padding: .8rem; background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1); border-radius: .75rem;
+      color: #bdc9da; font-size: .78rem; line-height: 1.55; }
+    .sidebar-bottom { margin-top: auto; color: #8fa1bb; font-size: .72rem; padding: 1.1rem .2rem 0; }
+
+    .main {
+      margin-left: 280px; padding: 2rem 2.2rem 1.4rem; width: calc(100% - 280px);
+      transition: margin-left .3s cubic-bezier(.2, .8, .2, 1), width .3s cubic-bezier(.2, .8, .2, 1);
+    }
+    .topline { display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+    .title-block { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; }
+    .hamburger {
+      width: 2.6rem; height: 2.6rem;
+      display: inline-grid; place-items: center;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: .7rem; color: var(--ink);
+      cursor: pointer; font-size: 1.2rem; flex-shrink: 0;
+      transition: background .15s, transform .15s;
+      margin-top: .15rem;
+    }
+    .hamburger:hover { background: var(--canvas); }
+    .hamburger:active { transform: scale(.95); }
+
+    .eyebrow { font-size: .72rem; color: var(--blue); letter-spacing: 1.3px;
+      font-weight: 800; text-transform: uppercase; }
+    h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.8px; margin: .3rem 0 .25rem; }
+    .subtitle { color: var(--muted); font-size: .9rem; }
+
+    .top-actions { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+    .a11y-group {
+      display: inline-flex; gap: .25rem; background: var(--card);
+      border: 1px solid var(--line); border-radius: .75rem; padding: .25rem;
+    }
+    .btn-icon {
+      background: transparent; border: 0; color: var(--muted);
+      width: 2.3rem; height: 2.3rem; border-radius: .55rem;
+      display: inline-grid; place-items: center;
+      font-size: .85rem; font-weight: 800; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .btn-icon:hover { background: rgba(66,100,198,.1); color: var(--blue); }
+    .btn-icon[aria-pressed="true"] { background: var(--blue); color: #fff; }
+
+    .btn-soft {
+      border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      border-radius: .7rem; padding: .65rem .9rem; font-size: .85rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+      transition: background .15s;
+    }
+    .btn-soft:hover { background: var(--canvas); }
+    .btn-soft.primary {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+      box-shadow: 0 5px 14px rgba(20,35,59,.18);
+    }
+    .btn-soft.primary:hover { background: #263e61; }
+    .btn-soft.pdf {
+      background: linear-gradient(135deg, #c0392b, #a93226);
+      color: #fff; border-color: #a93226;
+      box-shadow: 0 5px 14px rgba(192, 57, 43, .22);
+    }
+    .btn-soft.pdf:hover { background: linear-gradient(135deg, #a93226, #922b21); }
+    .btn-soft.pdf:disabled { opacity: .65; cursor: wait; }
+
+    .user-chip {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--card); border: 1px solid var(--line);
+      padding: .55rem .85rem; border-radius: .7rem;
+      font-size: .82rem; font-weight: 600; color: var(--ink);
+      max-width: 240px;
+    }
+    .user-chip[hidden] { display: none; }
+    .user-chip i { color: var(--blue); font-size: 1rem; flex-shrink: 0; }
+    .user-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-chip.master {
+      background: linear-gradient(135deg, #fff7e0, #ffe9a8);
+      border-color: #f0d78a; color: #7a5a00;
+    }
+    html[data-theme="dark"] .user-chip.master {
+      background: linear-gradient(135deg, #3d3210, #4a3d12);
+      border-color: #6b5a1e; color: #ffd966;
+    }
+    .user-chip.master i { color: #b8860b; }
+    html[data-theme="dark"] .user-chip.master i { color: #ffd966; }
+
+    .context-bar {
+      background: #eaf0ff; border: 1px solid #dce6ff; color: #435a94;
+      padding: .75rem 1rem; border-radius: .75rem; font-size: .82rem;
+      margin-bottom: 1.2rem; display: flex; align-items: center; gap: .55rem;
+    }
+    html[data-theme="dark"] .context-bar { background: #1c2a44; border-color: #2b3d5c; color: #b7c7e4; }
+
+    .section-heading { font-size: 1rem; font-weight: 800; margin: 0; }
+    .section-caption { color: var(--muted); font-size: .78rem; margin-top: .2rem; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr));
+      gap: .9rem; margin: 1rem 0 1.4rem; }
+    .kpi-card, .chart-card, .table-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .kpi-card { padding: 1.15rem 1.2rem 1.25rem; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; }
+    .kpi-top { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+    .kpi-label { color: var(--muted); font-size: .82rem; font-weight: 600; }
+    .kpi-icon { width: 2.5rem; height: 2.5rem; display:grid; place-items:center;
+      border-radius: .75rem; font-size: 1.15rem; }
+    .kpi-value { font-size: 2.15rem; font-weight: 800; letter-spacing: -1px;
+      margin-top: 1rem; line-height: 1; }
+    .kpi-pct {
+      display: flex; align-items: baseline; gap: .4rem;
+      font-size: 1.55rem; font-weight: 800; letter-spacing: -.5px;
+      margin-top: .55rem; line-height: 1;
+    }
+    .kpi-pct span {
+      font-size: .82rem; font-weight: 600; color: var(--muted);
+      letter-spacing: 0; text-transform: uppercase;
+    }
+    .kpi-foot { color: var(--muted); font-size: .78rem; margin-top: .5rem; }
+    .kpi-card::after {
+      content:""; position:absolute; width:4.2rem; height:4.2rem; border-radius:50%;
+      right:-1.8rem; bottom:-2.2rem; background: var(--tint);
+    }
+
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
+    .chart-card { padding: 1.2rem 1.2rem .9rem; min-width: 0; }
+    .chart-header { display:flex; justify-content:space-between; align-items:flex-start; gap:.8rem; }
+    .chart-title { font-size: 1rem; font-weight: 800; }
+    .chart-subtitle { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
+    .download-btn { border: 1px solid var(--line); background: var(--card);
+      border-radius: .55rem; color: var(--muted); font-size: .78rem;
+      padding: .45rem .65rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .download-btn:hover { background: var(--canvas); color: var(--ink); }
+    .legend { display:flex; flex-wrap:wrap; gap:.85rem; margin: 1rem 0 .35rem; }
+    .legend-item { display:flex; align-items:center; gap:.4rem;
+      color: var(--muted); font-size: .78rem; font-weight: 600; }
+    .legend-dot { width:.6rem; height:.6rem; border-radius:.2rem; }
+    .chart-wrap { position: relative; height: 320px; }
+    #percentChartWrap { min-height: 340px; }
+
+    .table-card { padding: 1.2rem; }
+    .table-responsive { margin-top: .9rem; }
+    .table { --bs-table-bg: transparent; margin-bottom: 0; font-size: .88rem; color: var(--ink); }
+    .table thead th {
+      color: var(--muted); font-size: .72rem; letter-spacing:.5px;
+      text-transform: uppercase; font-weight: 800;
+      border-bottom: 1px solid var(--line); padding: .8rem .6rem;
+      white-space: nowrap; background: transparent;
+    }
+    .table tbody td { padding: .85rem .6rem; border-color: var(--line);
+      color: var(--ink); vertical-align: middle; }
+    .table tbody tr:last-child td { border-bottom: 0; }
+    .table tbody tr:hover { background: rgba(66,100,198,.05); }
+    .table .school-cell { font-weight: 700; min-width: 12rem; white-space: normal; }
+    .table .num { font-variant-numeric: tabular-nums; text-align: right; }
+    .empty-state { padding: 3.5rem 1rem; text-align:center; color: var(--muted); font-size: .95rem; }
+
+    .footer {
+      display: flex; justify-content: space-between; gap: 1rem;
+      flex-wrap: wrap; padding: 1.5rem .2rem .2rem;
+      color: var(--muted); font-size: .78rem;
+      border-top: 1px solid var(--line); margin-top: 1.5rem;
+    }
+    .footer strong { color: var(--ink); }
+    .footer .copy { display: block; font-size: .72rem; margin-top: .15rem; }
+
+    #loadingOverlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(244,247,251,.82); z-index: 50;
+      align-items: center; justify-content: center; backdrop-filter: blur(3px);
+    }
+    html[data-theme="dark"] #loadingOverlay { background: rgba(13,20,32,.82); }
+    #loadingOverlay.show { display:flex; }
+    .loading-box { background: var(--card); padding: 1.4rem 1.8rem;
+      border-radius: 1rem; box-shadow: var(--shadow);
+      font-size: .95rem; font-weight: 700; color: var(--ink); max-width: 90vw; text-align: center; }
+
+    .sidebar-backdrop {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(0,0,0,.45);
+      opacity: 0; pointer-events: none;
+      transition: opacity .28s ease;
+    }
+
+    /* ============================================================
+       PATCH 1 — Host do PDF sem !important/height/overflow fixos
+       ============================================================ */
+    #pdfReportHost {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1000px;
+      height: auto;
+      z-index: 45;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+    #pdfReportHost > #pdfReport {
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+
+    @media (min-width: 761px) {
+      .app-shell.sidebar-collapsed .sidebar { transform: translateX(-100%); }
+      .app-shell.sidebar-collapsed .main { margin-left: 0; width: 100%; }
+    }
+
+    @media (max-width: 1200px) {
+      .sidebar { width: 250px; }
+      .main { margin-left: 250px; width: calc(100% - 250px); padding: 1.6rem 1.4rem 1rem; }
+      .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .app-shell { flex-direction: column; }
+      .sidebar {
+        position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+        transform: translateX(-100%);
+        transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+        z-index: 40; box-shadow: 4px 0 24px rgba(0,0,0,.3);
+        overflow-y: auto; padding: 1rem; inset: 0 auto 0 0;
+      }
+      .app-shell:not(.sidebar-collapsed) .sidebar { transform: translateX(0); }
+      .app-shell:not(.sidebar-collapsed) .sidebar-backdrop { opacity: 1; pointer-events: auto; }
+      .app-shell .main { margin-left: 0; width: 100%; padding: 1.2rem .9rem; }
+      .brand { padding-bottom: .8rem; }
+      .sidebar .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+      .filter-block { margin: 0; }
+      .side-note { margin-top: .8rem; }
+      h1 { font-size: 1.35rem; }
+      .kpi-grid { gap: .6rem; }
+      .kpi-card { padding: .9rem; }
+      .kpi-value { font-size: 1.7rem; margin-top: .7rem; }
+      .kpi-pct { font-size: 1.25rem; }
+      .chart-card, .table-card { padding: 1rem; }
+      .chart-wrap { height: 280px; }
+      .user-chip { max-width: 160px; font-size: .78rem; }
+    }
+
+    @media (max-width: 420px) {
+      .sidebar .filter-row { grid-template-columns: 1fr; }
+      .a11y-group { width: 100%; justify-content: space-between; }
+      .top-actions > button { flex: 1; justify-content: center; }
+      .hamburger { width: 2.4rem; height: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- LOGIN -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm" autocomplete="on" novalidate>
+      <div class="login-brand">
+        <div class="login-mark" aria-hidden="true"><i class="bi bi-bar-chart-line-fill"></i></div>
+        <div>
+          <div class="login-title">AMI <span style="color:#4366cb">DASHBOARD</span></div>
+          <div class="login-sub">EDUCAÇÃO INFANTIL (2026)</div>
+        </div>
+      </div>
+
+      <h2 class="login-heading">Seja bem-vindo(a)!</h2>
+      <p class="login-hint">Use o INEP cadastrado na sua escola ou as credenciais de administrador.</p>
+
+      <label class="login-label" for="loginUser">Usuário / INEP</label>
+      <input class="login-input" id="loginUser" type="text" autocomplete="username"
+             autofocus required placeholder="Ex.: 000000000">
+
+      <label class="login-label" for="loginPass">Senha</label>
+      <input class="login-input" id="loginPass" type="password" autocomplete="current-password"
+             placeholder="0000">
+
+      <div class="login-error" id="loginError" role="alert" hidden></div>
+
+      <button class="login-btn" type="submit" id="loginBtn">Entrar</button>
+
+      <div class="login-footer">
+        © <span id="loginYear"></span> Todos os direitos reservados @2026 · Diretoria de Avaliação e Monitoramento (DAM)
+      </div>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="app-shell is-hidden" id="appShell">
+    <aside class="sidebar" id="sidebar" role="complementary" aria-label="Filtros de análise">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i class="bi bi-bar-chart-line-fill"></i></div>
+        <div>
+          <div class="brand-name">AMI <span style="color:#91aaff">DASHBOARD</span></div>
+          <div class="brand-sub">EDUCAÇÃO INFANTIL (2026)</div>
+        </div>
+      </div>
+
+      <div class="side-label"><i class="bi bi-sliders me-1"></i> Filtros de análise</div>
+
+      <div class="filter-block" id="networkFilterBlock" hidden>
+        <label class="filter-label" for="networkFilter">Rede / Segmento</label>
+        <select class="form-select" id="networkFilter">
+          <option value="contratada">Creches Contratadas</option>
+          <option value="municipal">Escolas Municipais</option>
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-block">
+          <label class="filter-label" for="schoolFilter">Escola / Local</label>
+          <select class="form-select" id="schoolFilter"><option value="">Todas as escolas</option></select>
+        </div>
+        <div class="filter-block">
+          <label class="filter-label" for="classFilter">Turma</label>
+          <select class="form-select" id="classFilter" disabled><option value="">Todas as turmas</option></select>
+        </div>
+      </div>
+      <div class="side-note" id="sideNote">
+        <i class="bi bi-info-circle me-1"></i> Os filtros são integrados. Ao selecionar uma escola, a lista de turmas é atualizada e todos os indicadores e gráficos são recalculados.
+      </div>
+      <div class="sidebar-bottom"><i class="bi bi-shield-check me-1"></i> Análise local dos dados no navegador</div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <main class="main" id="main-content" role="main">
+      <header class="topline">
+        <div class="title-block">
+          <button class="hamburger" id="sidebarToggle" type="button"
+                  aria-label="Recolher painel lateral" aria-expanded="true" aria-controls="sidebar">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+          <div>
+            <div class="eyebrow">Painel de indicadores educacionais</div>
+            <h1>Avaliação da Aprendizagem</h1>
+            <div class="subtitle">Acompanhamento dos níveis de desempenho por escola e turma.</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="user-chip" id="userChip" hidden>
+            <i class="bi bi-person-circle" aria-hidden="true"></i>
+            <span id="userName">—</span>
+          </div>
+          <div class="a11y-group" role="group" aria-label="Ferramentas de acessibilidade">
+            <button class="btn-icon" id="fontMinus" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte">A−</button>
+            <button class="btn-icon" id="fontPlus" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte">A+</button>
+            <button class="btn-icon" id="dyslexiaToggle" aria-label="Ativar modo dislexia" aria-pressed="false" title="Modo dislexia"><i class="bi bi-book" aria-hidden="true"></i></button>
+            <button class="btn-icon" id="themeToggle" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema"><i class="bi bi-moon-stars-fill" id="themeIcon" aria-hidden="true"></i></button>
+          </div>
+          <button class="btn-soft pdf" id="exportPdf" title="Gerar relatório em PDF com os filtros atuais">
+            <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i> Gerar PDF
+          </button>
+          <button class="btn-soft primary" id="reloadBtn"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i> Recarregar</button>
+          <button class="btn-soft" id="resetFilters"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Limpar</button>
+          <button class="btn-soft" id="logoutBtn" title="Encerrar sessão"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i> Sair</button>
+        </div>
+      </header>
+
+      <div class="context-bar" id="dataStatus" role="status" aria-live="polite">
+        <i class="bi bi-cloud-check" aria-hidden="true"></i>
+        <span>Carregando a base de dados bd_ami.xlsx...</span>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+        <div>
+          <div class="section-heading">Resumo dos resultados</div>
+          <div class="section-caption" id="selectionCaption">Todas as escolas · Todas as turmas</div>
+        </div>
+        <div class="section-caption" id="recordCount">Aguardando dados</div>
+      </div>
+
+      <section class="kpi-grid" aria-label="Indicadores principais">
+        <article class="kpi-card" style="--tint:#eaf0ff" aria-label="Total de estudantes">
+          <div class="kpi-top">
+            <div class="kpi-label">Total de estudantes</div>
+            <div class="kpi-icon" style="background:#eaf0ff;color:#4264c6" aria-hidden="true"><i class="bi bi-people-fill"></i></div>
+          </div>
+          <div class="kpi-value" id="kpiTotal">—</div>
+          <div class="kpi-pct" id="kpiSchools" style="color:#4264c6">—<span>escolas</span></div>
+        </article>
+
+        <article class="kpi-card" style="--tint:#ffefee" aria-label="Estudantes abaixo do crítico">
+          <div class="kpi-top">
+            <div class="kpi-label">Abaixo do crítico</div>
+            <div class="kpi-icon" style="background:#ffefee;color:var(--red)" aria-hidden="true"><i class="bi bi-graph-down-arrow"></i></div>
+          </div>
+          <div class="kpi-value" id="kpiBelow" style="color:var(--red)">—</div>
+          <div class="kpi-pct" id="kpiBelowPct" style="color:var(--red)">—<span>do total</span></div>
+        </article>
+
+        <article class="kpi-card" style="--tint:#fff7e0" aria-label="Estudantes em nível crítico">
+          <div class="kpi-top">
+            <div class="kpi-label">Nível crítico</div>
+            <div class="kpi-icon" style="background:#fff7e0;color:#9a7608" aria-hidden="true"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          </div>
+          <div class="kpi-value" id="kpiCritical" style="color:#9a7608">—</div>
+          <div class="kpi-pct" id="kpiCriticalPct" style="color:#9a7608">—<span>do total</span></div>
+        </article>
+
+        <!-- NOVO CARD: Intermediário (separado) -->
+        <article class="kpi-card" style="--tint:#e8f6ee" aria-label="Estudantes em nível intermediário">
+          <div class="kpi-top">
+            <div class="kpi-label">Intermediário</div>
+            <div class="kpi-icon" style="background:#e8f6ee;color:#3d8b5e" aria-hidden="true"><i class="bi bi-check2-circle"></i></div>
+          </div>
+          <div class="kpi-value" id="kpiIntermediate" style="color:#3d8b5e">—</div>
+          <div class="kpi-pct" id="kpiIntermediatePct" style="color:#3d8b5e">—<span>do total</span></div>
+        </article>
+
+        <!-- NOVO CARD: Desejável (separado) -->
+        <article class="kpi-card" style="--tint:#d4eddc" aria-label="Estudantes em nível desejável">
+          <div class="kpi-top">
+            <div class="kpi-label">Desejável</div>
+            <div class="kpi-icon" style="background:#d4eddc;color:var(--green)" aria-hidden="true"><i class="bi bi-trophy-fill"></i></div>
+          </div>
+          <div class="kpi-value" id="kpiDesirable" style="color:var(--green)">—</div>
+          <div class="kpi-pct" id="kpiDesirablePct" style="color:var(--green)">—<span>do total</span></div>
+        </article>
+      </section>
+
+      <section class="charts-grid" aria-label="Gráficos comparativos">
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Quantidade por categoria</div>
+              <div class="chart-subtitle" id="countChartSubtitle">Comparação entre escolas</div>
+            </div>
+            <button class="download-btn" data-download="countChart" aria-label="Baixar gráfico em PNG"><i class="bi bi-download me-1" aria-hidden="true"></i> PNG</button>
+          </div>
+          <div class="legend" aria-label="Legenda dos níveis">
+            <span class="legend-item"><i class="legend-dot" style="background:var(--red)" aria-hidden="true"></i>Abaixo crítico</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--yellow)" aria-hidden="true"></i>Crítico</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--light-green)" aria-hidden="true"></i>Intermediário</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--green)" aria-hidden="true"></i>Desejável</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="countChart" role="img" aria-label="Gráfico de barras verticais com a quantidade de estudantes por nível de aprendizagem"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Distribuição percentual por nível</div>
+              <div class="chart-subtitle" id="percentChartSubtitle">Composição de cada escola · 100%</div>
+            </div>
+            <button class="download-btn" data-download="percentChart" aria-label="Baixar gráfico em PNG"><i class="bi bi-download me-1" aria-hidden="true"></i> PNG</button>
+          </div>
+          <div class="legend" aria-label="Legenda dos níveis">
+            <span class="legend-item"><i class="legend-dot" style="background:var(--red)" aria-hidden="true"></i>Abaixo crítico</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--yellow)" aria-hidden="true"></i>Crítico</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--light-green)" aria-hidden="true"></i>Intermediário</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--green)" aria-hidden="true"></i>Desejável</span>
+          </div>
+          <div class="chart-wrap" id="percentChartWrap">
+            <canvas id="percentChart" role="img" aria-label="Gráfico de barras horizontais 100% empilhadas com a distribuição percentual dos níveis por escola"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <section class="table-card" aria-label="Detalhamento dos registros">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <div class="section-heading">Detalhamento dos registros</div>
+            <div class="section-caption">Valores consolidados de acordo com os filtros aplicados</div>
+          </div>
+          <button class="btn-soft" id="exportCsv"><i class="bi bi-filetype-csv me-1" aria-hidden="true"></i> Exportar CSV</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Escola</th>
+                <th scope="col">Turma</th>
+                <th scope="col" class="text-end">Abaixo crítico</th>
+                <th scope="col" class="text-end">Crítico</th>
+                <th scope="col" class="text-end">Intermediário</th>
+                <th scope="col" class="text-end">Desejável</th>
+                <th scope="col" class="text-end">Total</th>
+              </tr>
+            </thead>
+            <tbody id="dataTable">
+              <tr><td colspan="7"><div class="empty-state"><i class="bi bi-file-earmark-spreadsheet fs-2 d-block mb-2" aria-hidden="true"></i>Carregando os dados da planilha...</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer" role="contentinfo">
+        <div>
+          <strong>AMI · Painel de Monitoramento da Aprendizagem</strong>
+          <span class="copy">© <span id="currentYear">2025</span> Todos os direitos reservados · Diretoria de Avaliação e Monitoramento (SME/DAM)</span>
+        </div>
+        <span id="lastUpdate">Atualização automática conforme os filtros</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="loadingOverlay" role="status" aria-live="polite">
+    <div class="loading-box"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span> Processando...</div>
+  </div>
+
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <script>
+    (function registerDatalabels() {
+      try {
+        if (window.Chart && window.ChartDataLabels) {
+          window.Chart.register(window.ChartDataLabels);
+          console.log('[AMI] chartjs-plugin-datalabels registrado.');
+        } else {
+          console.warn('[AMI] ChartDataLabels não carregado.');
+        }
+      } catch (err) {
+        console.error('[AMI] Falha ao registrar datalabels:', err);
+      }
+    })();
+    if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
+    if (location.protocol === "file:") {
+      console.warn("[AMI] Você está usando file://. Navegadores bloqueiam fetch/XHR de arquivos locais. Use um servidor HTTP local (ex.: 'python -m http.server').");
+    }
+  </script>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /* ============================================================
+       CONSTANTES
+       ============================================================ */
+    const FILE_NAME  = "bd_ami.xlsx";
+    const LOGIN_FILE = "login.xlsx";
+    const MASTER_USER = "admin";
+    const MASTER_PASS = "@admin";
+    const COLORS = ["#d93b3b", "#e0ab1f", "#7fc79b", "#0f5e3c"];
+    const DL_TEXT = ["#ffffff", "#2a2a2a", "#0a2e1e", "#ffffff"];
+    const LABELS = ["Abaixo do crítico", "Crítico", "Intermediário", "Desejável"];
+    const FIELDS = ["ABAIXO_CRITICO", "CRITICO", "INTERMEDIARIO", "DESEJAVEL"];
+    const FIELD_ALIASES = {
+      LOCAL:          ["LOCAL", "CRECHE", "ESCOLA", "UNIDADE", "SETOR", "ESTABELECIMENTO", "NOME"],
+      TURMA:          ["TURMA", "CLASSE", "GRUPO", "SALA"],
+      ABAIXO_CRITICO: ["ABAIXO_CRITICO", "ABAIXO_DO_CRITICO"],
+      CRITICO:        ["CRITICO"],
+      INTERMEDIARIO:  ["INTERMEDIARIO"],
+      DESEJAVEL:      ["DESEJAVEL"]
+    };
+    const SESSION_KEY = "ami-session";
+    const SIDEBAR_KEY = "ami-sidebar-collapsed";
+
+    /* ===== ABAS DO ARQUIVO bd_ami.xlsx ===== */
+    const SHEET_CONTRATADA = "contratada";
+    const SHEET_MUNICIPAL  = "municipal";
+    const DEFAULT_SHEET    = SHEET_CONTRATADA;
+    const SHEET_LABELS = {
+      [SHEET_CONTRATADA]: "Creches Contratadas",
+      [SHEET_MUNICIPAL]:  "Escolas Municipais"
+    };
+
+    /* PATCH 5: 1000px (margem segura em A4 paisagem) */
+    const REPORT_WIDTH = 1000;
+
+    /* ============================================================
+       ESTADO
+       ============================================================ */
+    let records = [], filteredRecords = [];
+    let countChart = null, percentChart = null;
+    let currentFileName = FILE_NAME;
+    let session = null;
+    let loginUsers = [];
+
+    /* ===== ESTADO — abas ===== */
+    let recordsBySheet = { [SHEET_CONTRATADA]: [], [SHEET_MUNICIPAL]: [] };
+    let activeSheet = DEFAULT_SHEET;
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    const $ = id => document.getElementById(id);
+    const fmt = n => Number(n || 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+    const pct = (n, total) => total
+      ? (100 * n / total).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%"
+      : "0,0%";
+    const cleanText = v => String(v ?? "").replace(/\s+/g, " ").trim();
+    const normalizeHeader = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .trim().toUpperCase()
+      .replace(/\s+/g, "_")
+      .replace(/%/g, "PCT")
+      .replace(/_+/g, "_")
+      .replace(/^_|_$/g, "");
+
+    const rootFS = () => {
+      const v = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      return Number.isFinite(v) && v > 0 ? v : 16;
+    };
+    const chartFS = basePx => Math.max(12, Math.round(basePx * rootFS() / 16));
+    const chartFontFamily = () => document.body.classList.contains("dyslexia")
+      ? "'Open-Dyslexic', 'Atkinson Hyperlegible', sans-serif"
+      : "'DM Sans', sans-serif";
+
+    const getTheme = () => document.documentElement.getAttribute("data-theme") || "light";
+    function getChartTheme() {
+      const dark = getTheme() === "dark";
+      return {
+        text: dark ? "#98a9c0" : "#5a6779",
+        category: dark ? "#d1dbe9" : "#3a4a5f",
+        grid: dark ? "rgba(255,255,255,0.08)" : "rgba(226,232,240,0.85)",
+        tooltipBg: dark ? "#0a1420" : "#14233b",
+        labelLight: dark ? "#e5edf7" : "#1a2433"
+      };
+    }
+
+    function parseNumber(value) {
+      if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+      let s = String(value ?? "").trim().replace(/\s/g, "");
+      if (!s) return 0;
+      if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+      const n = Number(s);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    function setStatus(message, type = "info") {
+      const el = $("dataStatus");
+      const icon = type === "success" ? "bi-check-circle-fill"
+        : type === "error" ? "bi-exclamation-circle-fill" : "bi-info-circle";
+      el.innerHTML = `<i class="bi ${icon}" aria-hidden="true"></i><span>${escapeHtml(message)}</span>`;
+      const dark = getTheme() === "dark";
+      if (type === "error") {
+        el.style.background = dark ? "#3a1e1e" : "#fff0ef";
+        el.style.borderColor = dark ? "#5a2b2b" : "#f4d4d1";
+        el.style.color = dark ? "#ffb4ae" : "#a83b35";
+      } else if (type === "success") {
+        el.style.background = dark ? "#163525" : "#eaf6ef";
+        el.style.borderColor = dark ? "#1f4b32" : "#d6eadc";
+        el.style.color = dark ? "#8fdcae" : "#246c45";
+      } else {
+        el.style.background = dark ? "#1c2a44" : "#eaf0ff";
+        el.style.borderColor = dark ? "#2b3d5c" : "#dce6ff";
+        el.style.color = dark ? "#b7c7e4" : "#4b619c";
+      }
+    }
+
+    /* ============================================================
+       FETCH ROBUSTO
+       ============================================================ */
+    function xhrGetArrayBuffer(url) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.responseType = "arraybuffer";
+        xhr.onload = () => {
+          if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
+            resolve(xhr.response);
+          } else {
+            reject(new Error(`HTTP ${xhr.status} - ${xhr.statusText || "erro"}`));
+          }
+        };
+        xhr.onerror = () => reject(new Error("Erro de rede ao acessar " + url));
+        xhr.ontimeout = () => reject(new Error("Timeout ao acessar " + url));
+        xhr.timeout = 30000;
+        xhr.send();
+      });
+    }
+
+    async function fetchArrayBuffer(url) {
+      let fetchError = null;
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} - ${res.statusText || "erro"}`);
+        return await res.arrayBuffer();
+      } catch (err) {
+        fetchError = err;
+        console.warn(`[AMI] fetch falhou para ${url}:`, err.message);
+      }
+      try {
+        const buf = await xhrGetArrayBuffer(url);
+        console.log(`[AMI] XHR resolveu ${url} (fallback).`);
+        return buf;
+      } catch (xhrErr) {
+        console.warn(`[AMI] XHR também falhou para ${url}:`, xhrErr.message);
+        throw fetchError || xhrErr;
+      }
+    }
+
+    function explainLoadError(err, fileName) {
+      const isFile = location.protocol === "file:";
+      const reason = err?.message || String(err);
+      let hint = "";
+
+      if (isFile) {
+        hint = "Você está abrindo o HTML diretamente (protocolo file://). " +
+               "Navegadores modernos bloqueiam por segurança o carregamento de arquivos locais via JavaScript. " +
+               "SOLUÇÕES: (1) Com Python, abra o terminal na pasta do projeto e execute " +
+               "'python -m http.server 8000', depois acesse http://localhost:8000. " +
+               "(2) Ou instale a extensão 'Live Server' no VS Code e clique em 'Go Live'. " +
+               "(3) Ou use o Firefox, que permite XHR local em algumas versões.";
+      } else if (/404|not found/i.test(reason)) {
+        hint = `O arquivo '${fileName}' não foi encontrado no servidor. ` +
+               `Confira se ele está na mesma pasta do HTML e se o nome está EXATAMENTE igual (maiúsculas/minúsculas importam).`;
+      } else if (/cors/i.test(reason)) {
+        hint = "Erro de CORS. Use um servidor local em vez de abrir o arquivo diretamente.";
+      } else if (/network|failed|timeout/i.test(reason)) {
+        hint = "Erro de rede. Verifique se o servidor local está ativo e se o arquivo existe.";
+      } else {
+        hint = `Verifique se '${fileName}' existe na mesma pasta do HTML e não está corrompido.`;
+      }
+      return `Não foi possível carregar ${fileName}. Motivo: ${reason}. ${hint}`;
+    }
+
+    /* ============================================================
+       LOGIN
+       ============================================================ */
+    async function loadLoginSheet() {
+      try {
+        const buf = await fetchArrayBuffer(LOGIN_FILE);
+        const wb = XLSX.read(buf, { type: "array" });
+        const sh = wb.Sheets[wb.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sh, { defval: "" });
+        loginUsers = rows.map(r => {
+          const o = {};
+          Object.entries(r).forEach(([k, v]) => o[normalizeHeader(k)] = v);
+          return {
+            INEP: cleanText(o.INEP),
+            ESCOLA: cleanText(o.ESCOLA),
+            SENHA: cleanText(o.SENHA)
+          };
+        }).filter(u => u.INEP);
+        console.log(`[AMI] ${LOGIN_FILE} carregado: ${loginUsers.length} usuário(s).`);
+        return true;
+      } catch (err) {
+        console.error(`[AMI] Falha ao carregar ${LOGIN_FILE}:`, err);
+        return false;
+      }
+    }
+
+    function tryLogin(userInput, passInput) {
+      const user = cleanText(userInput);
+      const pass = String(passInput ?? "");
+
+      if (user.toLowerCase() === MASTER_USER.toLowerCase() && pass === MASTER_PASS) {
+        return { ok: true, session: { role: "master", inep: MASTER_USER, escola: null } };
+      }
+
+      const u = loginUsers.find(x => x.INEP.toLowerCase() === user.toLowerCase());
+      if (!u) return { ok: false, msg: "Usuário/INEP não encontrado na base de acesso." };
+      if (!u.ESCOLA) return { ok: false, msg: "Usuário sem escola associada. Contate o administrador." };
+      if ((u.SENHA || "") !== pass) return { ok: false, msg: "Senha incorreta." };
+
+      return { ok: true, session: { role: "school", inep: u.INEP, escola: u.ESCOLA } };
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const btn = $("loginBtn");
+      const errEl = $("loginError");
+      errEl.hidden = true;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span> Validando...';
+
+      try {
+        if (!loginUsers.length) {
+          const ok = await loadLoginSheet();
+          if (!ok) {
+            errEl.innerHTML = `<i class="bi bi-x-circle" aria-hidden="true"></i><span>Não foi possível carregar <strong>${LOGIN_FILE}</strong>. ${explainLoadError(new Error("arquivo não carregado"), LOGIN_FILE)}</span>`;
+            errEl.hidden = false;
+            return;
+          }
+        }
+
+        const result = tryLogin($("loginUser").value, $("loginPass").value);
+        if (!result.ok) {
+          errEl.innerHTML = `<i class="bi bi-x-circle" aria-hidden="true"></i><span>${escapeHtml(result.msg)}</span>`;
+          errEl.hidden = false;
+          $("loginPass").select();
+          return;
+        }
+
+        session = result.session;
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        await enterDashboard();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = "Entrar";
+      }
+    }
+
+    async function enterDashboard() {
+      $("loginScreen").classList.add("is-hidden");
+      $("appShell").classList.remove("is-hidden");
+
+      const chip = $("userChip");
+      chip.hidden = false;
+      if (session.role === "master") {
+        $("userName").textContent = "Administrador";
+        chip.classList.add("master");
+        chip.title = "Sessão de administrador · acesso a todas as escolas";
+        $("sideNote").innerHTML = '<i class="bi bi-shield-lock me-1"></i> Modo administrador: selecione a rede (Contratada ou Municipal) e depois a escola/turma.';
+        $("networkFilterBlock").hidden = false;
+      } else {
+        $("userName").textContent = session.escola || session.inep;
+        chip.classList.remove("master");
+        chip.title = `INEP: ${session.inep} · ${session.escola}`;
+        $("sideNote").innerHTML = '<i class="bi bi-lock me-1"></i> Acesso restrito à sua escola. O filtro de escola está bloqueado e a lista de turmas mostra apenas as suas.';
+        $("networkFilterBlock").hidden = true;
+      }
+
+      initSidebar();
+      await loadWorkbookFromSameFolder();
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      session = null;
+      location.reload();
+    }
+
+    /* ============================================================
+       DADOS
+       ============================================================ */
+    function pickField(obj, aliases) {
+      for (const key of aliases) {
+        if (Object.prototype.hasOwnProperty.call(obj, key) &&
+            obj[key] !== "" && obj[key] !== null && obj[key] !== undefined) {
+          return obj[key];
+        }
+      }
+      return "";
+    }
+
+    function findSheet(workbook, targetName) {
+      const target = normalizeHeader(targetName);
+      const name = workbook.SheetNames.find(n => normalizeHeader(n) === target);
+      if (!name) {
+        throw new Error(
+          `Aba "${targetName}" não encontrada. Abas disponíveis: ${workbook.SheetNames.join(", ")}.`
+        );
+      }
+      return workbook.Sheets[name];
+    }
+
+    function normalizeRows(jsonRows) {
+      if (!jsonRows.length) throw new Error("A primeira aba da planilha está vazia.");
+      const mapped = jsonRows.map(raw => {
+        const obj = {};
+        Object.entries(raw).forEach(([key, value]) => obj[normalizeHeader(key)] = value);
+        return obj;
+      });
+
+      const firstObj = mapped[0];
+      const detected = Object.keys(firstObj);
+      const missing = [];
+      for (const [field, aliases] of Object.entries(FIELD_ALIASES)) {
+        const found = aliases.find(a => Object.prototype.hasOwnProperty.call(firstObj, a));
+        if (!found) {
+          missing.push(`${field} (aceito como: ${aliases.join(" | ")})`);
+        }
+      }
+      if (missing.length) {
+        throw new Error(
+          "Colunas obrigatórias ausentes: " + missing.join("; ") +
+          ". Colunas detectadas na planilha: " + detected.join(", ") + "."
+        );
+      }
+
+      const normalized = mapped.map((r, index) => {
+        const item = {
+          LOCAL: cleanText(pickField(r, FIELD_ALIASES.LOCAL)),
+          TURMA: cleanText(pickField(r, FIELD_ALIASES.TURMA))
+        };
+        FIELDS.forEach(field => {
+          item[field] = parseNumber(pickField(r, FIELD_ALIASES[field]));
+        });
+        if (!item.LOCAL || !item.TURMA) return null;
+        if (FIELDS.some(field => item[field] < 0))
+          throw new Error(`Valor negativo encontrado na linha ${index + 2}.`);
+        return item;
+      }).filter(Boolean);
+
+      if (!normalized.length) throw new Error("Não foram encontrados registros válidos.");
+      return normalized;
+    }
+
+    function recordBelongsToSession(row) {
+      if (!session) return true;
+      if (session.role === "master") return true;
+      return row.LOCAL.toLowerCase() === session.escola.toLowerCase();
+    }
+
+    function populateSchools() {
+      const schoolSelect = $("schoolFilter");
+      const previous = schoolSelect.value;
+
+      let schools;
+      if (session && session.role === "school") {
+        const real = records.map(r => r.LOCAL)
+          .find(l => l.toLowerCase() === session.escola.toLowerCase());
+        schools = real ? [real] : [session.escola];
+      } else {
+        schools = [...new Set(records.map(r => r.LOCAL))]
+          .sort((a, b) => a.localeCompare(b, "pt-BR"));
+      }
+
+      schoolSelect.innerHTML = "";
+      if (!session || session.role === "master") {
+        schoolSelect.add(new Option("Todas as escolas", ""));
+      }
+      schools.forEach(name => schoolSelect.add(new Option(name, name)));
+
+      if (session && session.role === "school") {
+        schoolSelect.value = schools[0];
+        schoolSelect.disabled = true;
+        schoolSelect.setAttribute("aria-disabled", "true");
+      } else {
+        schoolSelect.disabled = false;
+        schoolSelect.removeAttribute("aria-disabled");
+        if ([...schoolSelect.options].some(o => o.value === previous)) {
+          schoolSelect.value = previous;
+        }
+      }
+      populateClasses();
+    }
+
+    function populateClasses() {
+      const selectedSchool = $("schoolFilter").value;
+      const classSelect = $("classFilter");
+      const previous = classSelect.value;
+      classSelect.innerHTML = '<option value="">Todas as turmas</option>';
+      const classes = [...new Set(
+        records.filter(r => {
+          if (selectedSchool) return r.LOCAL === selectedSchool;
+          return recordBelongsToSession(r);
+        }).map(r => r.TURMA)
+      )].sort((a, b) => a.localeCompare(b, "pt-BR"));
+      classes.forEach(name => classSelect.add(new Option(name, name)));
+      classSelect.disabled = !selectedSchool;
+      if (classes.includes(previous)) classSelect.value = previous;
+    }
+
+    function aggregate(list) {
+      const totals = FIELDS.map(field => list.reduce((sum, row) => sum + row[field], 0));
+      return { totals, total: totals.reduce((s, v) => s + v, 0) };
+    }
+
+    function groupData(list, schoolSelected) {
+      const groups = new Map();
+      list.forEach(row => {
+        const key = schoolSelected ? row.TURMA : row.LOCAL;
+        if (!groups.has(key)) groups.set(key, FIELDS.map(() => 0));
+        FIELDS.forEach((field, i) => groups.get(key)[i] += row[field]);
+      });
+      return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+    }
+
+    /* ============================================================
+       GRÁFICOS
+       ============================================================ */
+    function chartOptions({ horizontal = false, stacked = false, percent = false } = {}) {
+      const t = getChartTheme();
+      const valueAxis = {
+        stacked, beginAtZero: true, max: percent ? 100 : undefined,
+        grid: { color: t.grid, drawTicks: false },
+        ticks: {
+          color: t.text, padding: 6,
+          font: { size: chartFS(13), family: chartFontFamily() },
+          callback: v => percent ? v + "%" : fmt(v)
+        },
+        border: { display: false }
+      };
+      const categoryAxis = {
+        stacked, grid: { display: false },
+        ticks: {
+          color: t.category, padding: 8,
+          font: { size: chartFS(13), family: chartFontFamily(), weight: "600" },
+          maxRotation: horizontal ? 0 : 30, minRotation: 0, autoSkip: false
+        },
+        border: { display: false }
+      };
+      return {
+        responsive: true, maintainAspectRatio: false,
+        indexAxis: horizontal ? "y" : "x",
+        interaction: { mode: "index", intersect: false },
+        layout: { padding: { top: horizontal ? 8 : 30, right: 16, left: 8, bottom: 4 } },
+        plugins: {
+          legend: { display: false },
+          datalabels: { display: true },
+          tooltip: {
+            backgroundColor: t.tooltipBg, padding: 12, cornerRadius: 9,
+            titleFont: { family: chartFontFamily(), size: chartFS(13), weight: 700 },
+            bodyFont: { family: chartFontFamily(), size: chartFS(12) },
+            callbacks: {
+              label: ctx => {
+                const v = ctx.parsed[horizontal ? "x" : "y"];
+                return `${ctx.dataset.label}: ${percent ? v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%" : fmt(v)}`;
+              }
+            }
+          }
+        },
+        scales: horizontal ? { x: valueAxis, y: categoryAxis } : { x: categoryAxis, y: valueAxis }
+      };
+    }
+
+    function buildCharts(groups) {
+      const labels = groups.map(([name]) => name);
+      const t = getChartTheme();
+
+      const countDatasets = FIELDS.map((field, i) => ({
+        label: LABELS[i],
+        data: groups.map(([, values]) => values[i]),
+        backgroundColor: COLORS[i],
+        borderRadius: 6, borderSkipped: false, maxBarThickness: 52,
+        datalabels: {
+          display: true, anchor: "end", align: "top", offset: 6, clamp: true,
+          color: t.labelLight,
+          font: { size: chartFS(14), weight: 700, family: chartFontFamily() },
+          formatter: v => (v != null && v > 0) ? fmt(v) : ""
+        }
+      }));
+
+      const percentDatasets = FIELDS.map((field, i) => ({
+        label: LABELS[i],
+        data: groups.map(([, values]) => {
+          const total = values.reduce((a, b) => a + b, 0);
+          return total ? values[i] / total * 100 : 0;
+        }),
+        backgroundColor: COLORS[i],
+        borderRadius: 3, borderSkipped: false, maxBarThickness: 42,
+        datalabels: {
+          display: true, anchor: "center", align: "center",
+          color: DL_TEXT[i],
+          font: { size: chartFS(13), weight: 800, family: chartFontFamily() },
+          formatter: v => (v != null && v >= 5) ? v.toFixed(1).replace(".", ",") + "%" : ""
+        }
+      }));
+
+      if (countChart) { countChart.destroy(); countChart = null; }
+      if (percentChart) { percentChart.destroy(); percentChart = null; }
+
+      countChart = new Chart($("countChart"), {
+        type: "bar", data: { labels, datasets: countDatasets },
+        options: chartOptions({ horizontal: false, stacked: false, percent: false })
+      });
+
+      percentChart = new Chart($("percentChart"), {
+        type: "bar", data: { labels, datasets: percentDatasets },
+        options: chartOptions({ horizontal: true, stacked: true, percent: true })
+      });
+
+      const wrap = $("percentChartWrap");
+      const rows = Math.max(1, labels.length);
+      wrap.style.height = Math.min(580, Math.max(300, rows * 62 + 90)) + "px";
+    }
+
+    function renderTable(list) {
+      const tbody = $("dataTable");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="bi bi-search fs-2 d-block mb-2" aria-hidden="true"></i>Nenhum registro corresponde aos filtros selecionados.</div></td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(row => {
+        const total = FIELDS.reduce((sum, f) => sum + row[f], 0);
+        return `<tr>
+          <td class="school-cell">${escapeHtml(row.LOCAL)}</td>
+          <td>${escapeHtml(row.TURMA)}</td>
+          ${FIELDS.map(f => `<td class="num">${fmt(row[f])}</td>`).join("")}
+          <td class="num fw-bold">${fmt(total)}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function render() {
+      if (!records.length) return;
+      const school = $("schoolFilter").value;
+      const turma = $("classFilter").value;
+
+      filteredRecords = records.filter(row => {
+        if (!recordBelongsToSession(row)) return false;
+        if (school && row.LOCAL !== school) return false;
+        if (turma && row.TURMA !== turma) return false;
+        return true;
+      });
+
+      const { totals, total } = aggregate(filteredRecords);
+      const schoolCount = new Set(filteredRecords.map(r => r.LOCAL)).size;
+
+      $("kpiTotal").textContent = fmt(total);
+      $("kpiSchools").innerHTML = `${schoolCount}<span>${schoolCount === 1 ? "escola" : "escolas"}</span>`;
+      $("kpiBelow").textContent = fmt(totals[0]);
+      $("kpiBelowPct").innerHTML = `${pct(totals[0], total)}<span>do total</span>`;
+      $("kpiCritical").textContent = fmt(totals[1]);
+      $("kpiCriticalPct").innerHTML = `${pct(totals[1], total)}<span>do total</span>`;
+
+      /* NOVO: separação dos cards intermediário / desejável */
+      $("kpiIntermediate").textContent = fmt(totals[2]);
+      $("kpiIntermediatePct").innerHTML = `${pct(totals[2], total)}<span>do total</span>`;
+      $("kpiDesirable").textContent = fmt(totals[3]);
+      $("kpiDesirablePct").innerHTML = `${pct(totals[3], total)}<span>do total</span>`;
+
+      $("selectionCaption").textContent = `${school || "Todas as escolas"} · ${turma || "Todas as turmas"}`;
+      $("recordCount").textContent = `${filteredRecords.length} registro(s) · ${schoolCount} escola(s)`;
+      $("countChartSubtitle").textContent =
+        school ? "Comparação entre turmas da escola selecionada" : "Comparação entre escolas";
+      $("percentChartSubtitle").textContent =
+        turma ? "Composição percentual da turma selecionada · 100%"
+          : school ? "Composição percentual por turma · 100%"
+          : "Composição percentual por escola · 100%";
+
+      buildCharts(groupData(filteredRecords, Boolean(school)));
+      renderTable(filteredRecords);
+      $("lastUpdate").textContent = "Dados atualizados em " + new Date().toLocaleString("pt-BR");
+    }
+
+    /* ============================================================
+       CARREGAMENTO DE DADOS
+       ============================================================ */
+    async function loadWorkbookFromSameFolder() {
+      $("loadingOverlay").classList.add("show");
+      try {
+        const buffer = await fetchArrayBuffer(FILE_NAME);
+        const workbook = XLSX.read(buffer, { type: "array" });
+
+        const sheetContratada = findSheet(workbook, SHEET_CONTRATADA);
+        const sheetMunicipal  = findSheet(workbook, SHEET_MUNICIPAL);
+
+        const rowsContratada = XLSX.utils.sheet_to_json(sheetContratada, { defval: "" });
+        const rowsMunicipal  = XLSX.utils.sheet_to_json(sheetMunicipal,  { defval: "" });
+
+        if (!rowsContratada.length && !rowsMunicipal.length) {
+          throw new Error("Ambas as abas (contratada e municipal) estão vazias.");
+        }
+
+        recordsBySheet[SHEET_CONTRATADA] = rowsContratada.length ? normalizeRows(rowsContratada) : [];
+        recordsBySheet[SHEET_MUNICIPAL]  = rowsMunicipal.length  ? normalizeRows(rowsMunicipal)  : [];
+
+        const isAdmin = session?.role === "master";
+        const networkBlock  = $("networkFilterBlock");
+        const networkSelect = $("networkFilter");
+
+        if (isAdmin) {
+          networkBlock.hidden = false;
+          const wanted = networkSelect.value || DEFAULT_SHEET;
+          activeSheet = (wanted === SHEET_MUNICIPAL) ? SHEET_MUNICIPAL : SHEET_CONTRATADA;
+          networkSelect.value = activeSheet;
+        } else {
+          networkBlock.hidden = true;
+          const escola = (session?.escola || "").toLowerCase();
+          const inContratada = recordsBySheet[SHEET_CONTRATADA]
+            .some(r => r.LOCAL.toLowerCase() === escola);
+          const inMunicipal  = recordsBySheet[SHEET_MUNICIPAL]
+            .some(r => r.LOCAL.toLowerCase() === escola);
+
+          if (inContratada)      activeSheet = SHEET_CONTRATADA;
+          else if (inMunicipal)  activeSheet = SHEET_MUNICIPAL;
+          else                   activeSheet = DEFAULT_SHEET;
+        }
+
+        records = recordsBySheet[activeSheet] || [];
+        currentFileName = FILE_NAME;
+        populateSchools();
+        render();
+
+        const totalContratada = recordsBySheet[SHEET_CONTRATADA].length;
+        const totalMunicipal  = recordsBySheet[SHEET_MUNICIPAL].length;
+        const totalGeral      = totalContratada + totalMunicipal;
+        const sheetLabel      = SHEET_LABELS[activeSheet] || activeSheet;
+        const roleInfo = session?.role === "master"
+          ? " · modo administrador"
+          : session?.role === "school"
+            ? ` · ${session.escola}`
+            : "";
+
+        setStatus(
+          `Base carregada: ${currentFileName} · ${totalGeral} registros totais ` +
+          `(${totalContratada} em "${SHEET_LABELS[SHEET_CONTRATADA]}" + ${totalMunicipal} em "${SHEET_LABELS[SHEET_MUNICIPAL]}") · ` +
+          `Exibindo ${sheetLabel}: ${records.length} registros · ` +
+          `${new Set(records.map(r => r.LOCAL)).size} escolas${roleInfo}.`,
+          "success"
+        );
+        console.log(`[AMI] ${FILE_NAME}: contratada=${totalContratada}, municipal=${totalMunicipal}, ativo=${activeSheet}.`);
+      } catch (error) {
+        const msg = explainLoadError(error, FILE_NAME);
+        setStatus(msg, "error");
+        console.error(`[AMI] Erro ao carregar ${FILE_NAME}:`, error);
+        $("dataTable").innerHTML = `
+          <tr><td colspan="7">
+            <div class="empty-state">
+              <i class="bi bi-file-earmark-excel fs-2 d-block mb-2" aria-hidden="true"></i>
+              <strong>Base não carregada.</strong><br>
+              <span style="font-size:.85rem;max-width:640px;display:inline-block;margin-top:.5rem;">
+                ${escapeHtml(msg)}
+              </span>
+              <div style="margin-top:1rem;">
+                <button class="btn-soft primary" onclick="document.getElementById('reloadBtn').click()">
+                  <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i> Tentar novamente
+                </button>
+              </div>
+            </div>
+          </td></tr>`;
+        $("recordCount").textContent = "Base não carregada";
+      } finally {
+        $("loadingOverlay").classList.remove("show");
+      }
+    }
+
+    /* ============================================================
+       PREFERÊNCIAS
+       ============================================================ */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const pressed = theme === "dark";
+      $("themeToggle").setAttribute("aria-pressed", String(pressed));
+      $("themeToggle").setAttribute("aria-label", pressed ? "Ativar modo claro" : "Ativar modo escuro");
+      $("themeIcon").className = pressed ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+      document.querySelector('meta[name="theme-color"]')
+        .setAttribute("content", pressed ? "#0d1420" : "#14233b");
+      localStorage.setItem("ami-theme", theme);
+      if (records.length) render();
+    }
+
+    function applyDyslexia(on) {
+      document.body.classList.toggle("dyslexia", on);
+      $("dyslexiaToggle").setAttribute("aria-pressed", String(on));
+      $("dyslexiaToggle").setAttribute("aria-label", on ? "Desativar modo dislexia" : "Ativar modo dislexia");
+      localStorage.setItem("ami-dyslexia", on ? "1" : "0");
+      if (records.length) render();
+    }
+
+    const FS_STEPS = ["md", "lg", "xl"];
+    function applyFontSize(step) {
+      if (!FS_STEPS.includes(step)) step = "md";
+      document.documentElement.setAttribute("data-fs", step);
+      localStorage.setItem("ami-fs", step);
+      if (records.length) render();
+    }
+    function stepFont(dir) {
+      const cur = document.documentElement.getAttribute("data-fs") || "md";
+      const i = FS_STEPS.indexOf(cur);
+      applyFontSize(FS_STEPS[Math.max(0, Math.min(FS_STEPS.length - 1, i + dir))]);
+    }
+
+    /* ============================================================
+       SIDEBAR
+       ============================================================ */
+    function initSidebar() {
+      const saved = localStorage.getItem(SIDEBAR_KEY);
+      const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+      if (saved === null) {
+        if (isMobile) $("appShell").classList.add("sidebar-collapsed");
+      } else if (saved === "1") {
+        $("appShell").classList.add("sidebar-collapsed");
+      }
+      updateHamburgerAria();
+    }
+
+    function toggleSidebar() {
+      const shell = $("appShell");
+      const collapsed = shell.classList.toggle("sidebar-collapsed");
+      localStorage.setItem(SIDEBAR_KEY, collapsed ? "1" : "0");
+      updateHamburgerAria();
+    }
+
+    function updateHamburgerAria() {
+      const collapsed = $("appShell").classList.contains("sidebar-collapsed");
+      const btn = $("sidebarToggle");
+      btn.setAttribute("aria-expanded", String(!collapsed));
+      btn.setAttribute("aria-label", collapsed ? "Abrir painel lateral" : "Recolher painel lateral");
+    }
+
+    /* ============================================================
+       RELATÓRIO PDF — A4 PAISAGEM
+       ============================================================ */
+    function slugify(str) {
+      return String(str || "")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .toLowerCase() || "escola";
+    }
+
+    function getReportSchoolName() {
+      if (session?.role === "school") return session.escola;
+      const sel = $("schoolFilter").value;
+      return sel || "Todas as escolas";
+    }
+
+    function getReportInep() {
+      if (session?.role === "school") return session.inep;
+      return "—";
+    }
+
+    function getReportClasses() {
+      const turmaSel = $("classFilter").value;
+      if (turmaSel) return turmaSel;
+
+      const sel = $("schoolFilter").value;
+      const pool = records.filter(r => {
+        if (!recordBelongsToSession(r)) return false;
+        if (sel && r.LOCAL !== sel) return false;
+        return true;
+      });
+      const classes = [...new Set(pool.map(r => r.TURMA))]
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+      if (!classes.length) return "Todas as turmas";
+      if (classes.length > 12) {
+        return classes.slice(0, 12).join(", ") + ` … (+${classes.length - 12} turmas)`;
+      }
+      return classes.join(", ");
+    }
+
+    function safeChartImage(chart) {
+      try {
+        if (!chart) return "";
+        if (!chart.data || !chart.data.datasets || chart.data.datasets.length === 0) return "";
+        if (!chart.data.labels || chart.data.labels.length === 0) return "";
+        chart.update("none");
+        const url = chart.toBase64Image("image/png", 1);
+        return url && url.length > 100 ? url : "";
+      } catch (e) {
+        console.warn("[AMI] Falha ao capturar gráfico:", e);
+        return "";
+      }
+    }
+
+    async function captureChartsForPDF() {
+      const countWrap = $("countChart") ? $("countChart").parentElement : null;
+      const percentWrap = $("percentChartWrap");
+      const origCount = countWrap ? countWrap.style.height : "";
+      const origPercent = percentWrap ? percentWrap.style.height : "";
+
+      try {
+        if (countWrap) countWrap.style.height = "280px";
+        if (percentWrap) percentWrap.style.height = "280px";
+
+        if (countChart) { countChart.resize(); countChart.update("none"); }
+        if (percentChart) { percentChart.resize(); percentChart.update("none"); }
+
+        await new Promise(r => setTimeout(r, 700));
+
+        const countImg = safeChartImage(countChart);
+        const percentImg = safeChartImage(percentChart);
+
+        console.log(`[AMI] Charts capturados: count=${countImg.length}b, percent=${percentImg.length}b`);
+        if (!countImg) console.warn("[AMI] Gráfico 1 vazio!");
+        if (!percentImg) console.warn("[AMI] Gráfico 2 vazio!");
+
+        return { countImg, percentImg };
+      } finally {
+        if (countWrap) countWrap.style.height = origCount;
+        if (percentWrap) percentWrap.style.height = origPercent;
+        if (countChart) countChart.resize();
+        if (percentChart) percentChart.resize();
+      }
+    }
+
+    function buildReportElement(countImg, percentImg) {
+      const escola = getReportSchoolName();
+      const inep = getReportInep();
+      const turmas = getReportClasses();
+      const { totals, total } = aggregate(filteredRecords);
+      const schoolCount = new Set(filteredRecords.map(r => r.LOCAL)).size;
+      const now = new Date().toLocaleString("pt-BR");
+      const roleLabel = session?.role === "master" ? "Administrador" : "Escola";
+
+      console.log(`[AMI] Gráficos recebidos: count=${countImg.length}b, percent=${percentImg.length}b`);
+
+      /* NOVO: 5 KPIs — intermediário e desejável separados */
+      const kpis = [
+        { label: "Total de estudantes", value: fmt(total),
+          pct: `${schoolCount} ${schoolCount === 1 ? "escola" : "escolas"}`,
+          color: "#4264c6" },
+        { label: "Abaixo do crítico", value: fmt(totals[0]),
+          pct: `${pct(totals[0], total)} do total`, color: "#d93b3b" },
+        { label: "Nível crítico", value: fmt(totals[1]),
+          pct: `${pct(totals[1], total)} do total`, color: "#9a7608" },
+        { label: "Intermediário", value: fmt(totals[2]),
+          pct: `${pct(totals[2], total)} do total`, color: "#3d8b5e" },
+        { label: "Desejável", value: fmt(totals[3]),
+          pct: `${pct(totals[3], total)} do total`, color: "#0f5e3c" }
+      ];
+
+      const rows = filteredRecords.length
+        ? filteredRecords.map(r => {
+            const tot = FIELDS.reduce((s, f) => s + r[f], 0);
+            return `<tr>
+              <td class="rpt-td-school">${escapeHtml(r.LOCAL)}</td>
+              <td>${escapeHtml(r.TURMA)}</td>
+              <td class="rpt-td-num">${fmt(r.ABAIXO_CRITICO)}</td>
+              <td class="rpt-td-num">${fmt(r.CRITICO)}</td>
+              <td class="rpt-td-num">${fmt(r.INTERMEDIARIO)}</td>
+              <td class="rpt-td-num">${fmt(r.DESEJAVEL)}</td>
+              <td class="rpt-td-num rpt-td-total">${fmt(tot)}</td>
+            </tr>`;
+          }).join("")
+        : `<tr><td colspan="7" class="rpt-empty">Nenhum registro para os filtros selecionados.</td></tr>`;
+
+      const wrap = document.createElement("div");
+      wrap.id = "pdfReport";
+      wrap.style.cssText = `
+        width: ${REPORT_WIDTH}px; background: #ffffff; padding: 16px 22px;
+        box-sizing: border-box;
+        margin: 0; padding-left: 22px; padding-right: 22px;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #1a2433; font-size: 11px; line-height: 1.4;
+        text-rendering: geometricPrecision;
+      `;
+
+      wrap.innerHTML = `
+        <style>
+          #pdfReport * { box-sizing: border-box; }
+          #pdfReport, #pdfReport * {
+            text-rendering: geometricPrecision;
+            -webkit-font-smoothing: antialiased;
+            text-shadow: none !important;
+          }
+          #pdfReport .rpt-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            padding-bottom: 8px; border-bottom: 2px solid #14233b; margin-bottom: 10px;
+          }
+          #pdfReport .rpt-brand { display: flex; align-items: center; gap: 10px; }
+          #pdfReport .rpt-mark {
+            width: 36px; height: 36px; border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            background: #14233b; color: #fff; font-size: 13px; font-weight: 800;
+            letter-spacing: .5px;
+          }
+          #pdfReport .rpt-brand-name { font-size: 15px; font-weight: 800; letter-spacing: -0.3px; }
+          #pdfReport .rpt-brand-sub {
+            font-size: 8px; color: #5a6779; letter-spacing: 1.3px;
+            text-transform: uppercase; margin-top: 2px;
+          }
+          #pdfReport .rpt-meta {
+            text-align: right; font-size: 9px; color: #5a6779; line-height: 1.55;
+          }
+          #pdfReport .rpt-meta strong { color: #1a2433; }
+          #pdfReport h1 {
+            font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
+            margin: 0 0 3px 0; color: #14233b;
+          }
+          #pdfReport .rpt-sub { font-size: 10px; color: #5a6779; margin-bottom: 10px; }
+          #pdfReport .rpt-info-grid {
+            display: grid; grid-template-columns: 1fr 0.7fr 1.6fr;
+            gap: 8px; margin-bottom: 10px;
+          }
+          #pdfReport .rpt-info-item {
+            background: #f4f7fb; border: 1px solid #e2e8f0;
+            padding: 8px 11px; border-radius: 8px;
+          }
+          #pdfReport .rpt-info-label {
+            font-size: 8px; color: #5a6779; text-transform: uppercase;
+            letter-spacing: 0.7px; font-weight: 700; margin-bottom: 3px;
+          }
+          #pdfReport .rpt-info-value {
+            font-size: 11px; font-weight: 700; color: #1a2433;
+            word-break: break-word; line-height: 1.3;
+          }
+          #pdfReport .rpt-section-title {
+            font-size: 13px; font-weight: 800; color: #14233b;
+            margin: 10px 0 8px 0; padding-bottom: 5px;
+            border-bottom: 1.5px solid #14233b;
+          }
+          #pdfReport .rpt-section-title:first-of-type { margin-top: 0; }
+          #pdfReport .rpt-kpi-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            gap: 9px; margin-bottom: 6px;
+          }
+          #pdfReport .rpt-kpi {
+            background: #ffffff; border: 1px solid #e2e8f0;
+            border-radius: 10px; padding: 10px 12px 12px;
+          }
+          #pdfReport .rpt-kpi-label {
+            font-size: 9px; color: #5a6779; font-weight: 700; margin-bottom: 6px;
+            text-transform: uppercase; letter-spacing: .4px;
+          }
+          #pdfReport .rpt-kpi-value {
+            font-size: 26px; font-weight: 800; letter-spacing: -0.9px;
+            line-height: 1; margin-bottom: 5px;
+          }
+          #pdfReport .rpt-kpi-pct {
+            font-size: 15px; font-weight: 800; letter-spacing: -0.3px;
+          }
+          #pdfReport .rpt-charts-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px; margin-bottom: 4px;
+          }
+          #pdfReport .rpt-chart-block {
+            background: #ffffff; border: 1px solid #e2e8f0;
+            border-radius: 10px; padding: 9px 11px;
+          }
+          #pdfReport .rpt-chart-title {
+            font-size: 10px; font-weight: 800; margin: 0 0 7px 0; color: #1a2433;
+            padding-bottom: 5px; border-bottom: 1px solid #e2e8f0;
+          }
+          #pdfReport .rpt-chart-block img {
+            max-width: 100%; max-height: 280px;
+            width: auto; height: auto; display: block; margin: 0 auto;
+            object-fit: contain;
+          }
+          #pdfReport .rpt-page-break {
+            page-break-before: always;
+            break-before: page;
+            height: 0; line-height: 0;
+          }
+          #pdfReport .rpt-table {
+            width: 100%; border-collapse: collapse; font-size: 10px;
+            border: 1px solid #e2e8f0;
+          }
+          #pdfReport .rpt-table thead { background: #14233b; color: #ffffff; }
+          #pdfReport .rpt-table th {
+            padding: 8px 10px; text-align: left; font-size: 8.5px;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            font-weight: 700; white-space: nowrap;
+            text-shadow: none;
+            -webkit-text-stroke: 0;
+          }
+          #pdfReport .rpt-table th.rpt-td-num { text-align: right; }
+          #pdfReport .rpt-table td {
+            padding: 7px 10px; border-bottom: 1px solid #e2e8f0;
+            color: #1a2433; vertical-align: middle;
+          }
+          #pdfReport .rpt-table tbody tr:nth-child(even) { background: #f8fafc; }
+          #pdfReport .rpt-table tbody tr:last-child td { border-bottom: 0; }
+          #pdfReport .rpt-td-school { font-weight: 700; }
+          #pdfReport .rpt-td-num { text-align: right; font-variant-numeric: tabular-nums; }
+          #pdfReport .rpt-td-total { font-weight: 800; }
+          #pdfReport .rpt-empty {
+            text-align: center; color: #5a6779; padding: 22px !important;
+          }
+          #pdfReport .rpt-footer {
+            margin-top: 14px; padding-top: 8px; border-top: 1px solid #e2e8f0;
+            display: flex; justify-content: space-between;
+            font-size: 8.5px; color: #5a6779;
+          }
+        </style>
+
+        <div class="rpt-header">
+          <div class="rpt-brand">
+            <div class="rpt-mark">AMI</div>
+            <div>
+              <div class="rpt-brand-name">AMI · Painel de Monitoramento</div>
+              <div class="rpt-brand-sub">Avaliação da Aprendizagem</div>
+            </div>
+          </div>
+          <div class="rpt-meta">
+            <div><strong>Gerado em:</strong> ${escapeHtml(now)}</div>
+            <div><strong>Sessão:</strong> ${escapeHtml(roleLabel)}</div>
+            <div><strong>Filtros:</strong> ${escapeHtml(turmas)}</div>
+          </div>
+        </div>
+
+        <h1>Relatório de Avaliação da Aprendizagem</h1>
+        <div class="rpt-sub">Acompanhamento dos níveis de desempenho por escola e turma</div>
+
+        <div class="rpt-info-grid">
+          <div class="rpt-info-item">
+            <div class="rpt-info-label">Escola / Creche</div>
+            <div class="rpt-info-value">${escapeHtml(escola)}</div>
+          </div>
+          <div class="rpt-info-item">
+            <div class="rpt-info-label">INEP</div>
+            <div class="rpt-info-value">${escapeHtml(inep)}</div>
+          </div>
+          <div class="rpt-info-item">
+            <div class="rpt-info-label">Turmas · ${filteredRecords.length} registro(s)</div>
+            <div class="rpt-info-value">${escapeHtml(turmas)}</div>
+          </div>
+        </div>
+
+        <h2 class="rpt-section-title">1. Resumo dos resultados</h2>
+        <div class="rpt-kpi-grid">
+          ${kpis.map(k => `
+            <div class="rpt-kpi">
+              <div class="rpt-kpi-label">${escapeHtml(k.label)}</div>
+              <div class="rpt-kpi-value" style="color:${k.color}">${k.value}</div>
+              <div class="rpt-kpi-pct" style="color:${k.color}">${k.pct}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <h2 class="rpt-section-title">2. Análise gráfica</h2>
+        <div class="rpt-charts-row">
+          <div class="rpt-chart-block">
+            <div class="rpt-chart-title">2.1 Quantidade por categoria</div>
+            ${countImg
+              ? `<img src="${countImg}" alt="Gráfico de quantidade por categoria" />`
+              : '<div class="rpt-empty">Gráfico indisponível</div>'}
+          </div>
+          <div class="rpt-chart-block">
+            <div class="rpt-chart-title">2.2 Distribuição percentual por nível</div>
+            ${percentImg
+              ? `<img src="${percentImg}" alt="Gráfico de distribuição percentual" />`
+              : '<div class="rpt-empty">Gráfico indisponível</div>'}
+          </div>
+        </div>
+
+        <div class="rpt-page-break"></div>
+        <h2 class="rpt-section-title">3. Detalhamento dos registros</h2>
+        <table class="rpt-table">
+          <thead>
+            <tr>
+              <th>Escola</th>
+              <th>Turma</th>
+              <th class="rpt-td-num">Abaixo crítico</th>
+              <th class="rpt-td-num">Crítico</th>
+              <th class="rpt-td-num">Intermediário</th>
+              <th class="rpt-td-num">Desejável</th>
+              <th class="rpt-td-num">Total</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+
+        <div class="rpt-footer">
+          <div>AMI · Painel de Monitoramento da Aprendizagem · © ${new Date().getFullYear()}</div>
+          <div>Diretoria de Avaliação e Monitoramento (SME/DAM)</div>
+        </div>
+      `;
+
+      return wrap;
+    }
+
+    async function generatePDFReport() {
+      if (!records.length) {
+        setStatus("Carregue a base de dados antes de gerar o relatório.", "error");
+        return;
+      }
+      if (typeof html2pdf === "undefined") {
+        setStatus("Biblioteca de PDF não carregada. Verifique sua conexão e recarregue a página.", "error");
+        return;
+      }
+
+      const btn = $("exportPdf");
+      const originalHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> Gerando...';
+
+      const appShell = $("appShell");
+      const loginScreen = $("loginScreen");
+      const loadingOverlay = $("loadingOverlay");
+      const savedAppStyle = appShell.getAttribute("style") || "";
+      const savedLoginStyle = loginScreen.getAttribute("style") || "";
+      const savedScrollX = window.scrollX;
+      const savedScrollY = window.scrollY;
+
+      let host = null;
+
+      try {
+        const { countImg, percentImg } = await captureChartsForPDF();
+
+        const reportEl = buildReportElement(countImg, percentImg);
+
+        appShell.style.setProperty("display", "none", "important");
+        loginScreen.style.setProperty("display", "none", "important");
+        loadingOverlay.classList.add("show");
+
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        host = document.createElement("div");
+        host.id = "pdfReportHost";
+        host.style.cssText = `
+          position: absolute !important;
+          top: 0 !important;
+          left: 0 !important;
+          width: ${REPORT_WIDTH}px !important;
+          height: auto !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          background: #ffffff !important;
+          z-index: 999999 !important;
+        `;
+        host.appendChild(reportEl);
+        document.body.appendChild(host);
+
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (_) {}
+        }
+        const imgs = reportEl.querySelectorAll("img");
+        await Promise.all(Array.from(imgs).map(img =>
+          img.complete && img.naturalWidth > 0
+            ? Promise.resolve()
+            : new Promise(r => { img.onload = img.onerror = r; })
+        ));
+
+        await new Promise(r => setTimeout(r, 700));
+
+        const rect = reportEl.getBoundingClientRect();
+        console.log(`[AMI] Report rect: ${rect.width}×${rect.height} at (${rect.left}, ${rect.top})`);
+        console.log(`[AMI] Gráficos: count=${countImg.length}b, percent=${percentImg.length}b, ` +
+                    `${filteredRecords.length} registros, ${imgs.length} imagens`);
+
+        if (rect.width < 100 || rect.height < 100) {
+          throw new Error(`Relatório com dimensões inválidas: ${rect.width}×${rect.height}`);
+        }
+        if (rect.left !== 0 || rect.top !== 0) {
+          console.warn(`[AMI] AVISO: relatório não está em (0,0) - está em (${rect.left}, ${rect.top})`);
+        }
+
+        const schoolName = getReportSchoolName();
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const fileName = `relatorio_AMI_${slugify(schoolName)}_${dateStr}.pdf`;
+
+        const opt = {
+          margin: [8, 6, 8, 6],
+          filename: fileName,
+          image: { type: "jpeg", quality: 0.95 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            logging: false,
+            scrollX: 0,
+            scrollY: 0,
+            x: 0,
+            y: 0,
+            width: REPORT_WIDTH,
+            height: rect.height,
+            windowWidth: REPORT_WIDTH,
+            windowHeight: rect.height,
+            onclone: (clonedDoc) => {
+              ["appShell", "loginScreen", "loadingOverlay"].forEach(id => {
+                const el = clonedDoc.getElementById(id);
+                if (el) el.style.setProperty("display", "none", "important");
+              });
+              const vw = clonedDoc.querySelector("[vw]");
+              if (vw) vw.style.setProperty("display", "none", "important");
+              const skip = clonedDoc.querySelector(".skip-link");
+              if (skip) skip.style.setProperty("display", "none", "important");
+
+              const hst = clonedDoc.getElementById("pdfReportHost");
+              if (hst) {
+                hst.style.setProperty("position", "absolute", "important");
+                hst.style.setProperty("top", "0", "important");
+                hst.style.setProperty("left", "0", "important");
+                hst.style.setProperty("margin", "0", "important");
+                hst.style.setProperty("padding", "0", "important");
+                hst.style.setProperty("width", REPORT_WIDTH + "px", "important");
+                hst.style.setProperty("height", "auto", "important");
+                hst.style.setProperty("overflow", "visible", "important");
+                hst.style.setProperty("display", "block", "important");
+                hst.style.setProperty("transform", "none", "important");
+                hst.style.setProperty("z-index", "999999", "important");
+              }
+
+              const b = clonedDoc.body;
+              if (b) {
+                b.style.setProperty("margin", "0", "important");
+                b.style.setProperty("padding", "0", "important");
+              }
+            }
+          },
+          jsPDF: { unit: "mm", format: "a4", orientation: "landscape", compress: true },
+          pagebreak: {
+            mode: ["css", "legacy"],
+            avoid: ["tr", "img", ".rpt-kpi", ".rpt-chart-block", ".rpt-info-item"]
+          }
+        };
+
+        await html2pdf().set(opt).from(reportEl).save();
+        setStatus("Relatório PDF gerado com sucesso.", "success");
+        console.log(`[AMI] PDF OK: ${fileName} — folha 1 = cabeçalho+KPIs+gráficos | folha 2 = tabela`);
+      } catch (err) {
+        console.error("[AMI] Erro ao gerar PDF:", err);
+        setStatus("Não foi possível gerar o PDF. " + (err?.message || "Ver console (F12)."), "error");
+      } finally {
+        if (host) host.remove();
+        appShell.setAttribute("style", savedAppStyle);
+        loginScreen.setAttribute("style", savedLoginStyle);
+        loadingOverlay.classList.remove("show");
+        window.scrollTo(savedScrollX, savedScrollY);
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    }
+
+    /* ============================================================
+       EVENTOS
+       ============================================================ */
+    $("loginForm").addEventListener("submit", handleLoginSubmit);
+
+    $("sidebarToggle").addEventListener("click", toggleSidebar);
+    $("sidebarBackdrop").addEventListener("click", () => {
+      if (!window.matchMedia("(max-width: 760px)").matches) return;
+      $("appShell").classList.add("sidebar-collapsed");
+      localStorage.setItem(SIDEBAR_KEY, "1");
+      updateHamburgerAria();
+    });
+
+    $("networkFilter").addEventListener("change", () => {
+      if (!session || session.role !== "master") return;
+      const value = $("networkFilter").value;
+      activeSheet = (value === SHEET_MUNICIPAL) ? SHEET_MUNICIPAL : SHEET_CONTRATADA;
+      records = recordsBySheet[activeSheet] || [];
+      populateSchools();
+      render();
+      setStatus(
+        `Exibindo ${SHEET_LABELS[activeSheet]} · ${records.length} registros · ` +
+        `${new Set(records.map(r => r.LOCAL)).size} escolas.`,
+        "info"
+      );
+    });
+
+    $("schoolFilter").addEventListener("change", () => { populateClasses(); render(); });
+    $("classFilter").addEventListener("change", render);
+
+    $("resetFilters").addEventListener("click", () => {
+      if (session && session.role === "school") {
+        $("classFilter").value = "";
+        render();
+      } else {
+        $("schoolFilter").value = "";
+        populateClasses();
+        render();
+      }
+    });
+
+    $("reloadBtn").addEventListener("click", loadWorkbookFromSameFolder);
+    $("logoutBtn").addEventListener("click", logout);
+    $("exportPdf").addEventListener("click", generatePDFReport);
+
+    $("themeToggle").addEventListener("click", () => {
+      applyTheme(getTheme() === "dark" ? "light" : "dark");
+    });
+    $("dyslexiaToggle").addEventListener("click", () => {
+      applyDyslexia(!document.body.classList.contains("dyslexia"));
+    });
+    $("fontPlus").addEventListener("click", () => stepFont(1));
+    $("fontMinus").addEventListener("click", () => stepFont(-1));
+
+    document.querySelectorAll("[data-download]").forEach(button => {
+      button.addEventListener("click", () => {
+        const chart = button.dataset.download === "countChart" ? countChart : percentChart;
+        if (!chart) return;
+        const link = document.createElement("a");
+        link.href = chart.toBase64Image("image/png", 1);
+        link.download = button.dataset.download === "countChart"
+          ? "quantidade_por_categoria.png"
+          : "distribuicao_percentual_100.png";
+        link.click();
+      });
+    });
+
+    $("exportCsv").addEventListener("click", () => {
+      if (!filteredRecords.length) { setStatus("Não há registros para exportar.", "error"); return; }
+      const header = ["LOCAL", "TURMA", ...FIELDS, "TOTAL"];
+      const lines = [
+        header,
+        ...filteredRecords.map(r => [
+          r.LOCAL, r.TURMA,
+          ...FIELDS.map(f => r[f]),
+          FIELDS.reduce((a, f) => a + r[f], 0)
+        ])
+      ];
+      const csv = "\uFEFF" + lines.map(row =>
+        row.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")
+      ).join("\r\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "dados_ami_filtrados.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    /* ============================================================
+       INICIALIZAÇÃO
+       ============================================================ */
+    (async function init() {
+      $("currentYear").textContent = new Date().getFullYear();
+      $("loginYear").textContent = new Date().getFullYear();
+
+      const savedTheme = localStorage.getItem("ami-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+      applyDyslexia(localStorage.getItem("ami-dyslexia") === "1");
+      applyFontSize(localStorage.getItem("ami-fs") || "md");
+
+      await loadLoginSheet();
+
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved) {
+        try {
+          const s = JSON.parse(saved);
+          if (s.role === "master" && s.inep === MASTER_USER) {
+            session = s;
+            await enterDashboard();
+            return;
+          }
+          if (s.role === "school") {
+            const stillValid = loginUsers.find(u =>
+              u.INEP.toLowerCase() === String(s.inep || "").toLowerCase()
+            );
+            if (stillValid) {
+              session = s;
+              await enterDashboard();
+              return;
+            }
+          }
+        } catch (e) {
+          console.warn("[AMI] Sessão inválida descartada.", e);
+        }
+        sessionStorage.removeItem(SESSION_KEY);
+      }
+
+      $("loginUser").focus();
+    })();
+  })();
+  </script>
+</body>
+</html>
