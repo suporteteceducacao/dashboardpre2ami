@@ -61,7 +61,7 @@
     .skip-link:focus { top: 10px; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 
-    /* ===== TELA DE LOGIN CENTRALIZADA ===== */
+    /* TELA DE LOGIN CENTRALIZADA */
     .login-screen {
       position: fixed; inset: 0; z-index: 100;
       background: radial-gradient(circle at 50% 20%, #274472 0%, #14233b 55%, #09111e 100%);
@@ -133,7 +133,7 @@
       text-align: center; font-size: .75rem; color: var(--muted);
     }
 
-    /* ===== DASHBOARD ===== */
+    /* DASHBOARD */
     .app-shell { min-height: 100vh; display: flex; }
     .app-shell.is-hidden { display: none; }
 
@@ -303,18 +303,18 @@
 <body>
   <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- TELA DE LOGIN CENTRALIZADA (SEM PAINEL DE TEXTO LATERAL) -->
+  <!-- TELA DE LOGIN CENTRALIZADA -->
   <div class="login-screen" id="loginScreen">
     <form class="login-card" id="loginForm" novalidate>
       <div class="login-brand">
         <div class="login-mark"><i class="bi bi-bar-chart-line-fill"></i></div>
         <div>
-          <div class="login-title">AMI PRÉ II<span style="color:#4264c6">  DASHBOARD</span></div>
+          <div class="login-title">AMI <span style="color:#4264c6">DASHBOARD</span></div>
           <div class="login-sub">PORTAL DE ACESSO · 2026</div>
         </div>
       </div>
 
-      <h1 class="login-heading">Seja bem-vindo(a)! </h1>
+      <h1 class="login-heading">Bem-vindo(a) de volta</h1>
       <p class="login-hint">Insira o código INEP da sua unidade ou suas credenciais administrativas.</p>
 
       <div class="input-group-modern">
@@ -356,7 +356,7 @@
         <div class="brand-mark"><i class="bi bi-bar-chart-line-fill"></i></div>
         <div>
           <div class="brand-name">AMI <span style="color:#91aaff">2026</span></div>
-          <div class="brand-sub">Educação Infantil - PRÉ-II (2026)</div>
+          <div class="brand-sub">Avaliação Educacional</div>
         </div>
       </div>
 
@@ -590,25 +590,25 @@
           </div>
         </div>
 
-        <!-- ABA 4 (ADMIN): MONITORAMENTO DE ACESSOS -->
+        <!-- ABA 4 (ADMIN): MONITORAMENTO DE ACESSOS SEGMENTADOS (SEM ACUMULAR) -->
         <div class="tab-pane fade admin-only" id="tab-logs" role="tabpanel" hidden>
           <div class="table-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <div>
-                <h5 class="fw-bold mb-0"><i class="bi bi-shield-check me-2 text-success"></i>Relatório de Monitoramento de Acessos</h5>
-                <small class="text-muted">Histórico de autenticação por INEP/Senha, data, hora e frequência total</small>
+                <h5 class="fw-bold mb-0"><i class="bi bi-shield-check me-2 text-success"></i>Relatório de Monitoramento de Acessos Segmentados</h5>
+                <small class="text-muted">Registro linha a linha de cada login realizado no sistema (data, hora, usuário/escola), sem acumular contadores</small>
               </div>
-              <button class="btn-soft btn-sm" onclick="clearAccessLogs()"><i class="bi bi-trash me-1"></i> Limpar Histórico Local</button>
+              <button class="btn-soft btn-sm" onclick="clearAccessLogs()"><i class="bi bi-trash me-1"></i> Limpar Histórico de Acessos</button>
             </div>
             <div class="table-responsive">
               <table class="table table-striped align-middle">
                 <thead>
                   <tr>
-                    <th>Data</th>
-                    <th>Hora</th>
+                    <th>#</th>
+                    <th>Data do Acesso</th>
+                    <th>Hora do Acesso</th>
                     <th>Usuário / INEP</th>
-                    <th>Escola / Perfil</th>
-                    <th class="text-center">Total de Acessos</th>
+                    <th>Escola / Perfil Autenticado</th>
                   </tr>
                 </thead>
                 <tbody id="tbodyAccessLogs"></tbody>
@@ -663,7 +663,7 @@
       const LABELS = ["Abaixo do crítico", "Crítico", "Intermediário", "Desejável"];
       const FIELDS = ["ABAIXO_CRITICO", "CRITICO", "INTERMEDIARIO", "DESEJAVEL"];
 
-      const LOGS_STORAGE_KEY = "ami_2026_access_logs";
+      const LOGS_STORAGE_KEY = "ami_2026_access_logs_segmented";
       const SESSION_KEY = "ami_2026_session";
 
       let records = [];
@@ -698,7 +698,7 @@
       });
 
       /* ============================================================
-         1. AUTENTICAÇÃO E MONITOR DE ACESSOS
+         1. AUTENTICAÇÃO E MONITOR DE ACESSOS SEGMENTADOS (SEM ACUMULAR)
          ============================================================ */
       function recordAccessLog(user, escola, role) {
         const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || "[]");
@@ -706,19 +706,12 @@
         const dataStr = now.toLocaleDateString("pt-BR");
         const horaStr = now.toLocaleTimeString("pt-BR");
 
-        const existingIndex = logs.findIndex(l => l.user.toLowerCase() === user.toLowerCase());
-        let totalAcessos = 1;
-        if (existingIndex >= 0) {
-          totalAcessos = (logs[existingIndex].total || 1) + 1;
-          logs.splice(existingIndex, 1);
-        }
-
+        // Cada novo login insere um novo registro segmentado na lista (sem agrupar ou somar contadores)
         logs.unshift({
           data: dataStr,
           hora: horaStr,
           user: user,
-          escola: role === "master" ? "Administrador Geral" : (escola || user),
-          total: totalAcessos
+          escola: role === "master" ? "Administrador Geral" : (escola || user)
         });
 
         localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(logs));
@@ -731,19 +724,19 @@
           tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Nenhum acesso registrado até o momento.</td></tr>';
           return;
         }
-        tbody.innerHTML = logs.map(l => `
+        tbody.innerHTML = logs.map((l, index) => `
           <tr>
+            <td><span class="text-muted fw-bold">#${logs.length - index}</span></td>
             <td>${escapeHtml(l.data)}</td>
             <td>${escapeHtml(l.hora)}</td>
             <td><strong>${escapeHtml(l.user)}</strong></td>
             <td>${escapeHtml(l.escola)}</td>
-            <td class="text-center"><span class="badge bg-primary rounded-pill">${l.total} acesso(s)</span></td>
           </tr>
         `).join("");
       }
 
       window.clearAccessLogs = () => {
-        if (confirm("Deseja limpar todo o histórico de acessos armazenado?")) {
+        if (confirm("Deseja limpar todo o histórico de acessos segmentados?")) {
           localStorage.removeItem(LOGS_STORAGE_KEY);
           renderAccessLogsTable();
         }
@@ -1210,7 +1203,7 @@
           <div id="pdfDoc" style="width:${PDF_WIDTH}px; max-width:${PDF_WIDTH}px; padding:12px 16px; box-sizing:border-box; background:#fff; color:#1a2433; font-family:'DM Sans', sans-serif;">
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #14233b; padding-bottom:6px; margin-bottom:10px;">
               <div>
-                <div style="font-size:15px; font-weight:800; color:#14233b;">AMI PRÉ II - 2026 · Relatório de Avaliação da Aprendizagem</div>
+                <div style="font-size:15px; font-weight:800; color:#14233b;">AMI 2026 · Relatório de Avaliação da Aprendizagem</div>
                 <div style="font-size:9.5px; color:#5a6779;">Diretoria de Avaliação e Monitoramento (SME/DAM)</div>
               </div>
               <div style="text-align:right; font-size:8.5px; color:#5a6779;">
@@ -1228,7 +1221,7 @@
             ${htmlBody}
 
             <div style="border-top:1px solid #e2e8f0; padding-top:6px; margin-top:10px; display:flex; justify-content:space-between; font-size:8px; color:#5a6779;">
-              <span>© 2026 Todos os direitos reservados · AMI PRÉ II Dashboard</span>
+              <span>© 2026 Todos os direitos reservados · AMI Dashboard</span>
               <span>Documento oficial gerado eletronicamente</span>
             </div>
           </div>
@@ -1286,7 +1279,7 @@
           `<div style="page-break-before: always;"></div>` +
           buildPDFSectionHTML("2. Matemática · Indicadores, Gráficos e Detalhamento", mtList, mtPctImg, mtCntImg);
 
-        await renderLandscapePDF(body, `Relatorio_Completo_PRE-II_2026.pdf`);
+        await renderLandscapePDF(body, `Relatorio_Completo_AMI_2026.pdf`);
       };
 
       window.generateAdminReportPDF = async (groupType) => {
