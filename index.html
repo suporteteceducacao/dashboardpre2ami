@@ -49,6 +49,10 @@
     }
     body.dyslexia * { font-family: inherit !important; font-style: normal !important; }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+
     .skip-link {
       position: absolute; top: -100px; left: 10px; z-index: 999;
       background: var(--navy); color: #fff; padding: .75rem 1rem;
@@ -57,7 +61,7 @@
     .skip-link:focus { top: 10px; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 
-    /* LOGIN */
+    /* ===== LOGIN ===== */
     .login-screen {
       position: fixed; inset: 0; z-index: 100;
       background: linear-gradient(135deg, #14233b 0%, #0a1420 100%);
@@ -68,30 +72,42 @@
       background: var(--card); border-radius: 22px;
       padding: 2.4rem 2rem 1.8rem; width: 100%; max-width: 430px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, .4); color: var(--ink);
+      animation: loginIn .35s ease;
+    }
+    @keyframes loginIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .login-brand { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.4rem; }
     .login-mark {
       width: 2.8rem; height: 2.8rem; border-radius: .9rem;
       display: grid; place-items: center;
-      background: linear-gradient(135deg, #6e8df1, #4366cb); color: #fff; font-size: 1.4rem;
+      background: linear-gradient(135deg, #6e8df1, #4366cb);
+      color: #fff; font-size: 1.4rem;
+      box-shadow: 0 4px 14px rgba(110, 141, 241, .35);
     }
-    .login-title { font-weight: 800; font-size: 1.1rem; }
-    .login-sub { font-size: .7rem; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; }
-    .login-heading { font-size: 1.4rem; font-weight: 800; margin: .5rem 0 .4rem; }
-    .login-hint { font-size: .82rem; color: var(--muted); margin-bottom: 1.4rem; }
-    .login-label { display: block; font-size: .82rem; font-weight: 600; margin: .8rem 0 .35rem; }
+    .login-title { font-weight: 800; font-size: 1.1rem; letter-spacing: .3px; }
+    .login-sub { font-size: .7rem; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; margin-top: .15rem; }
+    .login-heading { font-size: 1.4rem; font-weight: 800; margin: .5rem 0 .4rem; letter-spacing: -.4px; }
+    .login-hint { font-size: .82rem; color: var(--muted); margin-bottom: 1.4rem; line-height: 1.5; }
+    .login-label { display: block; font-size: .82rem; font-weight: 600; color: var(--ink); margin: .8rem 0 .35rem; }
     .login-input {
-      width: 100%; padding: .8rem .95rem; border: 1px solid var(--line);
-      border-radius: .7rem; font-size: .95rem; background: var(--canvas); color: var(--ink);
+      width: 100%; padding: .8rem .95rem; border: 1px solid var(--line); border-radius: .7rem;
+      font-size: .95rem; background: var(--canvas); color: var(--ink); font-family: inherit;
+      transition: border-color .15s, box-shadow .15s;
     }
+    .login-input:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 .2rem rgba(66, 100, 198, .18); }
     .login-btn {
-      width: 100%; margin-top: 1.3rem; padding: .9rem 1rem; border: 0;
-      border-radius: .75rem; background: var(--navy); color: #fff;
-      font-size: .95rem; font-weight: 700; cursor: pointer;
+      width: 100%; margin-top: 1.3rem; padding: .9rem 1rem; border: 0; border-radius: .75rem;
+      background: var(--navy); color: #fff; font-size: .95rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      box-shadow: 0 6px 18px rgba(20, 35, 59, .25); transition: background .15s;
     }
+    .login-btn:hover:not(:disabled) { background: #263e61; }
     .login-error {
       background: #ffefee; color: #a83b35; border: 1px solid #f4d4d1;
       padding: .65rem .85rem; border-radius: .55rem; font-size: .82rem; margin-top: 1rem;
+      display: flex; align-items: flex-start; gap: .5rem; line-height: 1.5;
     }
     .login-error[hidden] { display: none; }
     .login-footer {
@@ -99,30 +115,33 @@
       text-align: center; font-size: .72rem; color: var(--muted);
     }
 
-    /* SHELL & SIDEBAR */
+    /* ===== DASHBOARD ===== */
     .app-shell { min-height: 100vh; display: flex; }
     .app-shell.is-hidden { display: none; }
 
     .sidebar {
       width: 280px; min-height: 100vh;
       background: linear-gradient(180deg, var(--navy), #0a1420);
-      color: #fff; padding: 1.5rem 1.1rem; position: fixed; inset: 0 auto 0 0; z-index: 20;
+      color: #fff; padding: 1.5rem 1.1rem;
+      position: fixed; inset: 0 auto 0 0; z-index: 20;
       display: flex; flex-direction: column; overflow-y: auto;
       transition: transform .3s cubic-bezier(.2, .8, .2, 1);
     }
-    .brand { display: flex; align-items: center; gap: .8rem; padding: .2rem .3rem 1.4rem; border-bottom: 1px solid rgba(255,255,255,.12); }
-    .brand-mark { width: 2.8rem; height: 2.8rem; border-radius: .9rem; display: grid; place-items: center; background: linear-gradient(135deg,#6e8df1,#4366cb); }
-    .brand-name { font-size: 1.15rem; font-weight: 800; }
-    .brand-sub { font-size: .7rem; color: #aebbd0; letter-spacing: 1.2px; text-transform: uppercase; }
-    .side-label { color: #8fa1bb; font-size: .72rem; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; margin: 1.4rem .3rem .8rem; }
-    .filter-label { font-size: .82rem; color: #dbe4f1; font-weight: 600; margin: 0 0 .45rem .1rem; display: block; }
+    .brand { display:flex; align-items:center; gap:.8rem; padding: .2rem .3rem 1.4rem; border-bottom:1px solid rgba(255,255,255,.12); }
+    .brand-mark { width: 2.8rem; height: 2.8rem; border-radius: .9rem; display:grid; place-items:center; background: linear-gradient(135deg,#6e8df1,#4366cb); font-size: 1.4rem; box-shadow: 0 4px 14px rgba(110,141,241,.35); }
+    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing:.3px; }
+    .brand-sub { font-size: .7rem; color:#aebbd0; letter-spacing:1.2px; text-transform:uppercase; margin-top:.15rem; }
+    .side-label { color:#8fa1bb; font-size:.72rem; font-weight: 800; letter-spacing:1.3px; text-transform: uppercase; margin: 1.4rem .3rem .8rem; }
+    .filter-label { font-size:.82rem; color:#dbe4f1; font-weight: 600; margin:0 0 .45rem .1rem; display: block; }
     .sidebar .form-select {
       background-color: #203450; border: 1px solid #354b68; color: #fff;
       border-radius: .7rem; min-height: 2.9rem; font-size: .88rem; padding: .5rem .8rem;
     }
+    .sidebar .form-select:focus { border-color: #8199ef; box-shadow: 0 0 0 .2rem rgba(110,141,241,.2); }
     .sidebar .form-select option { color: #202c3d; background: #fff; }
+    .sidebar .form-select:disabled { background-color: #17283f; color: #7a8aa3; cursor: not-allowed; }
     .filter-block { margin-bottom: 1.1rem; }
-    .side-note { margin-top: 1.2rem; padding: .8rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: .75rem; color: #bdc9da; font-size: .78rem; }
+    .side-note { margin-top: 1.2rem; padding: .8rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: .75rem; color: #bdc9da; font-size: .78rem; line-height: 1.55; }
     .sidebar-bottom { margin-top: auto; color: #8fa1bb; font-size: .72rem; padding: 1.1rem .2rem 0; }
 
     .main {
@@ -133,68 +152,138 @@
     .title-block { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; }
     .hamburger {
       width: 2.6rem; height: 2.6rem; display: inline-grid; place-items: center;
-      background: var(--card); border: 1px solid var(--line); border-radius: .7rem;
-      color: var(--ink); cursor: pointer; font-size: 1.2rem; flex-shrink: 0;
+      background: var(--card); border: 1px solid var(--line); border-radius: .7rem; color: var(--ink);
+      cursor: pointer; font-size: 1.2rem; flex-shrink: 0; transition: background .15s, transform .15s; margin-top: .15rem;
     }
+    .hamburger:hover { background: var(--canvas); }
     .eyebrow { font-size: .72rem; color: var(--blue); letter-spacing: 1.3px; font-weight: 800; text-transform: uppercase; }
     h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.8px; margin: .3rem 0 .25rem; }
     .subtitle { color: var(--muted); font-size: .9rem; }
 
     .top-actions { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
     .a11y-group { display: inline-flex; gap: .25rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .25rem; }
-    .btn-icon { background: transparent; border: 0; color: var(--muted); width: 2.3rem; height: 2.3rem; border-radius: .55rem; display: inline-grid; place-items: center; cursor: pointer; }
+    .btn-icon {
+      background: transparent; border: 0; color: var(--muted); width: 2.3rem; height: 2.3rem; border-radius: .55rem;
+      display: inline-grid; place-items: center; font-size: .85rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-icon:hover { background: rgba(66,100,198,.1); color: var(--blue); }
     .btn-icon[aria-pressed="true"] { background: var(--blue); color: #fff; }
 
     .btn-soft {
       border: 1px solid var(--line); background: var(--card); color: var(--ink);
       border-radius: .7rem; padding: .65rem .9rem; font-size: .85rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; transition: background .15s;
     }
-    .btn-soft.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .btn-soft.pdf { background: #c0392b; color: #fff; border-color: #a93226; }
+    .btn-soft:hover { background: var(--canvas); }
+    .btn-soft.primary { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 5px 14px rgba(20,35,59,.18); }
+    .btn-soft.pdf { background: linear-gradient(135deg, #c0392b, #a93226); color: #fff; border-color: #a93226; box-shadow: 0 5px 14px rgba(192, 57, 43, .22); }
+    .btn-soft.pdf:disabled { opacity: .65; cursor: wait; }
 
     .user-chip {
-      display: inline-flex; align-items: center; gap: .45rem; background: var(--card);
-      border: 1px solid var(--line); padding: .55rem .85rem; border-radius: .7rem; font-size: .82rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: .45rem; background: var(--card); border: 1px solid var(--line);
+      padding: .55rem .85rem; border-radius: .7rem; font-size: .82rem; font-weight: 600; color: var(--ink); max-width: 240px;
     }
-    .user-chip.master { background: #ffe9a8; border-color: #f0d78a; color: #7a5a00; }
-    html[data-theme="dark"] .user-chip.master { background: #3d3210; border-color: #6b5a1e; color: #ffd966; }
+    .user-chip[hidden] { display: none; }
+    .user-chip.master { background: linear-gradient(135deg, #fff7e0, #ffe9a8); border-color: #f0d78a; color: #7a5a00; }
+    html[data-theme="dark"] .user-chip.master { background: linear-gradient(135deg, #3d3210, #4a3d12); border-color: #6b5a1e; color: #ffd966; }
 
-    .context-bar { background: #eaf0ff; border: 1px solid #dce6ff; color: #435a94; padding: .75rem 1rem; border-radius: .75rem; font-size: .82rem; margin-bottom: 1.2rem; }
+    .context-bar {
+      background: #eaf0ff; border: 1px solid #dce6ff; color: #435a94;
+      padding: .75rem 1rem; border-radius: .75rem; font-size: .82rem; margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .55rem;
+    }
     html[data-theme="dark"] .context-bar { background: #1c2a44; border-color: #2b3d5c; color: #b7c7e4; }
 
-    /* TABS E PAINÉIS COMPARATIVOS */
-    .nav-tabs { border-bottom: 2px solid var(--line); margin-bottom: 1.2rem; }
-    .nav-tabs .nav-link { font-weight: 700; color: var(--muted); border: none; padding: .75rem 1.2rem; }
-    .nav-tabs .nav-link.active { color: var(--blue); background: transparent; border-bottom: 3px solid var(--blue); }
+    /* TABS MODERNAS */
+    .nav-tabs { border-bottom: 2px solid var(--line); margin-bottom: 1.4rem; gap: .5rem; }
+    .nav-tabs .nav-link {
+      font-weight: 700; color: var(--muted); border: 0; border-bottom: 3px solid transparent;
+      padding: .75rem 1.2rem; border-radius: .6rem .6rem 0 0; transition: all .2s;
+    }
+    .nav-tabs .nav-link:hover { color: var(--ink); background: rgba(66,100,198,.05); }
+    .nav-tabs .nav-link.active { color: var(--blue); background: var(--card); border-bottom: 3px solid var(--blue); }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0 1.4rem; }
-    .kpi-card, .chart-card, .table-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    /* 5 KPI CARDS (PERCENTUAL GRANDE EM CIMA, QUANTITATIVO ABAIXO) */
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0 1.4rem; }
+    .kpi-card, .chart-card, .table-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); }
     .kpi-card { padding: 1.15rem 1.2rem 1.25rem; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-    .kpi-label { color: var(--muted); font-size: .82rem; font-weight: 600; }
-    .kpi-value { font-size: 2rem; font-weight: 800; margin-top: .8rem; line-height: 1; }
-    .kpi-sub { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
+    .kpi-top { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
+    .kpi-label { color: var(--muted); font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
+    .kpi-icon { width: 2.5rem; height: 2.5rem; display:grid; place-items:center; border-radius: .75rem; font-size: 1.2rem; }
+    .kpi-pct-main { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-top: .85rem; line-height: 1; }
+    .kpi-qtd-sub {
+      display: flex; align-items: baseline; gap: .35rem; font-size: 1.35rem; font-weight: 800;
+      margin-top: .45rem; line-height: 1; color: var(--ink);
+    }
+    .kpi-qtd-sub span { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .kpi-card::after {
+      content:""; position:absolute; width:4.2rem; height:4.2rem; border-radius:50%;
+      right:-1.8rem; bottom:-2.2rem; background: var(--tint);
+    }
 
+    /* CHARTS GRID */
     .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
-    .chart-card { padding: 1.2rem; }
-    .chart-wrap { position: relative; height: 300px; }
+    .chart-card { padding: 1.2rem 1.2rem .9rem; min-width: 0; }
+    .chart-header { display:flex; justify-content:space-between; align-items:flex-start; gap:.8rem; }
+    .chart-title { font-size: 1rem; font-weight: 800; }
+    .chart-subtitle { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
+    .download-btn {
+      border: 1px solid var(--line); background: var(--card); border-radius: .55rem; color: var(--muted);
+      font-size: .78rem; padding: .45rem .65rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .download-btn:hover { background: var(--canvas); color: var(--ink); }
+    .legend { display:flex; flex-wrap:wrap; gap:.85rem; margin: 1rem 0 .35rem; }
+    .legend-item { display:flex; align-items:center; gap:.4rem; color: var(--muted); font-size: .78rem; font-weight: 600; }
+    .legend-dot { width:.65rem; height:.65rem; border-radius:.2rem; }
+    .chart-wrap { position: relative; height: 340px; }
 
-    .table-card { padding: 1.2rem; margin-bottom: 1.5rem; }
-    .table { color: var(--ink); }
-    .table th { font-size: .75rem; text-transform: uppercase; color: var(--muted); }
+    /* TABELAS */
+    .table-card { padding: 1.2rem; margin-bottom: 1.4rem; }
+    .table-responsive { margin-top: .9rem; }
+    .table { --bs-table-bg: transparent; margin-bottom: 0; font-size: .88rem; color: var(--ink); }
+    .table thead th {
+      color: var(--muted); font-size: .72rem; letter-spacing:.5px; text-transform: uppercase; font-weight: 800;
+      border-bottom: 1px solid var(--line); padding: .8rem .6rem; white-space: nowrap;
+    }
+    .table tbody td { padding: .85rem .6rem; border-color: var(--line); color: var(--ink); vertical-align: middle; }
+    .table tbody tr:hover { background: rgba(66,100,198,.05); }
+    .table .num { font-variant-numeric: tabular-nums; text-align: right; }
 
-    .footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem .2rem; color: var(--muted); font-size: .78rem; border-top: 1px solid var(--line); margin-top: 1.5rem; }
+    .footer {
+      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      padding: 1.5rem .2rem .2rem; color: var(--muted); font-size: .78rem;
+      border-top: 1px solid var(--line); margin-top: 1.5rem;
+    }
+    .footer strong { color: var(--ink); }
 
-    #loadingOverlay { display: none; position: fixed; inset: 0; background: rgba(244,247,251,.82); z-index: 50; align-items: center; justify-content: center; }
-    #loadingOverlay.show { display: flex; }
+    #loadingOverlay {
+      display: none; position: fixed; inset: 0; background: rgba(244,247,251,.82); z-index: 50;
+      align-items: center; justify-content: center; backdrop-filter: blur(3px);
+    }
+    #loadingOverlay.show { display:flex; }
+    .loading-box { background: var(--card); padding: 1.4rem 1.8rem; border-radius: 1rem; box-shadow: var(--shadow); font-weight: 700; }
+
+    #pdfReportHost {
+      position: absolute; top: 0; left: 0; width: 1000px; height: auto;
+      z-index: 999999; background: #ffffff; margin: 0; padding: 0; pointer-events: none;
+    }
 
     @media (min-width: 761px) {
       .app-shell.sidebar-collapsed .sidebar { transform: translateX(-100%); }
       .app-shell.sidebar-collapsed .main { margin-left: 0; width: 100%; }
     }
-    @media (max-width: 992px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .charts-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { transform: translateX(-100%); z-index: 40; }
+      .app-shell:not(.sidebar-collapsed) .sidebar { transform: translateX(0); }
+      .app-shell .main { margin-left: 0; width: 100%; padding: 1.2rem .9rem; }
     }
   </style>
 </head>
@@ -205,73 +294,73 @@
   <div class="login-screen" id="loginScreen">
     <form class="login-card" id="loginForm" novalidate>
       <div class="login-brand">
-        <div class="login-mark"><i class="bi bi-bar-chart-line-fill text-white"></i></div>
+        <div class="login-mark"><i class="bi bi-bar-chart-line-fill"></i></div>
         <div>
-          <div class="login-title">AMI 2026 <span style="color:#4366cb">DASHBOARD</span></div>
-          <div class="login-sub">AVALIAÇÃO DA APRENDIZAGEM</div>
+          <div class="login-title">AMI <span style="color:#4366cb">DASHBOARD</span></div>
+          <div class="login-sub">AVALIAÇÃO DA APRENDIZAGEM (2026)</div>
         </div>
       </div>
-      <h2 class="login-heading">Acesso ao Sistema</h2>
-      <p class="login-hint">Entre com o código INEP da escola ou credenciais administrativas.</p>
+
+      <h2 class="login-heading">Seja bem-vindo(a)!</h2>
+      <p class="login-hint">Informe o INEP da sua escola ou as credenciais de administrador.</p>
 
       <label class="login-label" for="loginUser">Usuário / INEP</label>
-      <input class="login-input" id="loginUser" type="text" autofocus required placeholder="Ex: admin ou INEP">
+      <input class="login-input" id="loginUser" type="text" autofocus required placeholder="Ex.: admin ou INEP">
 
       <label class="login-label" for="loginPass">Senha</label>
-      <input class="login-input" id="loginPass" type="password" required placeholder="Senha">
+      <input class="login-input" id="loginPass" type="password" required placeholder="••••">
 
       <div class="login-error" id="loginError" role="alert" hidden></div>
+
       <button class="login-btn" type="submit" id="loginBtn">Entrar</button>
 
       <div class="login-footer">
-        © 2026 AMI · Todos os direitos reservados · Diretoria de Avaliação e Monitoramento
+        © 2026 Todos os direitos reservados · Diretoria de Avaliação e Monitoramento (DAM)
       </div>
     </form>
   </div>
 
-  <!-- APLICAÇÃO PRINCIPAL -->
+  <!-- DASHBOARD -->
   <div class="app-shell is-hidden" id="appShell">
-    <aside class="sidebar" id="sidebar" aria-label="Filtros">
+    <aside class="sidebar" id="sidebar" aria-label="Filtros de análise">
       <div class="brand">
-        <div class="brand-mark"><i class="bi bi-bar-chart-line-fill text-white"></i></div>
+        <div class="brand-mark"><i class="bi bi-bar-chart-line-fill"></i></div>
         <div>
-          <div class="brand-name">AMI 2026</div>
-          <div class="brand-sub">Monitoramento</div>
+          <div class="brand-name">AMI <span style="color:#91aaff">2026</span></div>
+          <div class="brand-sub">Avaliação Educacional</div>
         </div>
       </div>
 
-      <div class="side-label"><i class="bi bi-sliders me-1"></i> Filtros</div>
+      <div class="side-label"><i class="bi bi-sliders me-1"></i> Filtros de análise</div>
 
-      <!-- Filtro exclusivo por Escola (Sem rede contratada/municipal) -->
       <div class="filter-block">
         <label class="filter-label" for="schoolFilter">Escola / Unidade</label>
         <select class="form-select" id="schoolFilter"><option value="">Todas as escolas</option></select>
       </div>
-
       <div class="filter-block">
         <label class="filter-label" for="classFilter">Turma</label>
         <select class="form-select" id="classFilter" disabled><option value="">Todas as turmas</option></select>
       </div>
 
-      <div class="side-note">
-        <i class="bi bi-info-circle me-1"></i> Dados lidos da base unificada <strong>bd_ami_2026.xlsx</strong>.
+      <div class="side-note" id="sideNote">
+        <i class="bi bi-info-circle me-1"></i> Base unificada <strong>bd_ami_2026.xlsx</strong>. Todos os indicadores e gráficos são recalculados em tempo real.
       </div>
-      <div class="sidebar-bottom"><i class="bi bi-shield-check me-1"></i> Ambiente Seguro AMI</div>
+      <div class="sidebar-bottom"><i class="bi bi-shield-check me-1"></i> Monitoramento AMI 2026</div>
     </aside>
 
     <main class="main" id="main-content">
       <header class="topline">
         <div class="title-block">
-          <button class="hamburger" id="sidebarToggle" type="button" aria-label="Alternar menu lateral"><i class="bi bi-list"></i></button>
+          <button class="hamburger" id="sidebarToggle" type="button" aria-label="Recolher menu"><i class="bi bi-list"></i></button>
           <div>
-            <div class="eyebrow">Painel Educacional 2026</div>
-            <h1>Resultados de Aprendizagem</h1>
-            <div class="subtitle">Língua Portuguesa e Matemática integradas.</div>
+            <div class="eyebrow">Painel de indicadores educacionais</div>
+            <h1>Avaliação da Aprendizagem</h1>
+            <div class="subtitle" id="selectionCaption">Todas as escolas · Todas as turmas</div>
           </div>
         </div>
         <div class="top-actions">
           <div class="user-chip" id="userChip" hidden>
-            <i class="bi bi-person-circle text-primary"></i>
+            <i class="bi bi-person-circle"></i>
             <span id="userName">—</span>
           </div>
           <div class="a11y-group" role="group">
@@ -280,109 +369,208 @@
             <button class="btn-icon" id="dyslexiaToggle" title="Modo dislexia"><i class="bi bi-book"></i></button>
             <button class="btn-icon" id="themeToggle" title="Alternar tema"><i class="bi bi-moon-stars-fill" id="themeIcon"></i></button>
           </div>
-          <button class="btn-soft pdf" id="exportPdf"><i class="bi bi-file-earmark-pdf me-1"></i> PDF</button>
+          <button class="btn-soft pdf" id="exportPdf" title="Gerar relatório completo em PDF Horizontal"><i class="bi bi-file-earmark-pdf me-1"></i> Gerar PDF</button>
+          <button class="btn-soft" id="resetFilters"><i class="bi bi-arrow-counterclockwise me-1"></i> Limpar</button>
           <button class="btn-soft primary" id="logoutBtn"><i class="bi bi-box-arrow-right me-1"></i> Sair</button>
         </div>
       </header>
 
-      <div class="context-bar" id="dataStatus">Carregando bd_ami_2026.xlsx...</div>
+      <div class="context-bar" id="dataStatus" role="status">
+        <i class="bi bi-cloud-check"></i><span>Carregando a base bd_ami_2026.xlsx...</span>
+      </div>
 
-      <!-- ABAS DE NAVEGAÇÃO / RELATÓRIOS ADMINISTRATIVOS -->
+      <!-- NAVEGAÇÃO POR ABAS -->
       <ul class="nav nav-tabs" id="mainTabs" role="tablist">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" id="tab-geral-btn" data-bs-toggle="tab" data-bs-target="#tab-geral" type="button" role="tab">Visão Geral & Comparativa</button>
+          <button class="nav-link active" id="tab-lp-btn" data-bs-toggle="tab" data-bs-target="#tab-lp" type="button" role="tab">
+            <i class="bi bi-book-half me-1"></i> Língua Portuguesa
+          </button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" id="tab-lp-btn" data-bs-toggle="tab" data-bs-target="#tab-lp" type="button" role="tab">Língua Portuguesa</button>
+          <button class="nav-link" id="tab-mt-btn" data-bs-toggle="tab" data-bs-target="#tab-mt" type="button" role="tab">
+            <i class="bi bi-calculator me-1"></i> Matemática
+          </button>
         </li>
-        <li class="nav-item" role="presentation">
-          <button class="nav-link" id="tab-mt-btn" data-bs-toggle="tab" data-bs-target="#tab-mt" type="button" role="tab">Matemática</button>
+        <!-- ABAS RESTRITAS AO ADMINISTRADOR -->
+        <li class="nav-item admin-only" role="presentation" hidden>
+          <button class="nav-link" id="tab-comp-btn" data-bs-toggle="tab" data-bs-target="#tab-comp" type="button" role="tab">
+            <i class="bi bi-columns-gap me-1"></i> Comparativo & Relatórios (Admin)
+          </button>
         </li>
-        <!-- Aba visível apenas para Admin -->
-        <li class="nav-item" role="presentation" id="adminTabLi" hidden>
-          <button class="nav-link text-danger fw-bold" id="tab-admin-btn" data-bs-toggle="tab" data-bs-target="#tab-admin" type="button" role="tab"><i class="bi bi-shield-lock-fill me-1"></i> Painel Admin & Monitor de Acessos</button>
+        <li class="nav-item admin-only" role="presentation" hidden>
+          <button class="nav-link text-danger" id="tab-logs-btn" data-bs-toggle="tab" data-bs-target="#tab-logs" type="button" role="tab">
+            <i class="bi bi-shield-lock-fill me-1"></i> Monitor de Acessos
+          </button>
         </li>
       </ul>
 
-      <div class="tab-content" id="myTabContent">
-        <!-- VISÃO GERAL -->
-        <div class="tab-pane fade show active" id="tab-geral" role="tabpanel">
-          <section class="kpi-grid">
-            <article class="kpi-card">
-              <div class="kpi-label">Total de Registros</div>
-              <div class="kpi-value" id="kpiTotal">—</div>
-              <div class="kpi-sub" id="kpiEscolasCount">— escolas</div>
+      <div class="tab-content" id="mainTabContent">
+
+        <!-- ABA 1: LÍNGUA PORTUGUESA -->
+        <div class="tab-pane fade show active" id="tab-lp" role="tabpanel">
+          <section class="kpi-grid" id="kpiGridLP"></section>
+
+          <section class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Distribuição Percentual por Nível · LP</div>
+                  <div class="chart-subtitle">Composição empilhada 100% por turma/escola</div>
+                </div>
+                <button class="download-btn" onclick="downloadChartPNG('lpPercentChart', 'LP_Percentual_100.png')"><i class="bi bi-download me-1"></i> PNG</button>
+              </div>
+              <div class="legend" id="legendLP1"></div>
+              <div class="chart-wrap"><canvas id="lpPercentChart"></canvas></div>
             </article>
-            <article class="kpi-card">
-              <div class="kpi-label">Abaixo do Crítico</div>
-              <div class="kpi-value text-danger" id="kpiAbaixo">—</div>
-              <div class="kpi-sub" id="kpiAbaixoPct">—%</div>
-            </article>
-            <article class="kpi-card">
-              <div class="kpi-label">Intermediário</div>
-              <div class="kpi-value text-warning" id="kpiInterm">—</div>
-              <div class="kpi-sub" id="kpiIntermPct">—%</div>
-            </article>
-            <article class="kpi-card">
-              <div class="kpi-label">Desejável</div>
-              <div class="kpi-value text-success" id="kpiDesej">—</div>
-              <div class="kpi-sub" id="kpiDesejPct">—%</div>
+
+            <article class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Quantidade por Categoria · LP</div>
+                  <div class="chart-subtitle">Totais absolutos por nível de aprendizagem</div>
+                </div>
+                <button class="download-btn" onclick="downloadChartPNG('lpCountChart', 'LP_Quantitativo.png')"><i class="bi bi-download me-1"></i> PNG</button>
+              </div>
+              <div class="legend" id="legendLP2"></div>
+              <div class="chart-wrap"><canvas id="lpCountChart"></canvas></div>
             </article>
           </section>
 
-          <div class="charts-grid">
-            <div class="chart-card">
-              <h5 class="fw-bold mb-3">Comparativo Geral por Nível</h5>
-              <div class="chart-wrap"><canvas id="generalChart"></canvas></div>
-            </div>
-            <div class="chart-card">
-              <h5 class="fw-bold mb-3">Desempenho por Componente Curricular</h5>
-              <div class="chart-wrap"><canvas id="compChart"></canvas></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- LÍNGUA PORTUGUESA -->
-        <div class="tab-pane fade" id="tab-lp" role="tabpanel">
-          <div class="row mb-4">
-            <div class="col-md-6">
-              <div class="chart-card">
-                <h5 class="fw-bold mb-2">Língua Portuguesa - Quantitativo</h5>
-                <div class="chart-wrap"><canvas id="lpChart"></canvas></div>
+          <section class="table-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="fw-bold">Detalhamento de Língua Portuguesa</div>
+                <div class="text-muted small">Quantitativos e percentuais consolidados</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn-soft pdf btn-sm" onclick="generateComponentPDF('Língua Portuguesa')"><i class="bi bi-file-earmark-pdf me-1"></i> PDF Tabela LP</button>
+                <button class="btn-soft btn-sm" onclick="exportTableCSV('LP')"><i class="bi bi-filetype-csv me-1"></i> CSV</button>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="chart-card">
-                <h5 class="fw-bold mb-2">Língua Portuguesa - Percentual (%)</h5>
-                <div class="chart-wrap"><canvas id="lpPctChart"></canvas></div>
-              </div>
+            <div class="table-responsive">
+              <table class="table align-middle" id="tableLP">
+                <thead>
+                  <tr>
+                    <th>Escola</th>
+                    <th>Turma</th>
+                    <th class="text-end">Abaixo Crítico</th>
+                    <th class="text-end">Crítico</th>
+                    <th class="text-end">Intermediário</th>
+                    <th class="text-end">Desejável</th>
+                    <th class="text-end">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyLP"></tbody>
+              </table>
             </div>
-          </div>
+          </section>
         </div>
 
-        <!-- MATEMÁTICA -->
+        <!-- ABA 2: MATEMÁTICA -->
         <div class="tab-pane fade" id="tab-mt" role="tabpanel">
-          <div class="row mb-4">
-            <div class="col-md-6">
-              <div class="chart-card">
-                <h5 class="fw-bold mb-2">Matemática - Quantitativo</h5>
-                <div class="chart-wrap"><canvas id="mtChart"></canvas></div>
+          <section class="kpi-grid" id="kpiGridMT"></section>
+
+          <section class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Distribuição Percentual por Nível · MT</div>
+                  <div class="chart-subtitle">Composição empilhada 100% por turma/escola</div>
+                </div>
+                <button class="download-btn" onclick="downloadChartPNG('mtPercentChart', 'MT_Percentual_100.png')"><i class="bi bi-download me-1"></i> PNG</button>
+              </div>
+              <div class="legend" id="legendMT1"></div>
+              <div class="chart-wrap"><canvas id="mtPercentChart"></canvas></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Quantidade por Categoria · MT</div>
+                  <div class="chart-subtitle">Totais absolutos por nível de aprendizagem</div>
+                </div>
+                <button class="download-btn" onclick="downloadChartPNG('mtCountChart', 'MT_Quantitativo.png')"><i class="bi bi-download me-1"></i> PNG</button>
+              </div>
+              <div class="legend" id="legendMT2"></div>
+              <div class="chart-wrap"><canvas id="mtCountChart"></canvas></div>
+            </article>
+          </section>
+
+          <section class="table-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="fw-bold">Detalhamento de Matemática</div>
+                <div class="text-muted small">Quantitativos e percentuais consolidados</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn-soft pdf btn-sm" onclick="generateComponentPDF('Matemática')"><i class="bi bi-file-earmark-pdf me-1"></i> PDF Tabela MT</button>
+                <button class="btn-soft btn-sm" onclick="exportTableCSV('MT')"><i class="bi bi-filetype-csv me-1"></i> CSV</button>
               </div>
             </div>
-            <div class="col-md-6">
-              <div class="chart-card">
-                <h5 class="fw-bold mb-2">Matemática - Percentual (%)</h5>
-                <div class="chart-wrap"><canvas id="mtPctChart"></canvas></div>
+            <div class="table-responsive">
+              <table class="table align-middle" id="tableMT">
+                <thead>
+                  <tr>
+                    <th>Escola</th>
+                    <th>Turma</th>
+                    <th class="text-end">Abaixo Crítico</th>
+                    <th class="text-end">Crítico</th>
+                    <th class="text-end">Intermediário</th>
+                    <th class="text-end">Desejável</th>
+                    <th class="text-end">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyMT"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ABA 3 (ADMIN): COMPARATIVO GERAL E RELATÓRIOS PARA IMPRESSÃO -->
+        <div class="tab-pane fade admin-only" id="tab-comp" role="tabpanel" hidden>
+          <div class="table-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-printer-fill me-2 text-primary"></i>Central de Relatórios e Impressão Administrativa</h5>
+                <small class="text-muted">Geração de documentos consolidados por Escola, Turma e Componente Curricular</small>
               </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button class="btn-soft primary btn-sm" onclick="generateAdminReportPDF('escola')"><i class="bi bi-building me-1"></i> PDF Consolidado por Escola</button>
+                <button class="btn-soft primary btn-sm" onclick="generateAdminReportPDF('turma')"><i class="bi bi-people me-1"></i> PDF Consolidado por Turmas</button>
+                <button class="btn-soft pdf btn-sm" onclick="generateFullPDFReport()"><i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF Completo (LP + MT)</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>Escola</th>
+                    <th>Turma</th>
+                    <th>Componente</th>
+                    <th class="text-end">Abaixo Crítico</th>
+                    <th class="text-end">Crítico</th>
+                    <th class="text-end">Intermediário</th>
+                    <th class="text-end">Desejável</th>
+                    <th class="text-end">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyAdminAll"></tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        <!-- PAINEL ADMIN / MONITOR DE ACESSOS E RELATÓRIOS PARA IMPRESSÃO -->
-        <div class="tab-pane fade" id="tab-admin" role="tabpanel">
-          <div class="table-card mb-4">
-            <h4 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-primary"></i>Monitor de Acessos ao Sistema</h4>
-            <p class="text-muted small">Registro detalhado de horários, datas, senhas/usuários e escolas que acessaram o painel.</p>
+        <!-- ABA 4 (ADMIN): MONITORAMENTO DE ACESSOS -->
+        <div class="tab-pane fade admin-only" id="tab-logs" role="tabpanel" hidden>
+          <div class="table-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h5 class="fw-bold mb-0"><i class="bi bi-shield-check me-2 text-success"></i>Relatório de Monitoramento de Acessos</h5>
+                <small class="text-muted">Histórico de autenticação por INEP/Senha, data, hora e frequência total</small>
+              </div>
+              <button class="btn-soft btn-sm" onclick="clearAccessLogs()"><i class="bi bi-trash me-1"></i> Limpar Histórico Local</button>
+            </div>
             <div class="table-responsive">
               <table class="table table-striped align-middle">
                 <thead>
@@ -391,69 +579,29 @@
                     <th>Hora</th>
                     <th>Usuário / INEP</th>
                     <th>Escola / Perfil</th>
-                    <th>Total de Acessos</th>
+                    <th class="text-center">Total de Acessos</th>
                   </tr>
                 </thead>
-                <tbody id="accessLogTable">
-                  <tr><td colspan="5" class="text-center text-muted">Nenhum acesso registrado ainda nesta sessão.</td></tr>
-                </tbody>
+                <tbody id="tbodyAccessLogs"></tbody>
               </table>
             </div>
           </div>
-
-          <div class="table-card">
-            <h4 class="fw-bold mb-3"><i class="bi bi-printer me-2 text-primary"></i>Relatórios de Contabilização e Impressão</h4>
-            <p class="text-muted small">Selecione o tipo de relatório gerencial para acompanhamento e impressão comparativa:</p>
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <button class="btn btn-outline-primary btn-sm" onclick="printReport('escola')"><i class="bi bi-building me-1"></i> Relatório por Escola</button>
-              <button class="btn btn-outline-primary btn-sm" onclick="printReport('turma')"><i class="bi bi-people me-1"></i> Relatório por Turmas</button>
-              <button class="btn btn-outline-primary btn-sm" onclick="printReport('componente')"><i class="bi bi-journal-text me-1"></i> Relatório por Componente Curricular</button>
-            </div>
-          </div>
         </div>
+
       </div>
-
-      <!-- TABELA DE DADOS DETALHADOS -->
-      <section class="table-card">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <div>
-            <h5 class="fw-bold mb-0">Detalhamento dos Dados</h5>
-            <small class="text-muted">Base bd_ami_2026.xlsx</small>
-          </div>
-          <button class="btn-soft" id="exportCsv"><i class="bi bi-filetype-csv me-1"></i> Exportar CSV</button>
-        </div>
-        <div class="table-responsive">
-          <table class="table align-middle">
-            <thead>
-              <tr>
-                <th>Escola</th>
-                <th>Turma</th>
-                <th>Componente</th>
-                <th class="text-end">Abaixo Crítico</th>
-                <th class="text-end">Crítico</th>
-                <th class="text-end">Intermediário</th>
-                <th class="text-end">Desejável</th>
-              </tr>
-            </thead>
-            <tbody id="dataTable">
-              <tr><td colspan="7" class="text-center py-4">Carregando dados...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
 
       <footer class="footer">
         <div>
-          <strong>AMI 2026 · Painel de Monitoramento da Aprendizagem</strong>
-          <span class="d-block mt-1">Diretoria de Avaliação e Monitoramento</span>
+          <strong>AMI · Painel de Monitoramento da Aprendizagem</strong>
+          <span class="d-block mt-1">© 2026 Todos os direitos reservados · Diretoria de Avaliação e Monitoramento (SME/DAM)</span>
         </div>
-        <div>© 2026 Todos os direitos reservados.</div>
+        <span id="lastUpdate">Base: bd_ami_2026.xlsx</span>
       </footer>
     </main>
   </div>
 
   <div id="loadingOverlay">
-    <div class="spinner-border text-primary" role="status"></div>
+    <div class="loading-box"><span class="spinner-border spinner-border-sm me-2"></span> Processando...</div>
   </div>
 
   <!-- VLibras -->
@@ -464,330 +612,677 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 
   <script>
+    if (window.Chart && window.ChartDataLabels) window.Chart.register(window.ChartDataLabels);
     if (window.VLibras) new window.VLibras.Widget('https://vlibras.gov.br/app');
 
-    const FILE_NAME = "bd_ami_2026.xlsx";
-    let records = [], filteredRecords = [], accessLogs = [];
-    let session = null;
-    let generalChart, compChart, lpChart, lpPctChart, mtChart, mtPctChart;
+    (() => {
+      "use strict";
 
-    const $ = id => document.getElementById(id);
+      const FILE_NAME  = "bd_ami_2026.xlsx";
+      const LOGIN_FILE = "login.xlsx";
+      const MASTER_USER = "admin";
+      const MASTER_PASS = "@admin";
 
-    // Sistema de Login e Monitoria de Acessos
-    $("loginForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const user = $("loginUser").value.trim();
-      const pass = $("loginPass").value.trim();
+      // Cores oficiais do código original
+      const COLORS = ["#d93b3b", "#e0ab1f", "#7fc79b", "#0f5e3c"];
+      const DL_TEXT = ["#ffffff", "#2a2a2a", "#0a2e1e", "#ffffff"];
+      const LABELS = ["Abaixo do crítico", "Crítico", "Intermediário", "Desejável"];
+      const FIELDS = ["ABAIXO_CRITICO", "CRITICO", "INTERMEDIARIO", "DESEJAVEL"];
 
-      let role = "school";
-      if (user === "admin" && pass === "@admin") {
-        role = "master";
-      } else if (!user || !pass) {
-        $("loginError").textContent = "Preencha usuário e senha.";
-        $("loginError").hidden = false;
-        return;
+      const LOGS_STORAGE_KEY = "ami_2026_access_logs";
+      const SESSION_KEY = "ami_2026_session";
+
+      let records = [];
+      let filteredRecords = [];
+      let loginUsers = [];
+      let session = null;
+
+      let charts = {
+        lpPercentChart: null,
+        lpCountChart: null,
+        mtPercentChart: null,
+        mtCountChart: null
+      };
+
+      const $ = id => document.getElementById(id);
+      const fmt = n => Number(n || 0).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+      const pct = (n, tot) => tot ? ((100 * n) / tot).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%" : "0,0%";
+      const clean = v => String(v ?? "").replace(/\s+/g, " ").trim();
+      const normKey = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toUpperCase().replace(/\s+/g, "_");
+
+      function escapeHtml(str) {
+        return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
       }
 
-      session = { role, user, time: new Date() };
-      
-      // Registrar acesso no monitor
-      logAccess(user, role);
+      /* ============================================================
+         1. AUTENTICAÇÃO E MONITOR DE ACESSOS
+         ============================================================ */
+      function recordAccessLog(user, escola, role) {
+        const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || "[]");
+        const now = new Date();
+        const dataStr = now.toLocaleDateString("pt-BR");
+        const horaStr = now.toLocaleTimeString("pt-BR");
 
-      $("loginScreen").classList.add("is-hidden");
-      $("appShell").classList.remove("is-hidden");
-      
-      if (role === "master") {
-        $("adminTabLi").hidden = false;
-        $("userName").textContent = "Administrador";
-        $("userChip").classList.add("master");
-      } else {
-        $("userName").textContent = user;
+        const existingIndex = logs.findIndex(l => l.user.toLowerCase() === user.toLowerCase());
+        let totalAcessos = 1;
+        if (existingIndex >= 0) {
+          totalAcessos = (logs[existingIndex].total || 1) + 1;
+          logs.splice(existingIndex, 1);
+        }
+
+        logs.unshift({
+          data: dataStr,
+          hora: horaStr,
+          user: user,
+          escola: role === "master" ? "Administrador Geral" : (escola || user),
+          total: totalAcessos
+        });
+
+        localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(logs));
       }
-      $("userChip").hidden = false;
 
-      loadExcelData();
-    });
+      function renderAccessLogsTable() {
+        const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || "[]");
+        const tbody = $("tbodyAccessLogs");
+        if (!logs.length) {
+          tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Nenhum acesso registrado até o momento.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = logs.map(l => `
+          <tr>
+            <td>${escapeHtml(l.data)}</td>
+            <td>${escapeHtml(l.hora)}</td>
+            <td><strong>${escapeHtml(l.user)}</strong></td>
+            <td>${escapeHtml(l.escola)}</td>
+            <td class="text-center"><span class="badge bg-primary rounded-pill">${l.total} acesso(s)</span></td>
+          </tr>
+        `).join("");
+      }
 
-    function logAccess(user, role) {
-      const now = new Date();
-      const existing = accessLogs.find(l => l.user === user);
-      if (existing) {
-        existing.count++;
-        existing.date = now.toLocaleDateString('pt-BR');
-        existing.time = now.toLocaleTimeString('pt-BR');
-      } else {
-        accessLogs.push({
-          user,
-          role: role === 'master' ? 'Administrador' : 'Escola',
-          date: now.toLocaleDateString('pt-BR'),
-          time: now.toLocaleTimeString('pt-BR'),
-          count: 1
+      window.clearAccessLogs = () => {
+        if (confirm("Deseja limpar todo o histórico de acessos armazenado?")) {
+          localStorage.removeItem(LOGS_STORAGE_KEY);
+          renderAccessLogsTable();
+        }
+      };
+
+      async function loadLoginSheet() {
+        try {
+          const res = await fetch(LOGIN_FILE, { cache: "no-store" });
+          if (!res.ok) return false;
+          const buf = await res.arrayBuffer();
+          const wb = XLSX.read(buf, { type: "array" });
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: "" });
+          loginUsers = rows.map(r => {
+            const o = {};
+            Object.entries(r).forEach(([k, v]) => o[normKey(k)] = v);
+            return { INEP: clean(o.INEP), ESCOLA: clean(o.ESCOLA), SENHA: clean(o.SENHA) };
+          }).filter(u => u.INEP);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      $("loginForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const user = clean($("loginUser").value);
+        const pass = String($("loginPass").value ?? "");
+        const errEl = $("loginError");
+        errEl.hidden = true;
+
+        if (!loginUsers.length) await loadLoginSheet();
+
+        if (user.toLowerCase() === MASTER_USER && pass === MASTER_PASS) {
+          session = { role: "master", inep: MASTER_USER, escola: null };
+        } else {
+          const found = loginUsers.find(u => u.INEP.toLowerCase() === user.toLowerCase());
+          if (!found) {
+            errEl.textContent = "Usuário/INEP não encontrado.";
+            errEl.hidden = false;
+            return;
+          }
+          if (found.SENHA !== pass) {
+            errEl.textContent = "Senha incorreta.";
+            errEl.hidden = false;
+            return;
+          }
+          session = { role: "school", inep: found.INEP, escola: found.ESCOLA };
+        }
+
+        recordAccessLog(session.inep, session.escola, session.role);
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        await initDashboard();
+      });
+
+      async function initDashboard() {
+        $("loginScreen").classList.add("is-hidden");
+        $("appShell").classList.remove("is-hidden");
+
+        const chip = $("userChip");
+        chip.hidden = false;
+
+        const isAdmin = session.role === "master";
+        document.querySelectorAll(".admin-only").forEach(el => el.hidden = !isAdmin);
+
+        if (isAdmin) {
+          $("userName").textContent = "Administrador";
+          chip.classList.add("master");
+          renderAccessLogsTable();
+        } else {
+          $("userName").textContent = session.escola;
+          chip.classList.remove("master");
+        }
+
+        await loadWorkbook();
+      }
+
+      /* ============================================================
+         2. LEITURA DE DADOS (bd_ami_2026.xlsx - ÚNICA ABA)
+         ============================================================ */
+      async function loadWorkbook() {
+        $("loadingOverlay").classList.add("show");
+        try {
+          const res = await fetch(FILE_NAME, { cache: "no-store" });
+          if (!res.ok) throw new Error(`Arquivo ${FILE_NAME} não encontrado (HTTP ${res.status}).`);
+          const buf = await res.arrayBuffer();
+          const wb = XLSX.read(buf, { type: "array" });
+          const firstSheet = wb.Sheets[wb.SheetNames[0]];
+          const rawRows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+          records = rawRows.map(raw => {
+            const o = {};
+            Object.entries(raw).forEach(([k, v]) => o[normKey(k)] = v);
+            const compRaw = clean(o.COMPONENTE_CURRICULAR || o.COMPONENTE || "");
+            let compNorm = compRaw;
+            if (/portugu|lp/i.test(compRaw)) compNorm = "Língua Portuguesa";
+            else if (/matem|mt/i.test(compRaw)) compNorm = "Matemática";
+
+            return {
+              ESCOLA: clean(o.ESCOLA || o.LOCAL || ""),
+              TURMA: clean(o.TURMA || ""),
+              COMPONENTE: compNorm,
+              ABAIXO_CRITICO: Number(o.ABAIXO_CRITICO || 0),
+              CRITICO: Number(o.CRITICO || 0),
+              INTERMEDIARIO: Number(o.INTERMEDIARIO || 0),
+              DESEJAVEL: Number(o.DESEJAVEL || 0)
+            };
+          }).filter(r => r.ESCOLA && r.TURMA);
+
+          populateSchoolFilter();
+          renderAll();
+
+          $("dataStatus").innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> <span>Base <strong>${FILE_NAME}</strong> carregada · ${records.length} registros processados.</span>`;
+        } catch (err) {
+          $("dataStatus").innerHTML = `<i class="bi bi-exclamation-triangle-fill text-danger"></i> <span>Erro: ${escapeHtml(err.message)}</span>`;
+        } finally {
+          $("loadingOverlay").classList.remove("show");
+        }
+      }
+
+      function populateSchoolFilter() {
+        const sel = $("schoolFilter");
+        sel.innerHTML = "";
+        if (session.role === "school") {
+          sel.add(new Option(session.escola, session.escola));
+          sel.value = session.escola;
+          sel.disabled = true;
+        } else {
+          sel.add(new Option("Todas as escolas", ""));
+          const schools = [...new Set(records.map(r => r.ESCOLA))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+          schools.forEach(s => sel.add(new Option(s, s)));
+          sel.disabled = false;
+        }
+        populateClassFilter();
+      }
+
+      function populateClassFilter() {
+        const school = $("schoolFilter").value;
+        const cSel = $("classFilter");
+        cSel.innerHTML = '<option value="">Todas as turmas</option>';
+        const classes = [...new Set(
+          records.filter(r => !school || r.ESCOLA.toLowerCase() === school.toLowerCase()).map(r => r.TURMA)
+        )].sort((a, b) => a.localeCompare(b, "pt-BR"));
+        classes.forEach(c => cSel.add(new Option(c, c)));
+        cSel.disabled = !school;
+      }
+
+      $("schoolFilter").addEventListener("change", () => { populateClassFilter(); renderAll(); });
+      $("classFilter").addEventListener("change", renderAll);
+      $("resetFilters").addEventListener("click", () => {
+        if (session.role === "master") $("schoolFilter").value = "";
+        populateClassFilter();
+        renderAll();
+      });
+
+      /* ============================================================
+         3. RENDERIZAÇÃO DE KPIS (5 CARDS), GRÁFICOS E TABELAS
+         ============================================================ */
+      function buildLegendHTML(containerId) {
+        $(containerId).innerHTML = LABELS.map((lbl, i) => `
+          <span class="legend-item"><i class="legend-dot" style="background:${COLORS[i]}"></i>${lbl}</span>
+        `).join("");
+      }
+
+      function renderKPIs(containerId, list) {
+        const totals = FIELDS.map(f => list.reduce((s, r) => s + r[f], 0));
+        const grandTotal = totals.reduce((a, b) => a + b, 0);
+        const schoolsCount = new Set(list.map(r => r.ESCOLA)).size;
+
+        const cards = [
+          { label: "Total Estudantes", pctText: "100%", qtdText: `${fmt(grandTotal)} <span>alunos (${schoolsCount} esc.)</span>`, color: "#4264c6", bg: "#eaf0ff", icon: "bi-people-fill" },
+          { label: "Abaixo do Crítico", pctText: pct(totals[0], grandTotal), qtdText: `${fmt(totals[0])} <span>estudantes</span>`, color: "#d93b3b", bg: "#ffefee", icon: "bi-graph-down-arrow" },
+          { label: "Nível Crítico", pctText: pct(totals[1], grandTotal), qtdText: `${fmt(totals[1])} <span>estudantes</span>`, color: "#9a7608", bg: "#fff7e0", icon: "bi-exclamation-triangle-fill" },
+          { label: "Intermediário", pctText: pct(totals[2], grandTotal), qtdText: `${fmt(totals[2])} <span>estudantes</span>`, color: "#3d8b5e", bg: "#e8f6ee", icon: "bi-check2-circle" },
+          { label: "Desejável", pctText: pct(totals[3], grandTotal), qtdText: `${fmt(totals[3])} <span>estudantes</span>`, color: "#0f5e3c", bg: "#d4eddc", icon: "bi-trophy-fill" }
+        ];
+
+        $(containerId).innerHTML = cards.map(c => `
+          <article class="kpi-card" style="--tint:${c.bg}">
+            <div class="kpi-top">
+              <div class="kpi-label">${c.label}</div>
+              <div class="kpi-icon" style="background:${c.bg};color:${c.color}"><i class="bi ${c.icon}"></i></div>
+            </div>
+            <div class="kpi-pct-main" style="color:${c.color}">${c.pctText}</div>
+            <div class="kpi-qtd-sub">${c.qtdText}</div>
+          </article>
+        `).join("");
+      }
+
+      function groupRecords(list, groupByTurma) {
+        const map = new Map();
+        list.forEach(r => {
+          const key = groupByTurma ? r.TURMA : r.ESCOLA;
+          if (!map.has(key)) map.set(key, [0, 0, 0, 0]);
+          FIELDS.forEach((f, idx) => map.get(key)[idx] += r[f]);
+        });
+        return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+      }
+
+      function renderComponentCharts(list, percentCanvasId, countCanvasId, groupByTurma) {
+        const groups = groupRecords(list, groupByTurma);
+        const labels = groups.map(g => g[0]);
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const textColor = isDark ? "#e5edf7" : "#1a2433";
+        const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(226,232,240,0.85)";
+
+        // 1. Gráfico Horizontal Stacked 100%
+        if (charts[percentCanvasId]) charts[percentCanvasId].destroy();
+        charts[percentCanvasId] = new Chart($(percentCanvasId), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: FIELDS.map((f, i) => ({
+              label: LABELS[i],
+              data: groups.map(g => {
+                const sum = g[1].reduce((a, b) => a + b, 0);
+                return sum ? (g[1][i] / sum) * 100 : 0;
+              }),
+              backgroundColor: COLORS[i],
+              borderRadius: 3,
+              datalabels: {
+                display: true,
+                color: DL_TEXT[i],
+                font: { weight: "800", size: 12 },
+                formatter: v => v >= 4 ? v.toFixed(1).replace(".", ",") + "%" : ""
+              }
+            }))
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, max: 100, ticks: { color: textColor, callback: v => v + "%" }, grid: { color: gridColor } },
+              y: { stacked: true, ticks: { color: textColor, font: { weight: "600" } }, grid: { display: false } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.x.toFixed(1).replace(".", ",")}%` } }
+            }
+          }
+        });
+
+        // 2. Gráfico Vertical Quantitativo com Labels
+        if (charts[countCanvasId]) charts[countCanvasId].destroy();
+        charts[countCanvasId] = new Chart($(countCanvasId), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: FIELDS.map((f, i) => ({
+              label: LABELS[i],
+              data: groups.map(g => g[1][i]),
+              backgroundColor: COLORS[i],
+              borderRadius: 6,
+              datalabels: {
+                display: true,
+                anchor: "end",
+                align: "top",
+                color: textColor,
+                font: { weight: "700", size: 12 },
+                formatter: v => v > 0 ? fmt(v) : ""
+              }
+            }))
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 24 } },
+            scales: {
+              x: { ticks: { color: textColor, font: { weight: "600" } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: textColor }, grid: { color: gridColor } }
+            },
+            plugins: { legend: { display: false } }
+          }
         });
       }
-      renderAccessLogs();
-    }
 
-    function renderAccessLogs() {
-      const tbody = $("accessLogTable");
-      if (!accessLogs.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Nenhum acesso registrado.</td></tr>';
-        return;
+      function renderComponentTable(tbodyId, list) {
+        const tbody = $(tbodyId);
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Nenhum registro encontrado.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map(r => {
+          const tot = r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL;
+          return `
+            <tr>
+              <td class="fw-bold">${escapeHtml(r.ESCOLA)}</td>
+              <td>${escapeHtml(r.TURMA)}</td>
+              <td class="num">${fmt(r.ABAIXO_CRITICO)} <small class="text-muted">(${pct(r.ABAIXO_CRITICO, tot)})</small></td>
+              <td class="num">${fmt(r.CRITICO)} <small class="text-muted">(${pct(r.CRITICO, tot)})</small></td>
+              <td class="num">${fmt(r.INTERMEDIARIO)} <small class="text-muted">(${pct(r.INTERMEDIARIO, tot)})</small></td>
+              <td class="num">${fmt(r.DESEJAVEL)} <small class="text-muted">(${pct(r.DESEJAVEL, tot)})</small></td>
+              <td class="num fw-bold">${fmt(tot)}</td>
+            </tr>
+          `;
+        }).join("");
       }
-      tbody.innerHTML = accessLogs.map(l => `
-        <tr>
-          <td>${l.date}</td>
-          <td>${l.time}</td>
-          <td><strong>${l.user}</strong></td>
-          <td>${l.role}</td>
-          <td><span class="badge bg-primary">${l.count} acesso(s)</span></td>
-        </tr>
-      `).join("");
-    }
 
-    // Leitura da base unificada bd_ami_2026.xlsx (única aba)
-    async function loadExcelData() {
-      $("loadingOverlay").classList.add("show");
-      try {
-        const response = await fetch(FILE_NAME);
-        if (!response.ok) throw new Error("Arquivo " + FILE_NAME + " não encontrado.");
-        const buffer = await response.arrayBuffer();
-        const wb = XLSX.read(buffer, { type: "array" });
-        const sheetName = wb.SheetNames[0];
-        const json = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: "" });
+      function renderAll() {
+        const school = $("schoolFilter").value;
+        const turma = $("classFilter").value;
 
-        records = json.map(r => ({
-          ESCOLA: String(r.ESCOLA || r.Escola || "").trim(),
-          TURMA: String(r.TURMA || r.Turma || "").trim(),
-          Componente: String(r["Componente Curricular"] || r.Componente || "").trim(),
-          ABAIXO: Number(r.ABAIXO_CRITICO || 0),
-          CRITICO: Number(r.CRITICO || 0),
-          INTERM: Number(r.INTERMEDIARIO || 0),
-          DESEJ: Number(r.DESEJAVEL || 0)
-        })).filter(r => r.ESCOLA);
+        filteredRecords = records.filter(r => {
+          if (session.role === "school" && r.ESCOLA.toLowerCase() !== session.escola.toLowerCase()) return false;
+          if (school && r.ESCOLA !== school) return false;
+          if (turma && r.TURMA !== turma) return false;
+          return true;
+        });
 
-        populateSchools();
-        filterAndRender();
-        $("dataStatus").textContent = `Base ${FILE_NAME} carregada com sucesso (${records.length} registros).`;
-      } catch (err) {
-        $("dataStatus").textContent = "Erro ao carregar " + FILE_NAME + ": " + err.message;
-        $("dataTable").innerHTML = `<tr><td colspan="7" class="text-center text-danger">Erro ao carregar o arquivo Excel. Verifique se ${FILE_NAME} está na mesma pasta.</td></tr>`;
-      } finally {
-        $("loadingOverlay").classList.remove("show");
+        $("selectionCaption").textContent = `${school || "Todas as escolas"} · ${turma || "Todas as turmas"}`;
+
+        const lpList = filteredRecords.filter(r => r.COMPONENTE === "Língua Portuguesa");
+        const mtList = filteredRecords.filter(r => r.COMPONENTE === "Matemática");
+        const groupByTurma = Boolean(school);
+
+        // Render LP
+        buildLegendHTML("legendLP1");
+        buildLegendHTML("legendLP2");
+        renderKPIs("kpiGridLP", lpList);
+        renderComponentCharts(lpList, "lpPercentChart", "lpCountChart", groupByTurma);
+        renderComponentTable("tbodyLP", lpList);
+
+        // Render MT
+        buildLegendHTML("legendMT1");
+        buildLegendHTML("legendMT2");
+        renderKPIs("kpiGridMT", mtList);
+        renderComponentCharts(mtList, "mtPercentChart", "mtCountChart", groupByTurma);
+        renderComponentTable("tbodyMT", mtList);
+
+        // Render Tabela Consolidada Admin
+        if (session.role === "master") {
+          $("tbodyAdminAll").innerHTML = filteredRecords.map(r => {
+            const tot = r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL;
+            return `
+              <tr>
+                <td class="fw-bold">${escapeHtml(r.ESCOLA)}</td>
+                <td>${escapeHtml(r.TURMA)}</td>
+                <td><span class="badge ${r.COMPONENTE === 'Matemática' ? 'bg-warning text-dark' : 'bg-primary'}">${escapeHtml(r.COMPONENTE)}</span></td>
+                <td class="num">${fmt(r.ABAIXO_CRITICO)} (${pct(r.ABAIXO_CRITICO, tot)})</td>
+                <td class="num">${fmt(r.CRITICO)} (${pct(r.CRITICO, tot)})</td>
+                <td class="num">${fmt(r.INTERMEDIARIO)} (${pct(r.INTERMEDIARIO, tot)})</td>
+                <td class="num">${fmt(r.DESEJAVEL)} (${pct(r.DESEJAVEL, tot)})</td>
+                <td class="num fw-bold">${fmt(tot)}</td>
+              </tr>
+            `;
+          }).join("");
+        }
       }
-    }
 
-    function populateSchools() {
-      const schoolSelect = $("schoolFilter");
-      const schools = [...new Set(records.map(r => r.ESCOLA))].sort();
-      schoolSelect.innerHTML = '<option value="">Todas as escolas</option>';
-      schools.forEach(s => schoolSelect.add(new Option(s, s)));
+      /* ============================================================
+         4. DOWNLOAD PNG, CSV E GERAÇÃO DE PDF HORIZONTAL ALTA RESOLUÇÃO
+         ============================================================ */
+      window.downloadChartPNG = (canvasId, filename) => {
+        const chart = charts[canvasId];
+        if (!chart) return;
+        const a = document.createElement("a");
+        a.href = chart.toBase64Image("image/png", 1);
+        a.download = filename;
+        a.click();
+      };
 
-      // Se for usuário de escola, trava o filtro na própria escola
-      if (session.role === 'school' && schools.includes(session.user)) {
-        schoolSelect.value = session.user;
-        schoolSelect.disabled = true;
+      window.exportTableCSV = (comp) => {
+        const list = filteredRecords.filter(r => comp === "LP" ? r.COMPONENTE === "Língua Portuguesa" : r.COMPONENTE === "Matemática");
+        const lines = [
+          ["ESCOLA", "TURMA", "COMPONENTE", "ABAIXO_CRITICO", "CRITICO", "INTERMEDIARIO", "DESEJAVEL", "TOTAL"],
+          ...list.map(r => [r.ESCOLA, r.TURMA, r.COMPONENTE, r.ABAIXO_CRITICO, r.CRITICO, r.INTERMEDIARIO, r.DESEJAVEL, r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL])
+        ];
+        const csv = "\uFEFF" + lines.map(row => row.map(v => `"${v}"`).join(";")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `AMI_2026_${comp}.csv`;
+        a.click();
+      };
+
+      function buildPDFSectionHTML(title, list, pctChartImg, countChartImg) {
+        const totals = FIELDS.map(f => list.reduce((s, r) => s + r[f], 0));
+        const grand = totals.reduce((a, b) => a + b, 0);
+
+        const kpiHTML = `
+          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:12px;">
+            <div style="border:1px solid #dce6ff; background:#f4f7fb; border-radius:8px; padding:8px;">
+              <div style="font-size:8px; font-weight:700; color:#5a6779; text-transform:uppercase;">Total Estudantes</div>
+              <div style="font-size:18px; font-weight:800; color:#4264c6;">100%</div>
+              <div style="font-size:11px; font-weight:700;">${fmt(grand)} alunos</div>
+            </div>
+            ${LABELS.map((lbl, i) => `
+              <div style="border:1px solid #e2e8f0; border-radius:8px; padding:8px;">
+                <div style="font-size:8px; font-weight:700; color:#5a6779; text-transform:uppercase;">${lbl}</div>
+                <div style="font-size:18px; font-weight:800; color:${COLORS[i]};">${pct(totals[i], grand)}</div>
+                <div style="font-size:11px; font-weight:700;">${fmt(totals[i])} alunos</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        const chartsHTML = (pctChartImg && countChartImg) ? `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div style="border:1px solid #e2e8f0; border-radius:8px; padding:8px; text-align:center;">
+              <div style="font-size:9px; font-weight:800; margin-bottom:4px; text-align:left;">Distribuição Percentual (100%)</div>
+              <img src="${pctChartImg}" style="max-width:100%; max-height:210px;">
+            </div>
+            <div style="border:1px solid #e2e8f0; border-radius:8px; padding:8px; text-align:center;">
+              <div style="font-size:9px; font-weight:800; margin-bottom:4px; text-align:left;">Quantitativo por Nível</div>
+              <img src="${countChartImg}" style="max-width:100%; max-height:210px;">
+            </div>
+          </div>
+        ` : "";
+
+        const rowsHTML = list.map(r => {
+          const tot = r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL;
+          return `
+            <tr>
+              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; font-weight:700;">${escapeHtml(r.ESCOLA)}</td>
+              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0;">${escapeHtml(r.TURMA)}</td>
+              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.ABAIXO_CRITICO)} (${pct(r.ABAIXO_CRITICO, tot)})</td>
+              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.CRITICO)} (${pct(r.CRITICO, tot)})</td>
+              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.INTERMEDIARIO)} (${pct(r.INTERMEDIARIO, tot)})</td>
+              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right;">${fmt(r.DESEJAVEL)} (${pct(r.DESEJAVEL, tot)})</td>
+              <td style="padding:5px 8px; border-bottom:1px solid #e2e8f0; text-align:right; font-weight:800;">${fmt(tot)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div style="margin-bottom:18px;">
+            <h2 style="font-size:13px; font-weight:800; color:#14233b; border-bottom:2px solid #14233b; padding-bottom:4px; margin-bottom:8px;">${title}</h2>
+            ${kpiHTML}
+            ${chartsHTML}
+            <table style="width:100%; border-collapse:collapse; font-size:9px; border:1px solid #e2e8f0;">
+              <thead style="background:#14233b; color:#fff;">
+                <tr>
+                  <th style="padding:6px 8px; text-align:left;">ESCOLA</th>
+                  <th style="padding:6px 8px; text-align:left;">TURMA</th>
+                  <th style="padding:6px 8px; text-align:right;">ABAIXO CRÍTICO</th>
+                  <th style="padding:6px 8px; text-align:right;">CRÍTICO</th>
+                  <th style="padding:6px 8px; text-align:right;">INTERMEDIÁRIO</th>
+                  <th style="padding:6px 8px; text-align:right;">DESEJÁVEL</th>
+                  <th style="padding:6px 8px; text-align:right;">TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHTML}</tbody>
+            </table>
+          </div>
+        `;
       }
-    }
 
-    $("schoolFilter").addEventListener("change", () => {
-      populateClasses();
-      filterAndRender();
-    });
-    $("classFilter").addEventListener("change", filterAndRender);
+      async function renderLandscapePDF(htmlBody, filename) {
+        $("loadingOverlay").classList.add("show");
+        const host = document.createElement("div");
+        host.id = "pdfReportHost";
 
-    function populateClasses() {
-      const selSchool = $("schoolFilter").value;
-      const classSelect = $("classFilter");
-      const classes = [...new Set(records.filter(r => !selSchool || r.ESCOLA === selSchool).map(r => r.TURMA))].sort();
-      classSelect.innerHTML = '<option value="">Todas as turmas</option>';
-      classes.forEach(c => classSelect.add(new Option(c, c)));
-      classSelect.disabled = !selSchool;
-    }
+        const escolaNome = session.role === "school" ? session.escola : ($("schoolFilter").value || "Todas as Escolas");
+        const inepStr = session.role === "school" ? session.inep : "Geral (Admin)";
+        const turmaStr = $("classFilter").value || "Todas as Turmas";
 
-    function filterAndRender() {
-      const selSchool = $("schoolFilter").value;
-      const selClass = $("classFilter").value;
+        host.innerHTML = `
+          <div id="pdfDoc" style="width:1000px; padding:18px 24px; background:#fff; color:#1a2433; font-family:'DM Sans', sans-serif;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #14233b; padding-bottom:8px; margin-bottom:12px;">
+              <div>
+                <div style="font-size:16px; font-weight:800; color:#14233b;">AMI 2026 · Relatório de Avaliação da Aprendizagem</div>
+                <div style="font-size:10px; color:#5a6779;">Diretoria de Avaliação e Monitoramento (SME/DAM)</div>
+              </div>
+              <div style="text-align:right; font-size:9px; color:#5a6779;">
+                <div><strong>Emitido em:</strong> ${new Date().toLocaleString("pt-BR")}</div>
+                <div><strong>Perfil:</strong> ${session.role === "master" ? "Administrador" : "Unidade Escolar"}</div>
+              </div>
+            </div>
 
-      filteredRecords = records.filter(r => {
-        if (selSchool && r.ESCOLA !== selSchool) return false;
-        if (selClass && r.TURMA !== selClass) return false;
-        if (session.role === 'school' && r.ESCOLA !== session.user) return false;
-        return true;
-      });
+            <div style="display:grid; grid-template-columns:1.5fr 0.7fr 1fr; gap:8px; margin-bottom:14px; background:#f4f7fb; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; font-size:10px;">
+              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:8px;">ESCOLA / UNIDADE</span><strong>${escapeHtml(escolaNome)}</strong></div>
+              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:8px;">INEP</span><strong>${escapeHtml(inepStr)}</strong></div>
+              <div><span style="color:#5a6779; font-weight:700; display:block; font-size:8px;">TURMAS</span><strong>${escapeHtml(turmaStr)}</strong></div>
+            </div>
 
-      updateKPIs();
-      renderTable();
-      renderCharts();
-    }
+            ${htmlBody}
 
-    function updateKPIs() {
-      const total = filteredRecords.reduce((acc, r) => acc + r.ABAIXO + r.CRITICO + r.INTERM + r.DESEJ, 0);
-      const abaixo = filteredRecords.reduce((acc, r) => acc + r.ABAIXO, 0);
-      const interm = filteredRecords.reduce((acc, r) => acc + r.INTERM, 0);
-      const desej = filteredRecords.reduce((acc, r) => acc + r.DESEJ, 0);
-      const escolasCount = new Set(filteredRecords.map(r => r.ESCOLA)).size;
+            <div style="border-top:1px solid #e2e8f0; padding-top:6px; margin-top:12px; display:flex; justify-content:space-between; font-size:8px; color:#5a6779;">
+              <span>© 2026 Todos os direitos reservados · AMI Dashboard</span>
+              <span>Documento oficial gerado eletronicamente</span>
+            </div>
+          </div>
+        `;
 
-      $("kpiTotal").textContent = total.toLocaleString('pt-BR');
-      $("kpiEscolasCount").textContent = `${escolasCount} escola(s)`;
-      $("kpiAbaixo").textContent = abaixo.toLocaleString('pt-BR');
-      $("kpiAbaixoPct").textContent = total ? ((abaixo/total)*100).toFixed(1) + '%' : '0%';
-      $("kpiInterm").textContent = interm.toLocaleString('pt-BR');
-      $("kpiIntermPct").textContent = total ? ((interm/total)*100).toFixed(1) + '%' : '0%';
-      $("kpiDesej").textContent = desej.toLocaleString('pt-BR');
-      $("kpiDesejPct").textContent = total ? ((desej/total)*100).toFixed(1) + '%' : '0%';
-    }
+        document.body.appendChild(host);
+        await new Promise(r => setTimeout(r, 400));
 
-    function renderTable() {
-      const tbody = $("dataTable");
-      if (!filteredRecords.length) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">Nenhum registro encontrado.</td></tr>';
-        return;
+        try {
+          await html2pdf().set({
+            margin: [6, 6, 6, 6],
+            filename,
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, width: 1000, windowWidth: 1000 },
+            jsPDF: { unit: "mm", format: "a4", orientation: "landscape" },
+            pagebreak: { mode: ["css", "legacy"], avoid: ["tr", "img"] }
+          }).from($("pdfDoc")).save();
+        } finally {
+          host.remove();
+          $("loadingOverlay").classList.remove("show");
+        }
       }
-      tbody.innerHTML = filteredRecords.map(r => `
-        <tr>
-          <td><strong>${r.ESCOLA}</strong></td>
-          <td>${r.TURMA}</td>
-          <td><span class="badge bg-secondary">${r.Componente}</span></td>
-          <td class="text-end text-danger fw-bold">${r.ABAIXO}</td>
-          <td class="text-end text-warning fw-bold">${r.CRITICO}</td>
-          <td class="text-end text-info fw-bold">${r.INTERM}</td>
-          <td class="text-end text-success fw-bold">${r.DESEJ}</td>
-        </tr>
-      `).join("");
-    }
 
-    // Gráficos separados para Língua Portuguesa e Matemática e Visão Geral
-    function renderCharts() {
-      const lpData = filteredRecords.filter(r => r.Componente.toLowerCase().includes('portuguesa') || r.Componente.toLowerCase().includes('lp'));
-      const mtData = filteredRecords.filter(r => r.Componente.toLowerCase().includes('matemática') || r.Componente.toLowerCase().includes('mt'));
+      window.generateComponentPDF = async (compName) => {
+        const isLP = compName === "Língua Portuguesa";
+        const list = filteredRecords.filter(r => r.COMPONENTE === compName);
+        const pctImg = charts[isLP ? "lpPercentChart" : "mtPercentChart"]?.toBase64Image("image/png", 1);
+        const cntImg = charts[isLP ? "lpCountChart" : "mtCountChart"]?.toBase64Image("image/png", 1);
+        const body = buildPDFSectionHTML(`Resultados · ${compName}`, list, pctImg, cntImg);
+        await renderLandscapePDF(body, `Relatorio_AMI_2026_${isLP ? "LP" : "MT"}.pdf`);
+      };
 
-      const sumField = (data, field) => data.reduce((acc, r) => acc + r[field], 0);
+      window.generateFullPDFReport = async () => {
+        const lpList = filteredRecords.filter(r => r.COMPONENTE === "Língua Portuguesa");
+        const mtList = filteredRecords.filter(r => r.COMPONENTE === "Matemática");
 
-      // Geral
-      const totAbaixo = sumField(filteredRecords, 'ABAIXO');
-      const totCritico = sumField(filteredRecords, 'CRITICO');
-      const totInterm = sumField(filteredRecords, 'INTERM');
-      const totDesej = sumField(filteredRecords, 'DESEJ');
+        const lpPctImg = charts.lpPercentChart?.toBase64Image("image/png", 1);
+        const lpCntImg = charts.lpCountChart?.toBase64Image("image/png", 1);
+        const mtPctImg = charts.mtPercentChart?.toBase64Image("image/png", 1);
+        const mtCntImg = charts.mtCountChart?.toBase64Image("image/png", 1);
 
-      if (generalChart) generalChart.destroy();
-      generalChart = new Chart($("generalChart"), {
-        type: 'bar',
-        data: {
-          labels: ['Abaixo Crítico', 'Crítico', 'Intermediário', 'Desejável'],
-          datasets: [{ data: [totAbaixo, totCritico, totInterm, totDesej], backgroundColor: ['#d93b3b', '#e0ab1f', '#7fc79b', '#0f5e3c'] }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+        const body =
+          buildPDFSectionHTML("1. Língua Portuguesa · Indicadores, Gráficos e Detalhamento", lpList, lpPctImg, lpCntImg) +
+          `<div style="page-break-before: always;"></div>` +
+          buildPDFSectionHTML("2. Matemática · Indicadores, Gráficos e Detalhamento", mtList, mtPctImg, mtCntImg);
+
+        await renderLandscapePDF(body, `Relatorio_Completo_AMI_2026.pdf`);
+      };
+
+      window.generateAdminReportPDF = async (groupType) => {
+        const body = buildPDFSectionHTML(`Relatório Consolidado por ${groupType.toUpperCase()} (LP e Matemática)`, filteredRecords, null, null);
+        await renderLandscapePDF(body, `Relatorio_Admin_${groupType}_2026.pdf`);
+      };
+
+      $("exportPdf").addEventListener("click", window.generateFullPDFReport);
+
+      /* ============================================================
+         5. CONTROLES DE INTERFACE E ACESSIBILIDADE
+         ============================================================ */
+      $("sidebarToggle").addEventListener("click", () => $("appShell").classList.toggle("sidebar-collapsed"));
+      $("logoutBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        location.reload();
       });
 
-      // Componente
-      const lpTot = sumField(lpData, 'ABAIXO') + sumField(lpData, 'CRITICO') + sumField(lpData, 'INTERM') + sumField(lpData, 'DESEJ');
-      const mtTot = sumField(mtData, 'ABAIXO') + sumField(mtData, 'CRITICO') + sumField(mtData, 'INTERM') + sumField(mtData, 'DESEJ');
-
-      if (compChart) compChart.destroy();
-      compChart = new Chart($("compChart"), {
-        type: 'doughnut',
-        data: {
-          labels: ['Língua Portuguesa', 'Matemática'],
-          datasets: [{ data: [lpTot, mtTot], backgroundColor: ['#4264c6', '#e0ab1f'] }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
+      $("themeToggle").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        $("themeIcon").className = next === "dark" ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+        renderAll();
       });
 
-      // LP Charts
-      const lpVals = [sumField(lpData, 'ABAIXO'), sumField(lpData, 'CRITICO'), sumField(lpData, 'INTERM'), sumField(lpData, 'DESEJ')];
-      const lpSum = lpVals.reduce((a,b)=>a+b, 0);
-      const lpPctVals = lpVals.map(v => lpSum ? (v/lpSum)*100 : 0);
-
-      if (lpChart) lpChart.destroy();
-      lpChart = new Chart($("lpChart"), {
-        type: 'bar',
-        data: { labels: ['Abaixo', 'Crítico', 'Intermediário', 'Desejável'], datasets: [{ label: 'Qtd LP', data: lpVals, backgroundColor: '#4264c6' }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      $("dyslexiaToggle").addEventListener("click", function () {
+        const active = document.body.classList.toggle("dyslexia");
+        this.setAttribute("aria-pressed", String(active));
       });
 
-      if (lpPctChart) lpPctChart.destroy();
-      lpPctChart = new Chart($("lpPctChart"), {
-        type: 'pie',
-        data: { labels: ['Abaixo', 'Crítico', 'Intermediário', 'Desejável'], datasets: [{ data: lpPctVals, backgroundColor: ['#d93b3b', '#e0ab1f', '#7fc79b', '#0f5e3c'] }] },
-        options: { responsive: true, maintainAspectRatio: false }
+      const fsSteps = ["md", "lg", "xl"];
+      $("fontPlus").addEventListener("click", () => {
+        const cur = fsSteps.indexOf(document.documentElement.getAttribute("data-fs") || "md");
+        if (cur < fsSteps.length - 1) document.documentElement.setAttribute("data-fs", fsSteps[cur + 1]);
+      });
+      $("fontMinus").addEventListener("click", () => {
+        const cur = fsSteps.indexOf(document.documentElement.getAttribute("data-fs") || "md");
+        if (cur > 0) document.documentElement.setAttribute("data-fs", fsSteps[cur - 1]);
       });
 
-      // MT Charts
-      const mtVals = [sumField(mtData, 'ABAIXO'), sumField(mtData, 'CRITICO'), sumField(mtData, 'INTERM'), sumField(mtData, 'DESEJ')];
-      const mtSum = mtVals.reduce((a,b)=>a+b, 0);
-      const mtPctVals = mtVals.map(v => mtSum ? (v/mtSum)*100 : 0);
-
-      if (mtChart) mtChart.destroy();
-      mtChart = new Chart($("mtChart"), {
-        type: 'bar',
-        data: { labels: ['Abaixo', 'Crítico', 'Intermediário', 'Desejável'], datasets: [{ label: 'Qtd MT', data: mtVals, backgroundColor: '#e0ab1f' }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-      });
-
-      if (mtPctChart) mtPctChart.destroy();
-      mtPctChart = new Chart($("mtPctChart"), {
-        type: 'pie',
-        data: { labels: ['Abaixo', 'Crítico', 'Intermediário', 'Desejável'], datasets: [{ data: mtPctVals, backgroundColor: ['#d93b3b', '#e0ab1f', '#7fc79b', '#0f5e3c'] }] },
-        options: { responsive: true, maintainAspectRatio: false }
-      });
-    }
-
-    // Impressão de relatórios gerenciais
-    window.printReport = function(type) {
-      alert(`Preparando relatório de contabilização por ${type} para impressão...`);
-      window.print();
-    };
-
-    // Menu Hambúrguer para expandir layout
-    $("sidebarToggle").addEventListener("click", () => {
-      $("appShell").classList.toggle("sidebar-collapsed");
-    });
-
-    // Acessibilidade e Tema
-    $("themeToggle").addEventListener("click", () => {
-      const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", theme);
-      $("themeIcon").className = theme === "dark" ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
-    });
-
-    $("dyslexiaToggle").addEventListener("click", () => {
-      document.body.classList.toggle("dyslexia");
-    });
-
-    let fsIndex = 0;
-    const fsLevels = ["md", "lg", "xl"];
-    $("fontPlus").addEventListener("click", () => {
-      if (fsIndex < fsLevels.length - 1) fsIndex++;
-      document.documentElement.setAttribute("data-fs", fsLevels[fsIndex]);
-    });
-    $("fontMinus").addEventListener("click", () => {
-      if (fsIndex > 0) fsIndex--;
-      document.documentElement.setAttribute("data-fs", fsLevels[fsIndex]);
-    });
-
-    $("logoutBtn").addEventListener("click", () => location.reload());
-
-    $("exportCsv").addEventListener("click", () => {
-      let csv = "\uFEFFESCOLA;TURMA;COMPONENTE;ABAIXO;CRITICO;INTERMEDIARIO;DESEJAVEL\n";
-      filteredRecords.forEach(r => {
-        csv += `"${r.ESCOLA}";"${r.TURMA}";"${r.Componente}";${r.ABAIXO};${r.CRITICO};${r.INTERM};${r.DESEJ}\n`;
-      });
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "relatorio_ami_2026.csv";
-      a.click();
-    });
-
-    $("exportPdf").addEventListener("click", () => {
-      html2pdf().from($("myTabContent")).save("relatorio_ami_2026.pdf");
-    });
+      // Restauração de sessão ativa
+      (async () => {
+        await loadLoginSheet();
+        const saved = sessionStorage.getItem(SESSION_KEY);
+        if (saved) {
+          session = JSON.parse(saved);
+          await initDashboard();
+        }
+      })();
+    })();
   </script>
 </body>
 </html>
