@@ -61,7 +61,6 @@
     .skip-link:focus { top: 10px; }
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 
-    /* TELA DE LOGIN CENTRALIZADA */
     .login-screen {
       position: fixed; inset: 0; z-index: 100;
       background: radial-gradient(circle at 50% 20%, #274472 0%, #14233b 55%, #09111e 100%);
@@ -75,18 +74,9 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, .45); color: var(--ink);
       animation: loginIn .4s cubic-bezier(.2,.8,.2,1);
     }
-    @keyframes loginIn {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes loginIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     .login-brand { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.8rem; }
-    .login-mark {
-      width: 3.2rem; height: 3.2rem; border-radius: 1rem;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, #4264c6, #14233b);
-      color: #fff; font-size: 1.5rem;
-      box-shadow: 0 8px 20px rgba(66, 100, 198, .3);
-    }
+    .login-mark { width: 3.2rem; height: 3.2rem; border-radius: 1rem; display: grid; place-items: center; background: linear-gradient(135deg, #4264c6, #14233b); color: #fff; font-size: 1.5rem; box-shadow: 0 8px 20px rgba(66, 100, 198, .3); }
     .login-title { font-weight: 800; font-size: 1.2rem; letter-spacing: -.3px; }
     .login-sub { font-size: .72rem; color: var(--muted); letter-spacing: 1.2px; text-transform: uppercase; font-weight: 700; }
     .login-heading { font-size: 1.65rem; font-weight: 800; margin: 0 0 .4rem; letter-spacing: -.5px; }
@@ -95,23 +85,10 @@
     .input-group-modern { position: relative; margin-bottom: 1.15rem; }
     .login-label { display: block; font-size: .8rem; font-weight: 700; color: var(--ink); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .4px; }
     .input-with-icon { position: relative; display: flex; align-items: center; }
-    .input-with-icon > i.field-ico {
-      position: absolute; left: 1rem; color: var(--muted); font-size: 1.05rem; pointer-events: none;
-    }
-    .login-input {
-      width: 100%; padding: .85rem 2.8rem .85rem 2.75rem;
-      border: 1.5px solid var(--line); border-radius: .85rem;
-      font-size: .95rem; background: var(--canvas); color: var(--ink); font-family: inherit;
-      transition: all .2s;
-    }
-    .login-input:focus {
-      outline: 0; border-color: var(--blue); background: var(--card);
-      box-shadow: 0 0 0 4px rgba(66, 100, 198, .14);
-    }
-    .toggle-pass-btn {
-      position: absolute; right: .85rem; background: none; border: 0;
-      color: var(--muted); cursor: pointer; padding: .25rem; font-size: 1.05rem;
-    }
+    .input-with-icon > i.field-ico { position: absolute; left: 1rem; color: var(--muted); font-size: 1.05rem; pointer-events: none; }
+    .login-input { width: 100%; padding: .85rem 2.8rem .85rem 2.75rem; border: 1.5px solid var(--line); border-radius: .85rem; font-size: .95rem; background: var(--canvas); color: var(--ink); font-family: inherit; transition: all .2s; }
+    .login-input:focus { outline: 0; border-color: var(--blue); background: var(--card); box-shadow: 0 0 0 4px rgba(66, 100, 198, .14); }
+    .toggle-pass-btn { position: absolute; right: .85rem; background: none; border: 0; color: var(--muted); cursor: pointer; padding: .25rem; font-size: 1.05rem; }
     .toggle-pass-btn:hover { color: var(--blue); }
 
     .login-btn {
@@ -122,18 +99,10 @@
       box-shadow: 0 10px 24px rgba(66, 100, 198, .28); transition: transform .15s, box-shadow .15s;
     }
     .login-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(66, 100, 198, .35); }
-    .login-error {
-      background: #ffefee; color: #a83b35; border: 1px solid #f4d4d1;
-      padding: .75rem .95rem; border-radius: .75rem; font-size: .84rem; margin-top: 1rem;
-      display: flex; align-items: center; gap: .55rem; font-weight: 600;
-    }
+    .login-error { background: #ffefee; color: #a83b35; border: 1px solid #f4d4d1; padding: .75rem .95rem; border-radius: .75rem; font-size: .84rem; margin-top: 1rem; display: flex; align-items: center; gap: .55rem; font-weight: 600; }
     .login-error[hidden] { display: none; }
-    .login-footer {
-      margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line);
-      text-align: center; font-size: .75rem; color: var(--muted);
-    }
+    .login-footer { margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); text-align: center; font-size: .75rem; color: var(--muted); }
 
-    /* DASHBOARD */
     .app-shell { min-height: 100vh; display: flex; }
     .app-shell.is-hidden { display: none; }
 
@@ -151,10 +120,7 @@
     .brand-sub { font-size: .7rem; color:#aebbd0; letter-spacing:1.2px; text-transform:uppercase; margin-top:.15rem; }
     .side-label { color:#8fa1bb; font-size:.72rem; font-weight: 800; letter-spacing:1.3px; text-transform: uppercase; margin: 1.4rem .3rem .8rem; }
     .filter-label { font-size:.82rem; color:#dbe4f1; font-weight: 600; margin:0 0 .45rem .1rem; display: block; }
-    .sidebar .form-select {
-      background-color: #203450; border: 1px solid #354b68; color: #fff;
-      border-radius: .7rem; min-height: 2.9rem; font-size: .88rem; padding: .5rem .8rem;
-    }
+    .sidebar .form-select { background-color: #203450; border: 1px solid #354b68; color: #fff; border-radius: .7rem; min-height: 2.9rem; font-size: .88rem; padding: .5rem .8rem; }
     .sidebar .form-select:focus { border-color: #8199ef; box-shadow: 0 0 0 .2rem rgba(110,141,241,.2); }
     .sidebar .form-select option { color: #202c3d; background: #fff; }
     .sidebar .form-select:disabled { background-color: #17283f; color: #7a8aa3; cursor: not-allowed; }
@@ -162,17 +128,10 @@
     .side-note { margin-top: 1.2rem; padding: .8rem; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: .75rem; color: #bdc9da; font-size: .78rem; line-height: 1.55; }
     .sidebar-bottom { margin-top: auto; color: #8fa1bb; font-size: .72rem; padding: 1.1rem .2rem 0; }
 
-    .main {
-      margin-left: 280px; padding: 2rem 2.2rem 1.4rem; width: calc(100% - 280px);
-      transition: margin-left .3s cubic-bezier(.2, .8, .2, 1), width .3s cubic-bezier(.2, .8, .2, 1);
-    }
+    .main { margin-left: 280px; padding: 2rem 2.2rem 1.4rem; width: calc(100% - 280px); transition: margin-left .3s cubic-bezier(.2, .8, .2, 1), width .3s cubic-bezier(.2, .8, .2, 1); }
     .topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
     .title-block { display: flex; align-items: flex-start; gap: .8rem; min-width: 0; }
-    .hamburger {
-      width: 2.6rem; height: 2.6rem; display: inline-grid; place-items: center;
-      background: var(--card); border: 1px solid var(--line); border-radius: .7rem; color: var(--ink);
-      cursor: pointer; font-size: 1.2rem; flex-shrink: 0; transition: background .15s, transform .15s; margin-top: .15rem;
-    }
+    .hamburger { width: 2.6rem; height: 2.6rem; display: inline-grid; place-items: center; background: var(--card); border: 1px solid var(--line); border-radius: .7rem; color: var(--ink); cursor: pointer; font-size: 1.2rem; flex-shrink: 0; transition: background .15s, transform .15s; margin-top: .15rem; }
     .hamburger:hover { background: var(--canvas); }
     .eyebrow { font-size: .72rem; color: var(--blue); letter-spacing: 1.3px; font-weight: 800; text-transform: uppercase; }
     h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.8px; margin: .3rem 0 .25rem; }
@@ -180,108 +139,81 @@
 
     .top-actions { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
     .a11y-group { display: inline-flex; gap: .25rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .25rem; }
-    .btn-icon {
-      background: transparent; border: 0; color: var(--muted); width: 2.3rem; height: 2.3rem; border-radius: .55rem;
-      display: inline-grid; place-items: center; font-size: .85rem; font-weight: 800; cursor: pointer;
-    }
+    .btn-icon { background: transparent; border: 0; color: var(--muted); width: 2.3rem; height: 2.3rem; border-radius: .55rem; display: inline-grid; place-items: center; font-size: .85rem; font-weight: 800; cursor: pointer; }
     .btn-icon:hover { background: rgba(66,100,198,.1); color: var(--blue); }
     .btn-icon[aria-pressed="true"] { background: var(--blue); color: #fff; }
 
-    .btn-soft {
-      border: 1px solid var(--line); background: var(--card); color: var(--ink);
-      border-radius: .7rem; padding: .65rem .9rem; font-size: .85rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; transition: background .15s;
-    }
+    .btn-soft { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: .7rem; padding: .65rem .9rem; font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; transition: background .15s; }
     .btn-soft:hover { background: var(--canvas); }
     .btn-soft.primary { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 5px 14px rgba(20,35,59,.18); }
     .btn-soft.pdf { background: linear-gradient(135deg, #c0392b, #a93226); color: #fff; border-color: #a93226; box-shadow: 0 5px 14px rgba(192, 57, 43, .22); }
     .btn-soft.pdf:disabled { opacity: .65; cursor: wait; }
 
-    .user-chip {
-      display: inline-flex; align-items: center; gap: .45rem; background: var(--card); border: 1px solid var(--line);
-      padding: .55rem .85rem; border-radius: .7rem; font-size: .82rem; font-weight: 600; color: var(--ink); max-width: 240px;
-    }
+    .user-chip { display: inline-flex; align-items: center; gap: .45rem; background: var(--card); border: 1px solid var(--line); padding: .55rem .85rem; border-radius: .7rem; font-size: .82rem; font-weight: 600; color: var(--ink); max-width: 240px; }
     .user-chip[hidden] { display: none; }
     .user-chip.master { background: linear-gradient(135deg, #fff7e0, #ffe9a8); border-color: #f0d78a; color: #7a5a00; }
     html[data-theme="dark"] .user-chip.master { background: linear-gradient(135deg, #3d3210, #4a3d12); border-color: #6b5a1e; color: #ffd966; }
 
-    .context-bar {
-      background: #eaf0ff; border: 1px solid #dce6ff; color: #435a94;
-      padding: .75rem 1rem; border-radius: .75rem; font-size: .82rem; margin-bottom: 1.2rem;
-      display: flex; align-items: center; gap: .55rem;
-    }
+    .context-bar { background: #eaf0ff; border: 1px solid #dce6ff; color: #435a94; padding: .75rem 1rem; border-radius: .75rem; font-size: .82rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: .55rem; }
     html[data-theme="dark"] .context-bar { background: #1c2a44; border-color: #2b3d5c; color: #b7c7e4; }
 
-    /* TABS MODERNAS */
     .nav-tabs { border-bottom: 2px solid var(--line); margin-bottom: 1.4rem; gap: .5rem; }
-    .nav-tabs .nav-link {
-      font-weight: 700; color: var(--muted); border: 0; border-bottom: 3px solid transparent;
-      padding: .75rem 1.2rem; border-radius: .6rem .6rem 0 0; transition: all .2s;
-    }
+    .nav-tabs .nav-link { font-weight: 700; color: var(--muted); border: 0; border-bottom: 3px solid transparent; padding: .75rem 1.2rem; border-radius: .6rem .6rem 0 0; transition: all .2s; }
     .nav-tabs .nav-link:hover { color: var(--ink); background: rgba(66,100,198,.05); }
     .nav-tabs .nav-link.active { color: var(--blue); background: var(--card); border-bottom: 3px solid var(--blue); }
 
-    /* 5 KPI CARDS */
     .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; margin: 1rem 0 1.4rem; }
-    .kpi-card, .chart-card, .table-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease;
-    }
+    .kpi-card, .chart-card, .table-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
     .kpi-card:hover { transform: translateY(-2px); }
     .kpi-card { padding: 1.15rem 1.2rem 1.25rem; position: relative; overflow: hidden; display: flex; flex-direction: column; }
     .kpi-top { display:flex; justify-content:space-between; align-items:center; gap:.5rem; }
     .kpi-label { color: var(--muted); font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
     .kpi-icon { width: 2.5rem; height: 2.5rem; display:grid; place-items:center; border-radius: .75rem; font-size: 1.2rem; }
     .kpi-pct-main { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-top: .85rem; line-height: 1; }
-    .kpi-qtd-sub {
-      display: flex; align-items: baseline; gap: .35rem; font-size: 1.35rem; font-weight: 800;
-      margin-top: .45rem; line-height: 1; color: var(--ink);
-    }
+    .kpi-qtd-sub { display: flex; align-items: baseline; gap: .35rem; font-size: 1.35rem; font-weight: 800; margin-top: .45rem; line-height: 1; color: var(--ink); }
     .kpi-qtd-sub span { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
-    .kpi-card::after {
-      content:""; position:absolute; width:4.2rem; height:4.2rem; border-radius:50%;
-      right:-1.8rem; bottom:-2.2rem; background: var(--tint);
-    }
+    .kpi-card::after { content:""; position:absolute; width:4.2rem; height:4.2rem; border-radius:50%; right:-1.8rem; bottom:-2.2rem; background: var(--tint); }
 
-    /* CHARTS GRID */
+    /* KPI COMPARAÇÃO */
+    .kpi-compare { padding: 1rem 1.1rem 1.15rem; }
+    .kpi-compare .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
+    .kpi-compare .compare-cell { background: var(--canvas); border-radius: .55rem; padding: .5rem .55rem; border: 1px solid var(--line); }
+    .kpi-compare .compare-year { font-size: .62rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .kpi-compare .compare-val { font-size: 1.05rem; font-weight: 800; line-height: 1.15; margin-top: .1rem; }
+    .kpi-compare .compare-delta { margin-top: .65rem; font-size: .78rem; font-weight: 800; display: inline-flex; align-items: center; gap: .3rem; padding: .25rem .55rem; border-radius: .45rem; }
+    .kpi-compare .compare-delta.pos { background: #e6f4ec; color: #0f5e3c; }
+    .kpi-compare .compare-delta.neg { background: #fdecec; color: #a93226; }
+    html[data-theme="dark"] .kpi-compare .compare-delta.pos { background: #163b2a; color: #7fc79b; }
+    html[data-theme="dark"] .kpi-compare .compare-delta.neg { background: #451818; color: #f5a5a5; }
+
     .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.4rem; }
     .chart-card { padding: 1.2rem 1.2rem .9rem; min-width: 0; }
     .chart-header { display:flex; justify-content:space-between; align-items:flex-start; gap:.8rem; }
     .chart-title { font-size: 1rem; font-weight: 800; }
     .chart-subtitle { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
-    .download-btn {
-      border: 1px solid var(--line); background: var(--card); border-radius: .55rem; color: var(--muted);
-      font-size: .78rem; padding: .45rem .65rem; font-weight: 700; white-space: nowrap; cursor: pointer;
-    }
+    .download-btn { border: 1px solid var(--line); background: var(--card); border-radius: .55rem; color: var(--muted); font-size: .78rem; padding: .45rem .65rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
     .download-btn:hover { background: var(--canvas); color: var(--ink); }
     .legend { display:flex; flex-wrap:wrap; gap:.85rem; margin: 1rem 0 .35rem; }
     .legend-item { display:flex; align-items:center; gap:.4rem; color: var(--muted); font-size: .78rem; font-weight: 600; }
     .legend-dot { width:.65rem; height:.65rem; border-radius:.2rem; }
     .chart-wrap { position: relative; height: 340px; }
 
-    /* TABELAS */
     .table-card { padding: 1.2rem; margin-bottom: 1.4rem; }
     .table-responsive { margin-top: .9rem; }
     .table { --bs-table-bg: transparent; margin-bottom: 0; font-size: .88rem; color: var(--ink); }
-    .table thead th {
-      color: var(--muted); font-size: .72rem; letter-spacing:.5px; text-transform: uppercase; font-weight: 800;
-      border-bottom: 1px solid var(--line); padding: .8rem .6rem; white-space: nowrap;
-    }
+    .table thead th { color: var(--muted); font-size: .72rem; letter-spacing:.5px; text-transform: uppercase; font-weight: 800; border-bottom: 1px solid var(--line); padding: .8rem .6rem; white-space: nowrap; }
     .table tbody td { padding: .85rem .6rem; border-color: var(--line); color: var(--ink); vertical-align: middle; }
     .table tbody tr:hover { background: rgba(66,100,198,.05); }
     .table .num { font-variant-numeric: tabular-nums; text-align: right; }
 
-    .footer {
-      display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      padding: 1.5rem .2rem .2rem; color: var(--muted); font-size: .78rem;
-      border-top: 1px solid var(--line); margin-top: 1.5rem;
-    }
+    .compare-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; align-items: end; }
+    .compare-controls .form-label { font-weight: 800; font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin-bottom: .35rem; }
+    .compare-controls .form-select { border-radius: .7rem; min-height: 2.8rem; font-weight: 700; }
+
+    .footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.5rem .2rem .2rem; color: var(--muted); font-size: .78rem; border-top: 1px solid var(--line); margin-top: 1.5rem; }
     .footer strong { color: var(--ink); }
 
-    #loadingOverlay {
-      display: none; position: fixed; inset: 0; background: rgba(244,247,251,.82); z-index: 50;
-      align-items: center; justify-content: center; backdrop-filter: blur(3px);
-    }
+    #loadingOverlay { display: none; position: fixed; inset: 0; background: rgba(244,247,251,.82); z-index: 50; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
     #loadingOverlay.show { display:flex; }
     .loading-box { background: var(--card); padding: 1.4rem 1.8rem; border-radius: 1rem; box-shadow: var(--shadow); font-weight: 700; }
 
@@ -292,18 +224,20 @@
     @media (max-width: 1200px) {
       .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .charts-grid { grid-template-columns: 1fr; }
+      .compare-controls { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 760px) {
       .sidebar { transform: translateX(-100%); z-index: 40; }
       .app-shell:not(.sidebar-collapsed) .sidebar { transform: translateX(0); }
       .app-shell .main { margin-left: 0; width: 100%; padding: 1.2rem .9rem; }
+      .compare-controls { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- TELA DE LOGIN CENTRALIZADA -->
+  <!-- LOGIN -->
   <div class="login-screen" id="loginScreen">
     <form class="login-card" id="loginForm" novalidate>
       <div class="login-brand">
@@ -313,7 +247,6 @@
           <div class="login-sub">PORTAL DE ACESSO · 2026</div>
         </div>
       </div>
-
       <h1 class="login-heading">Bem-vindo(a) de volta</h1>
       <p class="login-hint">Insira o código INEP da sua unidade ou suas credenciais administrativas.</p>
 
@@ -371,6 +304,16 @@
         <select class="form-select" id="classFilter" disabled><option value="">Todas as turmas</option></select>
       </div>
 
+      <!-- NOVOS FILTROS (ADMINISTRATIVO / ANO) -->
+      <div class="filter-block">
+        <label class="filter-label" for="adminTypeFilter"><i class="bi bi-building me-1"></i>Administrativo</label>
+        <select class="form-select" id="adminTypeFilter"><option value="">Todos</option></select>
+      </div>
+      <div class="filter-block">
+        <label class="filter-label" for="yearFilter"><i class="bi bi-calendar3 me-1"></i>Edição (Ano)</label>
+        <select class="form-select" id="yearFilter"><option value="">Todos</option></select>
+      </div>
+
       <div class="side-note" id="sideNote">
         <i class="bi bi-info-circle me-1"></i> Base unificada <strong>bd_ami_2026.xlsx</strong>. Todos os indicadores e gráficos são recalculados em tempo real.
       </div>
@@ -408,7 +351,6 @@
         <i class="bi bi-cloud-check"></i><span>Carregando a base bd_ami_2026.xlsx...</span>
       </div>
 
-      <!-- NAVEGAÇÃO POR ABAS -->
       <ul class="nav nav-tabs" id="mainTabs" role="tablist">
         <li class="nav-item" role="presentation">
           <button class="nav-link active" id="tab-lp-btn" data-bs-toggle="tab" data-bs-target="#tab-lp" type="button" role="tab">
@@ -420,10 +362,15 @@
             <i class="bi bi-calculator me-1"></i> Matemática
           </button>
         </li>
-        <!-- ABAS RESTRITAS AO ADMINISTRADOR -->
+        <!-- NOVA ABA: COMPARAÇÃO DE EDIÇÕES (visível para ADMIN e ESCOLA) -->
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-compare-btn" data-bs-toggle="tab" data-bs-target="#tab-compare" type="button" role="tab">
+            <i class="bi bi-arrow-left-right me-1"></i> Comparação de Edições
+          </button>
+        </li>
         <li class="nav-item admin-only" role="presentation" hidden>
           <button class="nav-link" id="tab-comp-btn" data-bs-toggle="tab" data-bs-target="#tab-comp" type="button" role="tab">
-            <i class="bi bi-columns-gap me-1"></i> Comparativo & Relatórios (Admin)
+            <i class="bi bi-columns-gap me-1"></i> Relatórios (Admin)
           </button>
         </li>
         <li class="nav-item admin-only" role="presentation" hidden>
@@ -435,10 +382,9 @@
 
       <div class="tab-content" id="mainTabContent">
 
-        <!-- ABA 1: LÍNGUA PORTUGUESA -->
+        <!-- LP -->
         <div class="tab-pane fade show active" id="tab-lp" role="tabpanel">
           <section class="kpi-grid" id="kpiGridLP"></section>
-
           <section class="charts-grid">
             <article class="chart-card">
               <div class="chart-header">
@@ -451,7 +397,6 @@
               <div class="legend" id="legendLP1"></div>
               <div class="chart-wrap"><canvas id="lpPercentChart"></canvas></div>
             </article>
-
             <article class="chart-card">
               <div class="chart-header">
                 <div>
@@ -464,7 +409,6 @@
               <div class="chart-wrap"><canvas id="lpCountChart"></canvas></div>
             </article>
           </section>
-
           <section class="table-card">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
               <div>
@@ -495,10 +439,9 @@
           </section>
         </div>
 
-        <!-- ABA 2: MATEMÁTICA -->
+        <!-- MT -->
         <div class="tab-pane fade" id="tab-mt" role="tabpanel">
           <section class="kpi-grid" id="kpiGridMT"></section>
-
           <section class="charts-grid">
             <article class="chart-card">
               <div class="chart-header">
@@ -511,7 +454,6 @@
               <div class="legend" id="legendMT1"></div>
               <div class="chart-wrap"><canvas id="mtPercentChart"></canvas></div>
             </article>
-
             <article class="chart-card">
               <div class="chart-header">
                 <div>
@@ -524,7 +466,6 @@
               <div class="chart-wrap"><canvas id="mtCountChart"></canvas></div>
             </article>
           </section>
-
           <section class="table-card">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
               <div>
@@ -555,7 +496,88 @@
           </section>
         </div>
 
-        <!-- ABA 3 (ADMIN): COMPARATIVO GERAL E RELATÓRIOS PARA IMPRESSÃO -->
+        <!-- NOVA ABA: COMPARAÇÃO DE EDIÇÕES -->
+        <div class="tab-pane fade" id="tab-compare" role="tabpanel">
+          <div class="context-bar" style="background:#fff7e0; border-color:#f0d78a; color:#7a5a00;" id="compareCaption">
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Selecione duas edições para comparar.</span>
+          </div>
+
+          <div class="table-card">
+            <div class="compare-controls">
+              <div>
+                <label class="form-label" for="baseYearSelect">Edição Base</label>
+                <select class="form-select" id="baseYearSelect"></select>
+              </div>
+              <div>
+                <label class="form-label" for="compareYearSelect">Edição Comparada</label>
+                <select class="form-select" id="compareYearSelect"></select>
+              </div>
+              <div>
+                <label class="form-label" for="compareComponent">Componente</label>
+                <select class="form-select" id="compareComponent">
+                  <option value="">Todos os Componentes</option>
+                  <option value="Língua Portuguesa">Língua Portuguesa</option>
+                  <option value="Matemática">Matemática</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <section class="kpi-grid" id="kpiGridCompare"></section>
+
+          <section class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Comparativo por Nível · Colunas</div>
+                  <div class="chart-subtitle">Quantitativos absolutos — Base vs Comparada</div>
+                </div>
+              </div>
+              <div class="chart-wrap"><canvas id="compareColumnChart"></canvas></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-header">
+                <div>
+                  <div class="chart-title">Composição Percentual · Stacked 100%</div>
+                  <div class="chart-subtitle">Distribuição percentual por edição</div>
+                </div>
+              </div>
+              <div class="legend" id="legendCompare"></div>
+              <div class="chart-wrap"><canvas id="compareStackedChart"></canvas></div>
+            </article>
+          </section>
+
+          <section class="table-card">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="fw-bold">Variação por Escola</div>
+                <div class="text-muted small">Comparativo entre edições (Δ p.p. e Δ % sobre % Desejável)</div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Escola</th>
+                    <th>Administrativo</th>
+                    <th class="text-end">% Desejável (Base)</th>
+                    <th class="text-end">% Desejável (Comp.)</th>
+                    <th class="text-end">Δ (p.p.)</th>
+                    <th class="text-end">Δ %</th>
+                    <th class="text-end">Total Base</th>
+                    <th class="text-end">Total Comp.</th>
+                    <th class="text-end">Tendência</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyCompare"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ABA ADMIN: RELATÓRIOS -->
         <div class="tab-pane fade admin-only" id="tab-comp" role="tabpanel" hidden>
           <div class="table-card">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
@@ -569,7 +591,6 @@
                 <button class="btn-soft pdf btn-sm" onclick="generateFullPDFReport()"><i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF Completo (LP + MT)</button>
               </div>
             </div>
-
             <div class="table-responsive">
               <table class="table table-bordered align-middle">
                 <thead class="table-light">
@@ -590,7 +611,7 @@
           </div>
         </div>
 
-        <!-- ABA 4 (ADMIN): MONITORAMENTO DE ACESSOS SEGMENTADOS (SEM ACUMULAR) -->
+        <!-- ABA ADMIN: LOGS -->
         <div class="tab-pane fade admin-only" id="tab-logs" role="tabpanel" hidden>
           <div class="table-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -633,7 +654,6 @@
     <div class="loading-box"><span class="spinner-border spinner-border-sm me-2"></span> Gerando documento PDF...</div>
   </div>
 
-  <!-- VLibras -->
   <div vw class="enabled">
     <div vw-access-button class="active"></div>
     <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
@@ -653,7 +673,7 @@
     (() => {
       "use strict";
 
-      const FILE_NAME  = "bd_ami_2026.xlsx";
+      const FILE_NAMES = ["bd_ami_2026.xlsx", "bd_ami.xlsx"];
       const LOGIN_FILE = "login.xlsx";
       const MASTER_USER = "admin";
       const MASTER_PASS = "@admin";
@@ -670,12 +690,15 @@
       let filteredRecords = [];
       let loginUsers = [];
       let session = null;
+      let usedFileName = FILE_NAMES[0];
 
       let charts = {
         lpPercentChart: null,
         lpCountChart: null,
         mtPercentChart: null,
-        mtCountChart: null
+        mtCountChart: null,
+        compareColumnChart: null,
+        compareStackedChart: null
       };
 
       const $ = id => document.getElementById(id);
@@ -688,7 +711,6 @@
         return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
       }
 
-      /* Toggle senha na tela de login */
       $("togglePassBtn").addEventListener("click", () => {
         const input = $("loginPass");
         const icon = $("togglePassIcon");
@@ -697,23 +719,20 @@
         icon.className = isPass ? "bi bi-eye-slash" : "bi bi-eye";
       });
 
-      /* ============================================================
-         1. AUTENTICAÇÃO E MONITOR DE ACESSOS SEGMENTADOS (SEM ACUMULAR)
-         ============================================================ */
+      /* =============================
+         LOGS DE ACESSO
+         ============================= */
       function recordAccessLog(user, escola, role) {
         const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || "[]");
         const now = new Date();
         const dataStr = now.toLocaleDateString("pt-BR");
         const horaStr = now.toLocaleTimeString("pt-BR");
-
-        // Cada novo login insere um novo registro segmentado na lista (sem agrupar ou somar contadores)
         logs.unshift({
           data: dataStr,
           hora: horaStr,
           user: user,
           escola: role === "master" ? "Administrador Geral" : (escola || user)
         });
-
         localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(logs));
       }
 
@@ -755,9 +774,7 @@
             return { INEP: clean(o.INEP), ESCOLA: clean(o.ESCOLA), SENHA: clean(o.SENHA) };
           }).filter(u => u.INEP);
           return true;
-        } catch {
-          return false;
-        }
+        } catch { return false; }
       }
 
       $("loginForm").addEventListener("submit", async e => {
@@ -813,14 +830,23 @@
         await loadWorkbook();
       }
 
-      /* ============================================================
-         2. LEITURA DE DADOS (bd_ami_2026.xlsx - ÚNICA ABA)
-         ============================================================ */
+      /* =============================
+         CARREGAMENTO DO WORKBOOK
+         ============================= */
       async function loadWorkbook() {
         $("loadingOverlay").classList.add("show");
         try {
-          const res = await fetch(FILE_NAME, { cache: "no-store" });
-          if (!res.ok) throw new Error(`Arquivo ${FILE_NAME} não encontrado (HTTP ${res.status}).`);
+          let res = null;
+          let lastError = null;
+          for (const name of FILE_NAMES) {
+            try {
+              const r = await fetch(name, { cache: "no-store" });
+              if (r.ok) { res = r; usedFileName = name; break; }
+              lastError = `HTTP ${r.status}`;
+            } catch (e) { lastError = e.message; }
+          }
+          if (!res) throw new Error(`Nenhum arquivo encontrado (${FILE_NAMES.join(", ")}) — ${lastError || "erro"}`);
+
           const buf = await res.arrayBuffer();
           const wb = XLSX.read(buf, { type: "array" });
           const firstSheet = wb.Sheets[wb.SheetNames[0]];
@@ -838,6 +864,8 @@
               ESCOLA: clean(o.ESCOLA || o.LOCAL || ""),
               TURMA: clean(o.TURMA || ""),
               COMPONENTE: compNorm,
+              ADMINISTRATIVO: clean(o.ADMINISTRATIVO || o.ADMIN || o.REDE || ""),
+              ANO: clean(o.ANO || o.EDICAO || o.EDIÇÃO || o.ANOCICLO || ""),
               ABAIXO_CRITICO: Number(o.ABAIXO_CRITICO || 0),
               CRITICO: Number(o.CRITICO || 0),
               INTERMEDIARIO: Number(o.INTERMEDIARIO || 0),
@@ -846,9 +874,13 @@
           }).filter(r => r.ESCOLA && r.TURMA);
 
           populateSchoolFilter();
+          populateAdminTypeFilter();
+          populateYearFilter();
+          populateCompareSelectors();
           renderAll();
 
-          $("dataStatus").innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> <span>Base <strong>${FILE_NAME}</strong> carregada · ${records.length} registros processados.</span>`;
+          $("dataStatus").innerHTML = `<i class="bi bi-check-circle-fill text-success"></i> <span>Base <strong>${usedFileName}</strong> carregada · ${records.length} registros processados${records.some(r=>r.ANO) ? ' · Edições: ' + [...new Set(records.map(r=>r.ANO).filter(Boolean))].sort().join(", ") : ''}.</span>`;
+          $("lastUpdate").textContent = `Base: ${usedFileName}`;
         } catch (err) {
           $("dataStatus").innerHTML = `<i class="bi bi-exclamation-triangle-fill text-danger"></i> <span>Erro: ${escapeHtml(err.message)}</span>`;
         } finally {
@@ -883,17 +915,80 @@
         cSel.disabled = !school;
       }
 
-      $("schoolFilter").addEventListener("change", () => { populateClassFilter(); renderAll(); });
+      function populateAdminTypeFilter() {
+        const sel = $("adminTypeFilter");
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">Todos</option>';
+        const values = [...new Set(records.map(r => r.ADMINISTRATIVO).filter(Boolean))]
+          .sort((a,b) => a.localeCompare(b, "pt-BR"));
+        values.forEach(v => sel.add(new Option(v, v)));
+        if (values.includes(prev)) sel.value = prev;
+      }
+
+      function populateYearFilter() {
+        const sel = $("yearFilter");
+        const prev = sel.value;
+        sel.innerHTML = '<option value="">Todos</option>';
+        const values = [...new Set(records.map(r => r.ANO).filter(Boolean))]
+          .sort((a,b) => Number(a) - Number(b) || a.localeCompare(b));
+        values.forEach(v => sel.add(new Option(v, v)));
+        if (values.includes(prev)) sel.value = prev;
+      }
+
+      function populateCompareSelectors() {
+        const recs = getComparisonRecords();
+        const years = [...new Set(recs.map(r => r.ANO).filter(Boolean))]
+          .sort((a,b) => Number(a) - Number(b) || a.localeCompare(b));
+
+        const baseSel = $("baseYearSelect");
+        const compSel = $("compareYearSelect");
+        const prevBase = baseSel.value;
+        const prevComp = compSel.value;
+
+        baseSel.innerHTML = "";
+        compSel.innerHTML = "";
+
+        if (years.length === 0) {
+          baseSel.innerHTML = '<option value="">Sem dados</option>';
+          compSel.innerHTML = '<option value="">Sem dados</option>';
+          return;
+        }
+        years.forEach(y => {
+          baseSel.add(new Option(y, y));
+          compSel.add(new Option(y, y));
+        });
+
+        if (years.length === 1) {
+          baseSel.value = years[0];
+          compSel.value = years[0];
+        } else {
+          baseSel.value = years.includes(prevBase) ? prevBase : years[years.length - 2];
+          compSel.value = years.includes(prevComp) ? prevComp : years[years.length - 1];
+        }
+      }
+
+      $("schoolFilter").addEventListener("change", () => { populateClassFilter(); populateCompareSelectors(); renderAll(); });
       $("classFilter").addEventListener("change", renderAll);
+      $("adminTypeFilter").addEventListener("change", () => { populateCompareSelectors(); renderAll(); });
+      $("yearFilter").addEventListener("change", renderAll);
+      $("baseYearSelect").addEventListener("change", renderComparison);
+      $("compareYearSelect").addEventListener("change", renderComparison);
+      $("compareComponent").addEventListener("change", renderComparison);
+
       $("resetFilters").addEventListener("click", () => {
         if (session.role === "master") $("schoolFilter").value = "";
+        $("classFilter").value = "";
+        $("adminTypeFilter").value = "";
+        $("yearFilter").value = "";
+        $("compareComponent").value = "";
         populateClassFilter();
+        populateCompareSelectors();
         renderAll();
       });
 
-      /* ============================================================
-         3. RENDERIZAÇÃO DE KPIS, GRÁFICOS E TABELAS
-         ============================================================ */
+      /* =============================
+         HELPERS DE AGRUPAMENTO
+         ============================= */
       function buildLegendHTML(containerId) {
         $(containerId).innerHTML = LABELS.map((lbl, i) => `
           <span class="legend-item"><i class="legend-dot" style="background:${COLORS[i]}"></i>${lbl}</span>
@@ -1033,31 +1128,39 @@
         }).join("");
       }
 
+      /* =============================
+         RENDERIZAÇÃO PRINCIPAL
+         ============================= */
       function renderAll() {
         const school = $("schoolFilter").value;
         const turma = $("classFilter").value;
+        const adminType = $("adminTypeFilter").value;
+        const year = $("yearFilter").value;
 
         filteredRecords = records.filter(r => {
           if (session.role === "school" && r.ESCOLA.toLowerCase() !== session.escola.toLowerCase()) return false;
           if (school && r.ESCOLA !== school) return false;
           if (turma && r.TURMA !== turma) return false;
+          if (adminType && r.ADMINISTRATIVO !== adminType) return false;
+          if (year && r.ANO !== year) return false;
           return true;
         });
 
-        $("selectionCaption").textContent = `${school || "Todas as escolas"} · ${turma || "Todas as turmas"}`;
+        const parts = [school || "Todas as escolas", turma || "Todas as turmas"];
+        if (adminType) parts.push(adminType);
+        if (year) parts.push("Edição " + year);
+        $("selectionCaption").textContent = parts.join(" · ");
 
         const lpList = filteredRecords.filter(r => r.COMPONENTE === "Língua Portuguesa");
         const mtList = filteredRecords.filter(r => r.COMPONENTE === "Matemática");
         const groupByTurma = Boolean(school);
 
-        buildLegendHTML("legendLP1");
-        buildLegendHTML("legendLP2");
+        buildLegendHTML("legendLP1"); buildLegendHTML("legendLP2");
         renderKPIs("kpiGridLP", lpList);
         renderComponentCharts(lpList, "lpPercentChart", "lpCountChart", groupByTurma);
         renderComponentTable("tbodyLP", lpList);
 
-        buildLegendHTML("legendMT1");
-        buildLegendHTML("legendMT2");
+        buildLegendHTML("legendMT1"); buildLegendHTML("legendMT2");
         renderKPIs("kpiGridMT", mtList);
         renderComponentCharts(mtList, "mtPercentChart", "mtCountChart", groupByTurma);
         renderComponentTable("tbodyMT", mtList);
@@ -1079,11 +1182,292 @@
             `;
           }).join("");
         }
+
+        renderComparison();
       }
 
-      /* ============================================================
-         4. DOWNLOAD PNG, CSV E GERAÇÃO DE PDF SEM CORTES DENTRO DAS MARGENS
-         ============================================================ */
+      /* =============================
+         COMPARAÇÃO ENTRE EDIÇÕES
+         ============================= */
+      function getComparisonRecords() {
+        const adminType = $("adminTypeFilter").value;
+        const school = $("schoolFilter").value;
+        return records.filter(r => {
+          if (session.role === "school" && r.ESCOLA.toLowerCase() !== session.escola.toLowerCase()) return false;
+          if (session.role === "master" && school && r.ESCOLA !== school) return false;
+          if (adminType && r.ADMINISTRATIVO !== adminType) return false;
+          return true;
+        });
+      }
+
+      function computeAggregate(list) {
+        const totals = FIELDS.map(f => list.reduce((s, r) => s + r[f], 0));
+        const grand = totals.reduce((a, b) => a + b, 0);
+        return { totals, grand };
+      }
+
+      function renderComparison() {
+        const baseYear = $("baseYearSelect").value;
+        const compYear = $("compareYearSelect").value;
+        const comp = $("compareComponent").value;
+
+        const recs = getComparisonRecords();
+        const availableYears = [...new Set(recs.map(r => r.ANO).filter(Boolean))];
+
+        const cap = $("compareCaption");
+        if (availableYears.length < 2) {
+          cap.innerHTML = '<i class="bi bi-info-circle"></i><span>É necessário possuir pelo menos 2 edições (coluna ANO) para gerar comparativos.</span>';
+          $("kpiGridCompare").innerHTML = '<div class="text-center text-muted py-5"><i class="bi bi-info-circle me-2"></i>Sem edições suficientes para comparar.</div>';
+          $("tbodyCompare").innerHTML = '<tr><td colspan="9" class="text-center text-muted py-4">Sem dados comparativos.</td></tr>';
+          if (charts.compareColumnChart) { charts.compareColumnChart.destroy(); charts.compareColumnChart = null; }
+          if (charts.compareStackedChart) { charts.compareStackedChart.destroy(); charts.compareStackedChart = null; }
+          return;
+        }
+
+        if (!baseYear || !compYear || baseYear === compYear) {
+          cap.innerHTML = '<i class="bi bi-info-circle"></i><span>Selecione duas edições diferentes.</span>';
+          $("kpiGridCompare").innerHTML = '<div class="text-center text-muted py-5">Selecione duas edições diferentes.</div>';
+          $("tbodyCompare").innerHTML = '<tr><td colspan="9" class="text-center text-muted py-4">Selecione duas edições diferentes.</td></tr>';
+          return;
+        }
+
+        const filterComp = r => !comp || r.COMPONENTE === comp;
+        const baseRecs = recs.filter(r => r.ANO === baseYear && filterComp(r));
+        const compRecs = recs.filter(r => r.ANO === compYear && filterComp(r));
+
+        const baseAgg = computeAggregate(baseRecs);
+        const compAgg = computeAggregate(compRecs);
+
+        cap.innerHTML = `<i class="bi bi-arrow-left-right"></i><span><strong>${escapeHtml(baseYear)}</strong> → <strong>${escapeHtml(compYear)}</strong>${comp ? " · " + escapeHtml(comp) : " · Todos os componentes"} · ${session.role === "master" ? "Administrador" : "Unidade: " + escapeHtml(session.escola)}</span>`;
+
+        /* KPI CARDS */
+        const cards = [];
+
+        // Total Estudantes
+        const totalDelta = compAgg.grand - baseAgg.grand;
+        const totalDeltaPct = baseAgg.grand ? ((totalDelta / baseAgg.grand) * 100) : 0;
+        cards.push({
+          label: "Total Estudantes",
+          baseVal: fmt(baseAgg.grand),
+          compVal: fmt(compAgg.grand),
+          deltaAbs: totalDelta,
+          deltaPct: totalDeltaPct,
+          positive: totalDelta >= 0,
+          color: "#4264c6",
+          bg: "#eaf0ff",
+          icon: "bi-people-fill"
+        });
+
+        // Níveis
+        LABELS.forEach((lbl, i) => {
+          const baseP = baseAgg.grand ? (baseAgg.totals[i] / baseAgg.grand) * 100 : 0;
+          const compP = compAgg.grand ? (compAgg.totals[i] / compAgg.grand) * 100 : 0;
+          const deltaPP = compP - baseP;
+          const isPositive = (i >= 2) ? deltaPP >= 0 : deltaPP <= 0;
+          cards.push({
+            label: lbl,
+            baseVal: baseP.toFixed(1).replace(".", ",") + "%",
+            compVal: compP.toFixed(1).replace(".", ",") + "%",
+            deltaPP: deltaPP,
+            positive: isPositive,
+            color: COLORS[i],
+            bg: i === 0 ? "#ffefee" : i === 1 ? "#fff7e0" : i === 2 ? "#e8f6ee" : "#d4eddc",
+            icon: i === 0 ? "bi-graph-down-arrow" : i === 1 ? "bi-exclamation-triangle-fill" : i === 2 ? "bi-check2-circle" : "bi-trophy-fill"
+          });
+        });
+
+        $("kpiGridCompare").innerHTML = cards.map(c => {
+          const arrow = c.positive ? "▲" : "▼";
+          const cls = c.positive ? "pos" : "neg";
+          let deltaText;
+          if (c.deltaPP !== undefined) {
+            const sign = c.deltaPP >= 0 ? "+" : "";
+            deltaText = `${arrow} ${sign}${c.deltaPP.toFixed(1).replace(".", ",")} p.p.`;
+          } else {
+            const sign = c.deltaPct >= 0 ? "+" : "";
+            deltaText = `${arrow} ${sign}${c.deltaPct.toFixed(1).replace(".", ",")}%`;
+          }
+          return `
+            <article class="kpi-card kpi-compare" style="--tint:${c.bg}">
+              <div class="kpi-top">
+                <div class="kpi-label">${c.label}</div>
+                <div class="kpi-icon" style="background:${c.bg};color:${c.color}"><i class="bi ${c.icon}"></i></div>
+              </div>
+              <div class="compare-row">
+                <div class="compare-cell">
+                  <div class="compare-year">${escapeHtml(baseYear)}</div>
+                  <div class="compare-val" style="color:${c.color}">${c.baseVal}</div>
+                </div>
+                <div class="compare-cell">
+                  <div class="compare-year">${escapeHtml(compYear)}</div>
+                  <div class="compare-val" style="color:${c.color}">${c.compVal}</div>
+                </div>
+              </div>
+              <div class="compare-delta ${cls}">${deltaText}</div>
+            </article>
+          `;
+        }).join("");
+
+        renderCompareCharts(baseAgg, compAgg, baseYear, compYear);
+        renderCompareTable(baseRecs, compRecs, baseYear, compYear);
+      }
+
+      function renderCompareCharts(baseAgg, compAgg, baseYear, compYear) {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const textColor = isDark ? "#e5edf7" : "#1a2433";
+        const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(226,232,240,0.85)";
+
+        // 1) Colunas agrupadas: eixo X = níveis, datasets = base vs comparada
+        if (charts.compareColumnChart) charts.compareColumnChart.destroy();
+        charts.compareColumnChart = new Chart($("compareColumnChart"), {
+          type: "bar",
+          data: {
+            labels: LABELS,
+            datasets: [
+              {
+                label: String(baseYear),
+                data: baseAgg.totals,
+                backgroundColor: "#9ab0dd",
+                borderRadius: 6,
+                datalabels: {
+                  display: true, anchor: "end", align: "top", color: textColor,
+                  font: { weight: "700", size: 11 },
+                  formatter: v => v > 0 ? fmt(v) : ""
+                }
+              },
+              {
+                label: String(compYear),
+                data: compAgg.totals,
+                backgroundColor: "#4264c6",
+                borderRadius: 6,
+                datalabels: {
+                  display: true, anchor: "end", align: "top", color: textColor,
+                  font: { weight: "700", size: 11 },
+                  formatter: v => v > 0 ? fmt(v) : ""
+                }
+              }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            layout: { padding: { top: 24 } },
+            scales: {
+              x: { ticks: { color: textColor, font: { weight: "600" } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: textColor }, grid: { color: gridColor } }
+            },
+            plugins: {
+              legend: { display: true, position: "top", labels: { color: textColor, font: { weight: "700", size: 12 } } }
+            }
+          }
+        });
+
+        // 2) Stacked 100%: eixo X = anos, datasets = níveis
+        buildLegendHTML("legendCompare");
+        if (charts.compareStackedChart) charts.compareStackedChart.destroy();
+        charts.compareStackedChart = new Chart($("compareStackedChart"), {
+          type: "bar",
+          data: {
+            labels: [String(baseYear), String(compYear)],
+            datasets: FIELDS.map((f, i) => ({
+              label: LABELS[i],
+              data: [
+                baseAgg.grand ? (baseAgg.totals[i] / baseAgg.grand) * 100 : 0,
+                compAgg.grand ? (compAgg.totals[i] / compAgg.grand) * 100 : 0
+              ],
+              backgroundColor: COLORS[i],
+              borderRadius: 3,
+              datalabels: {
+                display: true,
+                color: DL_TEXT[i],
+                font: { weight: "800", size: 12 },
+                formatter: v => v >= 4 ? v.toFixed(1).replace(".", ",") + "%" : ""
+              }
+            }))
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true, maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, max: 100, ticks: { color: textColor, callback: v => v + "%" }, grid: { color: gridColor } },
+              y: { stacked: true, ticks: { color: textColor, font: { weight: "600" } }, grid: { display: false } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.x.toFixed(1).replace(".", ",")}%` } }
+            }
+          }
+        });
+      }
+
+      function renderCompareTable(baseRecs, compRecs, baseYear, compYear) {
+        const tbody = $("tbodyCompare");
+        if (!baseRecs.length && !compRecs.length) {
+          tbody.innerHTML = '<tr><td colspan="9" class="text-center text-muted py-4">Sem dados para as edições selecionadas.</td></tr>';
+          return;
+        }
+
+        const groupBySchool = (list) => {
+          const map = new Map();
+          list.forEach(r => {
+            if (!map.has(r.ESCOLA)) map.set(r.ESCOLA, [0,0,0,0]);
+            FIELDS.forEach((f, i) => map.get(r.ESCOLA)[i] += r[f]);
+          });
+          return map;
+        };
+
+        const baseMap = groupBySchool(baseRecs);
+        const compMap = groupBySchool(compRecs);
+
+        const adminMap = new Map();
+        [...baseRecs, ...compRecs].forEach(r => {
+          if (!adminMap.has(r.ESCOLA)) adminMap.set(r.ESCOLA, r.ADMINISTRATIVO || "—");
+        });
+
+        const schools = [...new Set([...baseMap.keys(), ...compMap.keys()])].sort((a,b) => a.localeCompare(b, "pt-BR"));
+
+        const rows = schools.map(school => {
+          const base = baseMap.get(school) || [0,0,0,0];
+          const comp = compMap.get(school) || [0,0,0,0];
+          const baseTot = base.reduce((a,b) => a+b, 0);
+          const compTot = comp.reduce((a,b) => a+b, 0);
+
+          const baseDesPct = baseTot ? (base[3] / baseTot) * 100 : 0;
+          const compDesPct = compTot ? (comp[3] / compTot) * 100 : 0;
+          const deltaPP = compDesPct - baseDesPct;
+          const deltaPct = baseDesPct ? ((deltaPP / baseDesPct) * 100) : 0;
+
+          let trend = "→", trendColor = "#5a6779";
+          if (deltaPP > 1) { trend = "▲"; trendColor = "#0f5e3c"; }
+          else if (deltaPP < -1) { trend = "▼"; trendColor = "#d93b3b"; }
+
+          const desPPClass = deltaPP >= 0 ? "#0f5e3c" : "#d93b3b";
+          const desPctClass = deltaPct >= 0 ? "#0f5e3c" : "#d93b3b";
+          const adminVal = adminMap.get(school) || "—";
+          const adminBadge = adminVal === "—" ? "bg-secondary" :
+                             /municipal/i.test(adminVal) ? "bg-primary" :
+                             /contrat/i.test(adminVal) ? "bg-info text-dark" : "bg-secondary";
+
+          return `
+            <tr>
+              <td class="fw-bold">${escapeHtml(school)}</td>
+              <td><span class="badge ${adminBadge}">${escapeHtml(adminVal)}</span></td>
+              <td class="num">${baseDesPct.toFixed(1).replace(".", ",")}%</td>
+              <td class="num">${compDesPct.toFixed(1).replace(".", ",")}%</td>
+              <td class="num fw-bold" style="color:${desPPClass}">${deltaPP >= 0 ? "+" : ""}${deltaPP.toFixed(1).replace(".", ",")} p.p.</td>
+              <td class="num" style="color:${desPctClass}">${baseDesPct ? ((deltaPct >= 0 ? "+" : "") + deltaPct.toFixed(1).replace(".", ",") + "%") : "—"}</td>
+              <td class="num">${fmt(baseTot)}</td>
+              <td class="num">${fmt(compTot)}</td>
+              <td class="num" style="color:${trendColor}; font-size:1.3rem; font-weight:800;">${trend}</td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.innerHTML = rows;
+      }
+
+      /* =============================
+         DOWNLOAD PNG / CSV / PDF
+         ============================= */
       window.downloadChartPNG = (canvasId, filename) => {
         const chart = charts[canvasId];
         if (!chart) return;
@@ -1096,8 +1480,8 @@
       window.exportTableCSV = (comp) => {
         const list = filteredRecords.filter(r => comp === "LP" ? r.COMPONENTE === "Língua Portuguesa" : r.COMPONENTE === "Matemática");
         const lines = [
-          ["ESCOLA", "TURMA", "COMPONENTE", "ABAIXO_CRITICO", "CRITICO", "INTERMEDIARIO", "DESEJAVEL", "TOTAL"],
-          ...list.map(r => [r.ESCOLA, r.TURMA, r.COMPONENTE, r.ABAIXO_CRITICO, r.CRITICO, r.INTERMEDIARIO, r.DESEJAVEL, r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL])
+          ["ESCOLA", "TURMA", "COMPONENTE", "ADMINISTRATIVO", "ANO", "ABAIXO_CRITICO", "CRITICO", "INTERMEDIARIO", "DESEJAVEL", "TOTAL"],
+          ...list.map(r => [r.ESCOLA, r.TURMA, r.COMPONENTE, r.ADMINISTRATIVO, r.ANO, r.ABAIXO_CRITICO, r.CRITICO, r.INTERMEDIARIO, r.DESEJAVEL, r.ABAIXO_CRITICO + r.CRITICO + r.INTERMEDIARIO + r.DESEJAVEL])
         ];
         const csv = "\uFEFF" + lines.map(row => row.map(v => `"${v}"`).join(";")).join("\r\n");
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -1235,16 +1619,7 @@
             margin: [10, 10, 10, 10],
             filename,
             image: { type: "jpeg", quality: 0.98 },
-            html2canvas: {
-              scale: 2,
-              useCORS: true,
-              scrollX: 0,
-              scrollY: 0,
-              x: 0,
-              y: 0,
-              width: PDF_WIDTH,
-              windowWidth: PDF_WIDTH
-            },
+            html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, x: 0, y: 0, width: PDF_WIDTH, windowWidth: PDF_WIDTH },
             jsPDF: { unit: "mm", format: "a4", orientation: "landscape", compress: true },
             pagebreak: { mode: ["css", "legacy"], avoid: ["tr", "img"] }
           }).from($("pdfDoc")).save();
@@ -1268,7 +1643,6 @@
       window.generateFullPDFReport = async () => {
         const lpList = filteredRecords.filter(r => r.COMPONENTE === "Língua Portuguesa");
         const mtList = filteredRecords.filter(r => r.COMPONENTE === "Matemática");
-
         const lpPctImg = charts.lpPercentChart?.toBase64Image("image/png", 1);
         const lpCntImg = charts.lpCountChart?.toBase64Image("image/png", 1);
         const mtPctImg = charts.mtPercentChart?.toBase64Image("image/png", 1);
@@ -1289,9 +1663,9 @@
 
       $("exportPdf").addEventListener("click", window.generateFullPDFReport);
 
-      /* ============================================================
-         5. CONTROLES DE INTERFACE E ACESSIBILIDADE
-         ============================================================ */
+      /* =============================
+         CONTROLES DE INTERFACE
+         ============================= */
       $("sidebarToggle").addEventListener("click", () => $("appShell").classList.toggle("sidebar-collapsed"));
       $("logoutBtn").addEventListener("click", () => {
         sessionStorage.removeItem(SESSION_KEY);
