@@ -174,7 +174,6 @@
     .kpi-qtd-sub span { font-size: .78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
     .kpi-card::after { content:""; position:absolute; width:4.2rem; height:4.2rem; border-radius:50%; right:-1.8rem; bottom:-2.2rem; background: var(--tint); }
 
-    /* KPI COMPARAÇÃO */
     .kpi-compare { padding: 1rem 1.1rem 1.15rem; }
     .kpi-compare .compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .8rem; }
     .kpi-compare .compare-cell { background: var(--canvas); border-radius: .55rem; padding: .5rem .55rem; border: 1px solid var(--line); }
@@ -304,7 +303,6 @@
         <select class="form-select" id="classFilter" disabled><option value="">Todas as turmas</option></select>
       </div>
 
-      <!-- NOVOS FILTROS (ADMINISTRATIVO / ANO) -->
       <div class="filter-block">
         <label class="filter-label" for="adminTypeFilter"><i class="bi bi-building me-1"></i>Administrativo</label>
         <select class="form-select" id="adminTypeFilter"><option value="">Todos</option></select>
@@ -362,7 +360,6 @@
             <i class="bi bi-calculator me-1"></i> Matemática
           </button>
         </li>
-        <!-- NOVA ABA: COMPARAÇÃO DE EDIÇÕES (visível para ADMIN e ESCOLA) -->
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="tab-compare-btn" data-bs-toggle="tab" data-bs-target="#tab-compare" type="button" role="tab">
             <i class="bi bi-arrow-left-right me-1"></i> Comparação de Edições
@@ -496,7 +493,7 @@
           </section>
         </div>
 
-        <!-- NOVA ABA: COMPARAÇÃO DE EDIÇÕES -->
+        <!-- COMPARAÇÃO -->
         <div class="tab-pane fade" id="tab-compare" role="tabpanel">
           <div class="context-bar" style="background:#fff7e0; border-color:#f0d78a; color:#7a5a00;" id="compareCaption">
             <i class="bi bi-arrow-left-right"></i>
@@ -536,7 +533,6 @@
               </div>
               <div class="chart-wrap"><canvas id="compareColumnChart"></canvas></div>
             </article>
-
             <article class="chart-card">
               <div class="chart-header">
                 <div>
@@ -577,7 +573,7 @@
           </section>
         </div>
 
-        <!-- ABA ADMIN: RELATÓRIOS -->
+        <!-- ADMIN: RELATÓRIOS -->
         <div class="tab-pane fade admin-only" id="tab-comp" role="tabpanel" hidden>
           <div class="table-card">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
@@ -611,7 +607,7 @@
           </div>
         </div>
 
-        <!-- ABA ADMIN: LOGS -->
+        <!-- ADMIN: LOGS -->
         <div class="tab-pane fade admin-only" id="tab-logs" role="tabpanel" hidden>
           <div class="table-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -873,8 +869,9 @@
             };
           }).filter(r => r.ESCOLA && r.TURMA);
 
-          populateSchoolFilter();
+          /* Ordem importa: adminType primeiro (trava para escola), depois school (usa adminType), etc. */
           populateAdminTypeFilter();
+          populateSchoolFilter();
           populateYearFilter();
           populateCompareSelectors();
           renderAll();
@@ -888,51 +885,118 @@
         }
       }
 
+      /* ===== ADMINISTRATIVO: filtro trava no acesso escola ===== */
+      function populateAdminTypeFilter() {
+        const sel = $("adminTypeFilter");
+        sel.innerHTML = "";
+
+        if (session.role === "school") {
+          /* Busca a natureza da escola nos registros (case-insensitive) */
+          const schoolRec = records.find(
+            r => r.ESCOLA.toLowerCase() === session.escola.toLowerCase() && r.ADMINISTRATIVO
+          );
+          const schoolAdminType = schoolRec ? schoolRec.ADMINISTRATIVO : "";
+
+          if (schoolAdminType) {
+            sel.add(new Option(schoolAdminType, schoolAdminType));
+            sel.value = schoolAdminType;
+          } else {
+            sel.add(new Option("—", ""));
+            sel.value = "";
+          }
+          sel.disabled = true;
+          sel.title = "Filtro travado: sua escola pertence a esta natureza administrativa.";
+        } else {
+          const prev = sel.value;
+          sel.add(new Option("Todos", ""));
+          const values = [...new Set(records.map(r => r.ADMINISTRATIVO).filter(Boolean))]
+            .sort((a,b) => a.localeCompare(b, "pt-BR"));
+          values.forEach(v => sel.add(new Option(v, v)));
+          sel.disabled = false;
+          sel.title = "";
+          if (values.includes(prev)) sel.value = prev;
+        }
+      }
+
+      /* ===== ESCOLA: filtra por administrativo e preserva seleção ===== */
       function populateSchoolFilter() {
         const sel = $("schoolFilter");
+        const prev = sel.value;
+        const adminType = $("adminTypeFilter").value;
+
         sel.innerHTML = "";
+
         if (session.role === "school") {
           sel.add(new Option(session.escola, session.escola));
           sel.value = session.escola;
           sel.disabled = true;
         } else {
           sel.add(new Option("Todas as escolas", ""));
-          const schools = [...new Set(records.map(r => r.ESCOLA))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+          let pool = records;
+          if (adminType) pool = pool.filter(r => r.ADMINISTRATIVO === adminType);
+
+          const schools = [...new Set(pool.map(r => r.ESCOLA))]
+            .sort((a, b) => a.localeCompare(b, "pt-BR"));
           schools.forEach(s => sel.add(new Option(s, s)));
           sel.disabled = false;
+
+          if (schools.includes(prev)) {
+            sel.value = prev;
+          } else {
+            sel.value = "";
+          }
         }
         populateClassFilter();
       }
 
+      /* ===== TURMA: respeita escola + administrativo ===== */
       function populateClassFilter() {
         const school = $("schoolFilter").value;
+        const adminType = $("adminTypeFilter").value;
         const cSel = $("classFilter");
+        const prev = cSel.value;
+
         cSel.innerHTML = '<option value="">Todas as turmas</option>';
+
         const classes = [...new Set(
-          records.filter(r => !school || r.ESCOLA.toLowerCase() === school.toLowerCase()).map(r => r.TURMA)
+          records
+            .filter(r => {
+              if (session.role === "school" && r.ESCOLA.toLowerCase() !== session.escola.toLowerCase()) return false;
+              if (school && r.ESCOLA.toLowerCase() !== school.toLowerCase()) return false;
+              if (adminType && r.ADMINISTRATIVO !== adminType) return false;
+              return true;
+            })
+            .map(r => r.TURMA)
         )].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
         classes.forEach(c => cSel.add(new Option(c, c)));
         cSel.disabled = !school;
+        if (classes.includes(prev)) cSel.value = prev;
       }
 
-      function populateAdminTypeFilter() {
-        const sel = $("adminTypeFilter");
-        const prev = sel.value;
-        sel.innerHTML = '<option value="">Todos</option>';
-        const values = [...new Set(records.map(r => r.ADMINISTRATIVO).filter(Boolean))]
-          .sort((a,b) => a.localeCompare(b, "pt-BR"));
-        values.forEach(v => sel.add(new Option(v, v)));
-        if (values.includes(prev)) sel.value = prev;
-      }
-
+      /* ===== ANO: recalcula conforme escola + administrativo atuais ===== */
       function populateYearFilter() {
         const sel = $("yearFilter");
         const prev = sel.value;
+        const school = $("schoolFilter").value;
+        const adminType = $("adminTypeFilter").value;
+
         sel.innerHTML = '<option value="">Todos</option>';
-        const values = [...new Set(records.map(r => r.ANO).filter(Boolean))]
+
+        let pool = records;
+        if (session.role === "school") {
+          pool = pool.filter(r => r.ESCOLA.toLowerCase() === session.escola.toLowerCase());
+        }
+        if (school) pool = pool.filter(r => r.ESCOLA.toLowerCase() === school.toLowerCase());
+        if (adminType) pool = pool.filter(r => r.ADMINISTRATIVO === adminType);
+
+        const values = [...new Set(pool.map(r => r.ANO).filter(Boolean))]
           .sort((a,b) => Number(a) - Number(b) || a.localeCompare(b));
         values.forEach(v => sel.add(new Option(v, v)));
+
         if (values.includes(prev)) sel.value = prev;
+        else sel.value = "";
       }
 
       function populateCompareSelectors() {
@@ -967,21 +1031,60 @@
         }
       }
 
-      $("schoolFilter").addEventListener("change", () => { populateClassFilter(); populateCompareSelectors(); renderAll(); });
+      /* =============================
+         EVENTOS DOS FILTROS (INTERLIGADOS)
+         ============================= */
+
+      /* ESCOLA → auto-preenche ADMINISTRATIVO com a natureza da escola */
+      $("schoolFilter").addEventListener("change", () => {
+        const school = $("schoolFilter").value;
+        let rebuilt = false;
+
+        if (session.role === "master" && school) {
+          const matchRec = records.find(
+            r => r.ESCOLA.toLowerCase() === school.toLowerCase() && r.ADMINISTRATIVO
+          );
+          if (matchRec && $("adminTypeFilter").value !== matchRec.ADMINISTRATIVO) {
+            $("adminTypeFilter").value = matchRec.ADMINISTRATIVO;
+            populateSchoolFilter(); /* reconstrói lista filtrada + preserva seleção */
+            rebuilt = true;
+          }
+        }
+
+        if (!rebuilt) populateClassFilter();
+        populateYearFilter();
+        populateCompareSelectors();
+        renderAll();
+      });
+
       $("classFilter").addEventListener("change", renderAll);
-      $("adminTypeFilter").addEventListener("change", () => { populateCompareSelectors(); renderAll(); });
+
+      /* ADMINISTRATIVO → filtra ESCOLA automaticamente; limpa escola se não pertencer */
+      $("adminTypeFilter").addEventListener("change", () => {
+        if (session.role === "school") return; /* trava */
+        populateSchoolFilter(); /* reconstrói a lista de escolas + preserva só se ainda válida */
+        populateYearFilter();
+        populateCompareSelectors();
+        renderAll();
+      });
+
       $("yearFilter").addEventListener("change", renderAll);
       $("baseYearSelect").addEventListener("change", renderComparison);
       $("compareYearSelect").addEventListener("change", renderComparison);
       $("compareComponent").addEventListener("change", renderComparison);
 
       $("resetFilters").addEventListener("click", () => {
-        if (session.role === "master") $("schoolFilter").value = "";
+        if (session.role === "master") {
+          $("schoolFilter").value = "";
+          $("adminTypeFilter").value = "";
+          populateSchoolFilter(); /* reconstrói lista com todas as escolas */
+        } else {
+          populateClassFilter(); /* escola travada; só reconstrói turmas */
+        }
         $("classFilter").value = "";
-        $("adminTypeFilter").value = "";
         $("yearFilter").value = "";
         $("compareComponent").value = "";
-        populateClassFilter();
+        populateYearFilter();
         populateCompareSelectors();
         renderAll();
       });
@@ -1240,10 +1343,8 @@
 
         cap.innerHTML = `<i class="bi bi-arrow-left-right"></i><span><strong>${escapeHtml(baseYear)}</strong> → <strong>${escapeHtml(compYear)}</strong>${comp ? " · " + escapeHtml(comp) : " · Todos os componentes"} · ${session.role === "master" ? "Administrador" : "Unidade: " + escapeHtml(session.escola)}</span>`;
 
-        /* KPI CARDS */
         const cards = [];
 
-        // Total Estudantes
         const totalDelta = compAgg.grand - baseAgg.grand;
         const totalDeltaPct = baseAgg.grand ? ((totalDelta / baseAgg.grand) * 100) : 0;
         cards.push({
@@ -1258,7 +1359,6 @@
           icon: "bi-people-fill"
         });
 
-        // Níveis
         LABELS.forEach((lbl, i) => {
           const baseP = baseAgg.grand ? (baseAgg.totals[i] / baseAgg.grand) * 100 : 0;
           const compP = compAgg.grand ? (compAgg.totals[i] / compAgg.grand) * 100 : 0;
@@ -1317,7 +1417,6 @@
         const textColor = isDark ? "#e5edf7" : "#1a2433";
         const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(226,232,240,0.85)";
 
-        // 1) Colunas agrupadas: eixo X = níveis, datasets = base vs comparada
         if (charts.compareColumnChart) charts.compareColumnChart.destroy();
         charts.compareColumnChart = new Chart($("compareColumnChart"), {
           type: "bar",
@@ -1361,7 +1460,6 @@
           }
         });
 
-        // 2) Stacked 100%: eixo X = anos, datasets = níveis
         buildLegendHTML("legendCompare");
         if (charts.compareStackedChart) charts.compareStackedChart.destroy();
         charts.compareStackedChart = new Chart($("compareStackedChart"), {
